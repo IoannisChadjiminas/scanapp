@@ -372,3 +372,51 @@ def tcgplayer_values(payload: TcgplayerCopies, request: Request) -> TcgplayerVal
         else:
             values.append(TcgplayerValue(market=market))
     return TcgplayerValues(enabled=True, values=values)
+
+
+class MarketLinks(BaseModel):
+    # The card's own page on each marketplace, from the stored card map
+    # only; None where the card is not known there.
+    cardtrader: str | None = None
+    tcgplayer: str | None = None
+
+
+@router.get("/markets/links", response_model=MarketLinks)
+def get_market_links(
+    request: Request,
+    card_id: str = Query(min_length=1, max_length=120),
+    first_edition: bool | None = None,
+    url: str | None = Query(default=None, max_length=500),
+) -> MarketLinks:
+    """Where a card is on CardTrader and TCGplayer, for a plain link when
+    the price source is hidden. Reads only the stored card map: no
+    marketplace is asked, no price is read, and no live permit is spent."""
+    from app.cardtrader import CARD_PAGE
+    from app.tcgplayer import PRODUCT_PAGE
+
+    reader = getattr(request.app.state, "cardtrader", None)
+    if reader is None:
+        return MarketLinks()
+    row, product = _product(request, card_id, url)
+    main = _main(row, product)
+    if product is None and not main:
+        return MarketLinks()
+    answer = MarketLinks()
+    try:
+        listed = product
+        if first_edition and listed is not None:
+            listed = reader.first_edition_product(listed) or listed
+        blueprints = reader.blueprints(listed) if listed is not None else []
+        found = _on_cardtrader(request, reader, row) if main else None
+        if not blueprints and found is not None:
+            blueprints = [found[0]]
+        if blueprints:
+            answer.cardtrader = CARD_PAGE.format(blueprint_id=blueprints[0])
+        store = getattr(request.app.state, "tcgplayer", None)
+        if store is not None and str(row["language"] or "en").lower() in {"en", "ja"}:
+            candidates = _tcgplayer_candidates(request, reader, store, row, product, first_edition)
+            if candidates:
+                answer.tcgplayer = PRODUCT_PAGE.format(product_id=candidates[0])
+    except (sqlite3.Error, ValueError) as exc:
+        log.warning("market links read failed error_type=%s", type(exc).__name__)
+    return answer

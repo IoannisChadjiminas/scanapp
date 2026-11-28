@@ -161,6 +161,61 @@ def test_the_route_answers_for_a_catalogue_card(tmp_path):
     reader.close()
 
 
+def test_market_links_come_from_the_stored_map_only(tmp_path):
+    calls: list[str] = []
+    reader = _reader(tmp_path, calls)
+    reader.import_map(pause_s=0)
+    catalog = connect(tmp_path / "catalog.sqlite")
+    init_catalog(catalog)
+    values = {"id": "base1-58", "name": "Pikachu", "language": "en", "cardmarket_id": 271823}
+    required = [
+        row[1] for row in catalog.execute("PRAGMA table_info(cards)")
+        if row[3] and row[4] is None and row[1] not in values
+    ]
+    values.update({name: "" for name in required})
+    catalog.execute(
+        f"INSERT INTO cards ({', '.join(values)}) VALUES ({', '.join('?' for _ in values)})",
+        list(values.values()),
+    )
+    catalog.commit()
+
+    class Store:
+        set_groups: dict = {}
+
+        def groups_for(self, *_):
+            return set()
+
+        def find(self, *_):
+            return None
+
+    app = FastAPI()
+    app.include_router(router, prefix="/api/v1")
+    app.state.cardtrader = reader
+    app.state.tcgplayer = Store()
+    app.state.dbs = type("Dbs", (), {"catalog": catalog})()
+    client = TestClient(app)
+    before = len(calls)
+
+    body = client.get("/api/v1/markets/links", params={"card_id": "base1-58"}).json()
+    assert body == {
+        "cardtrader": "https://www.cardtrader.com/cards/70",
+        "tcgplayer": "https://www.tcgplayer.com/product/42346",
+    }
+    # No marketplace is asked: the stored map alone.
+    assert len(calls) == before
+
+    app.state.tcgplayer = None
+    assert client.get("/api/v1/markets/links", params={"card_id": "base1-58"}).json() == {
+        "cardtrader": "https://www.cardtrader.com/cards/70", "tcgplayer": None,
+    }
+    assert client.get("/api/v1/markets/links", params={"card_id": "nope"}).status_code == 404
+    app.state.cardtrader = None
+    assert client.get("/api/v1/markets/links", params={"card_id": "base1-58"}).json() == {
+        "cardtrader": None, "tcgplayer": None,
+    }
+    reader.close()
+
+
 def test_a_picked_listing_is_priced_as_its_own_product(tmp_path):
     """V1 and V2 are separate Cardmarket products of one catalogue card."""
     from app.tcgplayer import TcgplayerPrices
