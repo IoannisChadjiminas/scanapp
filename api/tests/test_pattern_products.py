@@ -91,6 +91,18 @@ def test_the_card_route_sends_each_version_with_its_trend(tmp_path):
     assert trends["Poké Ball"] == 0.25 and trends["Normal"] == 0.03
 
 
+def test_search_sends_versions_only_when_asked(tmp_path):
+    from app.routes.cards import search_cards
+
+    conn = _catalog(tmp_path)
+    apply_reviewed_file(conn, _file(tmp_path, ROWS))
+    request = SimpleNamespace(app=SimpleNamespace(state=SimpleNamespace(dbs=SimpleNamespace(catalog=conn))))
+    plain = search_cards(request, card_ids=["en:sv08.5-001"], sort="newest", preset="", ownership="any")
+    asked = search_cards(request, card_ids=["en:sv08.5-001"], sort="newest", preset="", ownership="any", versions=True)
+    assert plain.items[0].cardmarket_variants == []
+    assert [v.label for v in asked.items[0].cardmarket_variants] == ["Normal", "Poké Ball", "Master Ball"]
+
+
 def test_loading_again_replaces_the_list(tmp_path):
     conn = _catalog(tmp_path)
     apply_reviewed_file(conn, _file(tmp_path, ROWS))

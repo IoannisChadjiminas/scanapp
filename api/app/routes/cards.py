@@ -238,6 +238,7 @@ def search_cards(
     ownership: str = 'any',
     owned_ids: Annotated[list[str] | None, Query()] = None,
     card_ids: Annotated[list[str] | None, Query()] = None,
+    versions: bool = False,
 ) -> CardSearchResponse:
     """Filter before paging, with the identical predicates for the total."""
     if min_price is not None and max_price is not None and min_price > max_price:
@@ -412,7 +413,13 @@ def search_cards(
     order = orders.get(sort, orders["newest"])
     rows = catalog.execute(cte + f"SELECT cards.* FROM {source} cards WHERE {where} ORDER BY {order}, cards.id LIMIT ? OFFSET ?", (*cte_params, *params, limit, offset)).fetchall()
     total = catalog.execute(cte + f"SELECT COUNT(*) AS n FROM {source} cards WHERE {where}", (*cte_params, *params)).fetchone()["n"]
-    return CardSearchResponse(items=[_summary(row, catalog) for row in rows], total=total)
+    items = [_summary(row, catalog) for row in rows]
+    if versions:
+        # Asked for by the app's search, which lists every version of a card
+        # as its own result: each card's listings with their trends.
+        for row, item in zip(rows, items):
+            item.cardmarket_variants = _versions(catalog, row)
+    return CardSearchResponse(items=items, total=total)
 
 
 class CardSearchBody(BaseModel):
@@ -437,6 +444,7 @@ class CardSearchBody(BaseModel):
     ownership: Literal['any', 'hide_owned', 'only_owned'] = 'any'
     owned_ids: list[Annotated[str, Field(min_length=1, max_length=200)]] = Field(default_factory=list, max_length=50000)
     card_ids: list[Annotated[str, Field(min_length=1, max_length=200)]] | None = Field(default=None, max_length=1000)
+    versions: bool = False
 
 
 @router.post('/cards/search', response_model=CardSearchResponse)
@@ -451,15 +459,20 @@ def get_card(card_id: str, request: Request) -> CardSummary:
     ).fetchone()
     if row is None:
         raise HTTPException(status_code=404, detail="Card not found")
-    summary = _summary(row, request.app.state.dbs.catalog)
     catalog = request.app.state.dbs.catalog
-    # Each version's own trend, so the app can tell copies apart by price
-    # (a Master Ball pattern, a stamped promo) before any listing is read.
-    summary.cardmarket_variants = [
+    summary = _summary(row, catalog)
+    summary.cardmarket_variants = _versions(catalog, row)
+    return summary
+
+
+def _versions(catalog, row) -> list[CardmarketVariant]:  # noqa: ANN001
+    """The card's Cardmarket listings, each with its own trend, so the app can
+    tell copies apart by price (a Master Ball pattern, a stamped promo) before
+    any listing is read."""
+    return [
         CardmarketVariant.model_validate({**variant, "trend": trend_for_url(catalog, variant["url"])})
         for variant in variants_for_row(catalog, row)
     ]
-    return summary
 
 
 IMAGE_ROUTE_CACHE_CONTROL = "public, max-age=86400"
