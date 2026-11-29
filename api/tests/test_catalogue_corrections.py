@@ -30,8 +30,13 @@ def test_the_shipped_file_matches_the_rollback_records():
         for row in json.loads((DOCS / name).read_text())["unlinked"]:
             assert unlinked.pop(row["url"]) == row["card_id"]
     assert unlinked == {SVP + "V2-SVP196": "en:svp-196"}
-    (move,) = [r for r in rows if r["action"] == "replace_url"]
-    assert (move["url"], move["new_url"]) == (SVP + "V1-SVP196", SVP + "V3-SVP196")
+    moves = [r for r in rows if r["action"] == "replace_url"]
+    assert (moves[0]["url"], moves[0]["new_url"]) == (SVP + "V1-SVP196", SVP + "V3-SVP196")
+    # 29 November 2026: addresses that were another version's listing (Shadowless,
+    # a stamp, an oversized card) now name the card's own, whose product it already had.
+    later = {r["card_id"]: r["new_url"].rsplit("/", 1)[1] for r in moves[1:]}
+    assert len(later) == 22 and later["en:base1-13"] == "Poliwrath-V1-BS13"
+    assert later["en:sv03.5-133"] == "Eevee-V1-MEW133"
 
 
 def test_an_old_catalogue_is_corrected_and_a_corrected_one_is_left_alone(tmp_path):

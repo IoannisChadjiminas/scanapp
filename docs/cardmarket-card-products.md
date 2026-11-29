@@ -36,7 +36,7 @@ At every start, after the catalogue is loaded, the server:
 
 To confirm after a production deploy:
 
-- The log line shows `reviewed_changes=1821` on the first start and `0` on later ones. `withheld cards` should be 4 with the catalogue import `PS-CATALOGUE-EN-JA-DISP1-20261120`.
+- The log line shows `reviewed_changes=1824` on the first start and `0` on later ones. `withheld cards` should be 4 with the catalogue import `PS-CATALOGUE-EN-JA-DISP1-20261120`.
 - `GET /api/v1/cards/en:bw8-78` (Lucario 78, Plasma Storm) lists a Cardmarket trend from product 280818, not 280817.
 
 A new catalogue import can introduce new shared numbers. They are withheld automatically; `withheld cards` in the log line says how many.
