@@ -123,11 +123,28 @@ def test_a_pattern_photo_is_saved_on_first_request(tmp_path, monkeypatch):
 
 def test_the_shipped_list():
     rows = read_reviewed()
-    assert len(rows) == 1746
+    assert len(rows) == 1909
     by_product = {row["product_id"]: row for row in rows}
     # Cardmarket's V1 is the Poké Ball even where TCGdex says otherwise (White Flare Swadloon).
     assert by_product[836496]["pattern"] == "pokeball" and "-V1-" in by_product[836496]["url"]
     assert by_product[837231]["card_id"] == "ja:SV2a-001" and by_product[837231]["pattern"] == "masterball"
+
+
+def test_perfect_order_additionals_are_named():
+    from app.pattern_products import label
+
+    gengar = sorted((row["url"].rsplit("/", 1)[1], label(row["pattern"], row["url"]))
+                    for row in read_reviewed() if row["card_id"] == "en:me03-050")
+    assert gengar == [("Gengar-V1-xPOR050", "Cosmos holo, GameStop stamp"),
+                      ("Gengar-V2-xPOR050", "Cosmos holo, EB Games stamp"),
+                      ("Gengar-V3-xPOR050", "Cosmos holo")]
+
+
+def test_photo_captions_win_over_tcgdex():
+    by_product = {row["product_id"]: row for row in read_reviewed()}
+    # TCGdex says plain holo; Cardmarket's photo says "Pokémon Center Stamped".
+    assert by_product[828209]["pattern"] == "pokemon-center-stamp"  # Team Rocket's Tyranitar V3
+    assert by_product[891754]["card_id"] == "en:me02-053"  # Flygon V2: its address says 052
 
 
 def test_mega_dream_patterns_are_named_from_their_photos():

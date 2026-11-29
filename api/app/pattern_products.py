@@ -50,6 +50,27 @@ LABELS = {
     "30th-stamp": "30th anniversary stamp",
     "set-logo-stamp": "Set logo stamp",
     "oversized": "Oversized",
+    # Perfect Order Additionals (29 November 2026): TCGdex's variants for each
+    # product number, checked against the caption on each listing's photo.
+    "cosmos": "Cosmos holo",
+    "cosmos-gamestop-stamp": "Cosmos holo, GameStop stamp",
+    "cosmos-eb-games-stamp": "Cosmos holo, EB Games stamp",
+    "non-holo": "Non-holo",
+    # Other Additionals sets (29 November 2026), named the same way.
+    "gamestop-stamp": "GameStop stamp",
+    "eb-games-stamp": "EB Games stamp",
+    "cosmos-set-logo-stamp": "Cosmos holo, set logo stamp",
+    "set-logo-staff-stamp": "Set logo stamp, Staff",
+    "pokemon-center-stamp": "Pokémon Center stamp",
+    "trick-or-trade-stamp": "Trick or Trade stamp",
+    "pokemon-day-30th-stamp": "Pokémon Day 30th anniversary stamp",
+    "whats-your-favorite-stamp": "\"What's your favorite?\" stamp",
+    "holo-mewtwo-ex-box": "Holo, Team Rocket's Mewtwo ex Box",
+    "holo-garchomp-ex-collection": "Holo, Cynthia's Garchomp ex Premium Collection",
+    "non-holo-league-kit": "Non-holo, Play! Pokémon League Kit",
+    # 30th Celebration battle deck cards: named from the sellers' notes on
+    # each listing, since the photos carry no caption.
+    "reverse-30th-deck-stamp": "Reverse holo, 30th logo (Battle Deck)",
 }
 
 _IMAGE_HOST = "https://product-images.s3.cardmarket.com/"
