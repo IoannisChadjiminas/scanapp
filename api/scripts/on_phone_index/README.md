@@ -23,8 +23,20 @@ printed on the card sets `set_total`; Japanese promo rows carry their code
 (`SV-P`) and no total. The build fails on rows the checks cannot account for:
 pass `--allow-exceptions export_exceptions.json` (the known rows of catalogue K)
 and `--report <file>` to see the counts. `--exclude digital,language,duplicate`
-cuts a subset index (`app/phone_index_subset.py`) for offline checks only: the server's
-manifest route does not serve one (rows must equal the snapshot, or extend a published index). See `docs/phone-index-review-20261114.md`.
+cuts a subset index (`app/phone_index_subset.py`) for offline checks. A published index without
+some row kinds is made with `subset_index.py` instead (below). See `docs/phone-index-review-20261114.md`.
+
+### An index without some row kinds (29 November 2026)
+
+`subset_index.py --full <root>/<version> [--variant <root>/<run 4 version>] --exclude language --out <root>`
+writes a published full index without the excluded row kinds, in all its files, and run 4's
+index of the same rows. Its version file has `subset_of` (the full index's version, the rule
+`phone-subset-v1`, the excluded kinds). The manifest serves it only while the full index is
+servable itself (it matches the snapshot, or extends an index that does) and the subset's ids,
+card details, vectors and printings are exactly the full index's without the excluded rows. Keep
+the full index's folder while its subset is active. Staging leaves the 2,260 Traditional
+Chinese (`language`) rows out of the phone this way: the app does not scan Chinese cards, and an
+iPhone answered a Japanese card with its Chinese print, which has no price.
 
 Run `check_compressed_index.py` against the *same* exported vectors, catalogue,
 and model using `--index-dir`, `--catalog`, `--model`, and `--phone-index`, along

@@ -350,3 +350,87 @@ def test_other_model_index_refused_once_the_active_index_moves(tmp_path, monkeyp
     assert client.get('/api/v1/card-index/manifest?model=38ce95cc1928').status_code == 200
     _extended(root, base)  # A new active index; run 4's still describes the old rows.
     assert client.get('/api/v1/card-index/manifest?model=38ce95cc1928').status_code == 503
+
+
+subset_path = Path(__file__).resolve().parents[1] / 'scripts/on_phone_index/subset_index.py'
+subset_spec = importlib.util.spec_from_file_location('phone_index_subset_script', subset_path)
+subsetter = importlib.util.module_from_spec(subset_spec)
+subset_spec.loader.exec_module(subsetter)
+
+
+def _with_chinese(root, base):
+    """The base index extended by a Traditional Chinese row and an English one, with a printing
+    of each, as a full published index."""
+    meta = json.loads((base / 'card_index.version.json').read_text())
+    added = np.zeros((2, 384), dtype='<f2')
+    added[0, 2] = added[1, 3] = 1
+    body = {
+        'card_index.f16.bin': (base / 'card_index.f16.bin').read_bytes() + added.tobytes(),
+        'card_index.ids.txt': (base / 'card_index.ids.txt').read_bytes() + b'zh-tw:c\nen:d\n',
+        'card_index.meta.tsv': (base / 'card_index.meta.tsv').read_bytes()
+        + 'zh-tw:c\t傑尼龜\t15\t\t71\tzh-tw\n'.encode() + b'en:d\tDelta\t4\t\t\ten\n',
+        'card_index.prints.tsv': b'#id\treprint_of\tprinting\np1\tzh-tw:c\tpromo\np2\ten:d\tpromo\n'}
+    files = {n: {'bytes': len(b), 'sha256': hashlib.sha256(b).hexdigest()} for n, b in body.items()}
+    version = hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()
+    meta.update(version=version, rows=4, files=files,
+                extends={'version': base.name, 'rows': 2, 'added_rows': 2})
+    folder = root / version
+    folder.mkdir()
+    for name, data in body.items():
+        (folder / name).write_bytes(data)
+    (folder / 'card_index.version.json').write_text(json.dumps(meta))
+    (root / 'ACTIVE').write_text(version)
+    return folder
+
+
+def test_index_without_chinese_rows_is_served(tmp_path, monkeypatch):
+    root, base, _, client = _served(tmp_path, monkeypatch)
+    full = _with_chinese(root, base)
+    subset, _ = subsetter.write_subset(full, ['language'], root)
+    assert (subset / 'card_index.ids.txt').read_bytes() == b'en:b\nen:a\nen:d\n'
+    assert b'zh-tw' not in (subset / 'card_index.meta.tsv').read_bytes()
+    assert (subset / 'card_index.prints.tsv').read_bytes() == b'#id\treprint_of\tprinting\np2\ten:d\tpromo\n'
+    vectors = np.frombuffer((subset / 'card_index.f16.bin').read_bytes(), dtype='<f2').reshape(3, 384)
+    assert vectors[2, 3] == 1 and vectors[:, 2].sum() == 0
+    (root / 'ACTIVE').write_text(subset.name)
+    manifest = client.get('/api/v1/card-index/manifest')
+    assert manifest.status_code == 200
+    assert manifest.json()['version'] == subset.name and manifest.json()['rows'] == 3
+    # The same subset written again is the same folder.
+    assert subsetter.write_subset(full, ['language'], root)[0] == subset
+
+
+def test_index_without_chinese_rows_refused_unless_exactly_the_full_index(tmp_path, monkeypatch):
+    root, base, app, client = _served(tmp_path, monkeypatch)
+    full = _with_chinese(root, base)
+    subset, _ = subsetter.write_subset(full, ['language'], root)
+    (root / 'ACTIVE').write_text(subset.name)
+    assert client.get('/api/v1/card-index/manifest').status_code == 200
+    # A vector that is not the full index's: refused.
+    meta = json.loads((subset / 'card_index.version.json').read_text())
+    changed = bytearray((subset / 'card_index.f16.bin').read_bytes())
+    changed[0] ^= 1
+    body = {name: (subset / name).read_bytes() for name in meta['files']}
+    body['card_index.f16.bin'] = bytes(changed)
+    identity = {k: v for k, v in meta.items() if k not in ('version', 'files')}
+    tampered = subsetter._write(root, identity, body)
+    (root / 'ACTIVE').write_text(tampered.name)
+    assert client.get('/api/v1/card-index/manifest').status_code == 503
+    # The full index no longer matching the snapshot: refused.
+    (root / 'ACTIVE').write_text(subset.name)
+    app.state.runtime.snapshot.indexed_count = 5
+    assert client.get('/api/v1/card-index/manifest').status_code == 503
+
+
+def test_run4_index_without_chinese_rows(tmp_path, monkeypatch):
+    root, base, _, client = _served(tmp_path, monkeypatch)
+    full = _with_chinese(root, base)
+    tuned_full = _other_model(root, full, vectors=bytes(range(256)) * 12)
+    subset, tuned = subsetter.write_subset(full, ['language'], root, tuned_full)
+    (root / 'ACTIVE').write_text(subset.name)
+    (root / 'ACTIVE.38ce95cc1928').write_text(tuned.name)
+    manifest = client.get('/api/v1/card-index/manifest?model=38ce95cc1928')
+    assert manifest.status_code == 200
+    assert manifest.json()['version'] == tuned.name and manifest.json()['rows'] == 3
+    full_vectors = (tuned_full / 'card_index.f16.bin').read_bytes()
+    assert (tuned / 'card_index.f16.bin').read_bytes() == full_vectors[:2 * 768] + full_vectors[3 * 768:]

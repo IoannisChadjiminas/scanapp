@@ -11,6 +11,7 @@ from pathlib import Path
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse, Response
 
+from app.phone_index_subset import RULE as _SUBSET_RULE, normalize_excluded, row_kinds
 from app.recognition.artifacts import sha256_file
 
 router = APIRouter()
@@ -27,6 +28,7 @@ _OTHER_MODEL = re.compile(r'^[0-9a-f]{12}$')
 _candidates = OrderedDict()
 _candidate_lock = RLock()
 _extensions = OrderedDict()
+_subsets = OrderedDict()
 
 
 def _candidate(root: Path, version: str) -> tuple[Path, dict, dict]:
@@ -140,6 +142,93 @@ def _extension_ok(root: Path, folder: Path, meta: dict, files: dict, snapshot) -
         return result
 
 
+def _full_ok(root: Path, folder: Path, meta: dict, files: dict, snapshot) -> bool:
+    """An index with every row of the snapshot, or one that extends such an index."""
+    if 'extends' in meta:
+        return _extension_ok(root, folder, meta, files, snapshot)
+    return meta.get('rows') == snapshot.indexed_count
+
+
+def _subset_ok(root: Path, folder: Path, meta: dict, files: dict, snapshot) -> bool:
+    """An index of a published full index's rows minus some row kinds (version file
+    `subset_of`: the full index's `version`, the `rule` and the `excluded` kinds of
+    `app.phone_index_subset`). It is served only if the full index is servable itself and this
+    index's ids, card details, vectors and printings are exactly the full index's with the
+    excluded rows left out, in the same order. The app does not scan Traditional Chinese cards,
+    and their rows were offered as answers on the phone (29 November 2026)."""
+    sub = meta.get('subset_of')
+    if (not isinstance(sub, dict) or not isinstance(sub.get('version'), str)
+            or sub['version'] == meta['version'] or sub.get('rule') != _SUBSET_RULE):
+        return False
+    try:
+        excluded = normalize_excluded(sub.get('excluded') or ())
+    except (TypeError, ValueError):
+        return False
+    if not excluded:
+        return False
+    full_folder, full_meta, full_files = _candidate(root, sub['version'])
+    if ('subset_of' in full_meta or not _matches_snapshot(full_meta, snapshot)
+            or not _full_ok(root, full_folder, full_meta, full_files, snapshot)
+            or set(full_files) != set(files)
+            or any(full_meta.get(k) != meta.get(k)
+                   for k in ('catalogue_version', 'source_ids_sha256', 'source_embeddings_sha256',
+                             'dims', 'model_id'))):
+        return False
+    key = (str(folder), tuple(sorted((n, f['sha256']) for n, f in files.items())),
+           tuple(sorted((n, f['sha256']) for n, f in full_files.items())), excluded)
+    with _candidate_lock:
+        if key in _subsets:
+            return _subsets[key]
+        result = _subset_files_ok(full_folder, folder, meta, files, excluded)
+        _subsets[key] = result
+        if len(_subsets) > 8:
+            _subsets.popitem(last=False)
+        return result
+
+
+def _subset_files_ok(full: Path, folder: Path, meta: dict, files: dict, excluded: tuple) -> bool:
+    ids = (full / 'card_index.ids.txt').read_bytes().decode('utf-8').splitlines()
+    keep = [kind not in excluded for kind in row_kinds(ids)]
+    left_out = {card_id for card_id, kept in zip(ids, keep) if not kept}
+    rows = sum(keep)
+    if meta.get('rows') != rows or not left_out:
+        return False
+
+    def same(name: str, data: bytes) -> bool:
+        return files[name] == {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+
+    if not same('card_index.ids.txt', ''.join(f'{i}\n' for i, k in zip(ids, keep) if k).encode('utf-8')):
+        return False
+    lines = (full / 'card_index.meta.tsv').read_bytes().decode('utf-8').splitlines(keepends=True)
+    header = [line for line in lines[:1] if line.startswith('#')]
+    body = lines[len(header):]
+    if len(body) != len(ids) or not same(
+            'card_index.meta.tsv', ''.join(header + [l for l, k in zip(body, keep) if k]).encode('utf-8')):
+        return False
+    width = meta['dims'] * 2
+    vectors = (full / 'card_index.f16.bin').read_bytes()
+    if len(vectors) != len(ids) * width or not same(
+            'card_index.f16.bin',
+            b''.join(vectors[i * width:(i + 1) * width] for i, k in enumerate(keep) if k)):
+        return False
+    if _PRINTS in files:
+        lines = (full / _PRINTS).read_bytes().decode('utf-8').splitlines(keepends=True)
+        if not lines or not lines[0].startswith('#'):
+            return False
+        columns = lines[0][1:].rstrip('\n').split('\t')
+        if 'reprint_of' not in columns:
+            return False
+        at = columns.index('reprint_of')
+
+        def kept(line: str) -> bool:
+            fields = line.rstrip('\n').split('\t')
+            return not (at < len(fields) and fields[at] in left_out)
+
+        if not same(_PRINTS, ''.join(lines[:1] + [l for l in lines[1:] if kept(l)]).encode('utf-8')):
+            return False
+    return True
+
+
 def _enabled(request: Request):
     settings = request.app.state.settings
     if not settings.card_index_publish:
@@ -174,10 +263,10 @@ def manifest(request: Request, model: str | None = None):
         root = settings.card_index_publish_dir
         version = (root / 'ACTIVE').read_text().strip()
         folder, meta, files = _candidate(root, version)
-        if 'extends' in meta:
-            rows_ok = _extension_ok(root, folder, meta, files, snapshot)
+        if 'subset_of' in meta:
+            rows_ok = _subset_ok(root, folder, meta, files, snapshot)
         else:
-            rows_ok = meta.get('rows') == snapshot.indexed_count
+            rows_ok = _full_ok(root, folder, meta, files, snapshot)
         if not _matches_snapshot(meta, snapshot) or not rows_ok:
             raise ValueError('candidate does not match the active snapshot')
     except (OSError, ValueError, TypeError, json.JSONDecodeError):

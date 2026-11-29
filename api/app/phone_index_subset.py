@@ -12,10 +12,11 @@ recognition snapshot, in snapshot order. Each row gets a `row_kind`:
 - empty: an ordinary card.
 
 `subset_ids` is the documented subset rule: the snapshot ids minus the rows whose kind is in
-`excluded`, in snapshot order. The exporter writes it into the version file. Only the
-exporter uses this module (row_kind, and subset indexes for offline checks); the server's
-manifest route does not serve a subset index. The rows such an index would leave out were
-removed from the catalogue itself instead (docs/catalogue-cleanup-20261114.md).
+`excluded`, in snapshot order. The exporter writes it into the version file. Pocket and duplicate rows
+were removed from the catalogue itself (docs/catalogue-cleanup-20261114.md). Since 29 November
+2026 the manifest route also serves an index of a published full index's rows minus some kinds
+(version file `subset_of`, written by `scripts/on_phone_index/subset_index.py`), checked row for
+row against the full index: it leaves the `language` (Traditional Chinese) rows out of the phone.
 """
 from __future__ import annotations
 
