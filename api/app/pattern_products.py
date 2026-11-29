@@ -29,7 +29,8 @@ CREATE TABLE IF NOT EXISTS cardmarket_pattern_products (
     card_id TEXT NOT NULL,
     pattern TEXT NOT NULL,
     url TEXT NOT NULL,
-    image TEXT NOT NULL
+    image TEXT NOT NULL,
+    label TEXT NOT NULL DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS idx_pattern_products_card ON cardmarket_pattern_products(card_id);
 """
@@ -90,6 +91,7 @@ def read_reviewed(path: Path = REVIEWED) -> list[dict[str, Any]]:
                     "pattern": (row.get("pattern") or "").strip(),
                     "url": url,
                     "image": (row.get("image") or "").strip(),
+                    "label": (row.get("label") or "").strip(),
                 })
         return rows
 
@@ -106,11 +108,12 @@ def apply_reviewed_file(conn: sqlite3.Connection, path: Path = REVIEWED) -> int:
     ensure_schema(conn)
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     with conn:
+        # Rebuilt from the file at every start, so an older table shape is simply replaced.
+        conn.execute("DROP TABLE IF EXISTS cardmarket_pattern_products")
         conn.executescript(SCHEMA)
-        conn.execute("DELETE FROM cardmarket_pattern_products")
         conn.executemany(
-            "INSERT INTO cardmarket_pattern_products (product_id, card_id, pattern, url, image) "
-            "VALUES (:product_id, :card_id, :pattern, :url, :image)",
+            "INSERT INTO cardmarket_pattern_products (product_id, card_id, pattern, url, image, label) "
+            "VALUES (:product_id, :card_id, :pattern, :url, :image, :label)",
             rows,
         )
         conn.executemany(
@@ -121,17 +124,18 @@ def apply_reviewed_file(conn: sqlite3.Connection, path: Path = REVIEWED) -> int:
     return len(rows)
 
 
-def label(pattern: str, url: str) -> str:
-    """"Master Ball" for a known pattern; a listing whose pattern nobody has
-    confirmed yet (no photo on Cardmarket) is a "Ball pattern"."""
-    return LABELS.get(pattern, "Ball pattern")
+def label(pattern: str, url: str, given: str = "") -> str:
+    """The row's own reviewed name if it has one, else "Master Ball" for a known
+    pattern; a listing whose pattern nobody has confirmed yet (no photo on
+    Cardmarket) is a "Ball pattern"."""
+    return given or LABELS.get(pattern, "Ball pattern")
 
 
 def variants(conn: sqlite3.Connection, card_id: str) -> list[dict[str, Any]]:
     """The card's pattern listings as version records, V1 first."""
     try:
         rows = conn.execute(
-            "SELECT product_id, pattern, url FROM cardmarket_pattern_products WHERE card_id = ? "
+            "SELECT product_id, pattern, url, label FROM cardmarket_pattern_products WHERE card_id = ? "
             "ORDER BY url", (card_id,),
         ).fetchall()
     except sqlite3.OperationalError:  # not loaded yet
@@ -141,7 +145,7 @@ def variants(conn: sqlite3.Connection, card_id: str) -> list[dict[str, Any]]:
     return [{
         "url": row["url"],
         "slug": product_slug(row["url"]),
-        "label": label(row["pattern"], row["url"]),
+        "label": label(row["pattern"], row["url"], row["label"]),
         "card_id": card_id,
         "image": f"/api/v1/cardmarket/listing-images/{row['product_id']}.jpg",
         # A product of its own, never a reverse of the card's listing: the

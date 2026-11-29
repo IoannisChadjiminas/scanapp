@@ -769,7 +769,8 @@ def test_the_route_asks_for_the_version_the_collector_chose(tmp_path):
     catalog.execute("INSERT INTO set_totals VALUES ('en', 'sv08.5', 131, '')")
     catalog.executescript(SCHEMA)
     catalog.executemany(
-        "INSERT INTO cardmarket_pattern_products VALUES (?, 'en:sv08.5-038', ?, ?, '')",
+        "INSERT INTO cardmarket_pattern_products (product_id, card_id, pattern, url, image)"
+        " VALUES (?, 'en:sv08.5-038', ?, ?, '')",
         [(1, "pokeball", extra.format("V1")), (2, "masterball", extra.format("V2")),
          (3, "surprise-box-stamp", extra.format("V3"))],
     )

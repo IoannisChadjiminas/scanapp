@@ -123,7 +123,7 @@ def test_a_pattern_photo_is_saved_on_first_request(tmp_path, monkeypatch):
 
 def test_the_shipped_list():
     rows = read_reviewed()
-    assert len(rows) == 1909
+    assert len(rows) == 2541
     by_product = {row["product_id"]: row for row in rows}
     # Cardmarket's V1 is the Poké Ball even where TCGdex says otherwise (White Flare Swadloon).
     assert by_product[836496]["pattern"] == "pokeball" and "-V1-" in by_product[836496]["url"]
@@ -145,6 +145,15 @@ def test_photo_captions_win_over_tcgdex():
     # TCGdex says plain holo; Cardmarket's photo says "Pokémon Center Stamped".
     assert by_product[828209]["pattern"] == "pokemon-center-stamp"  # Team Rocket's Tyranitar V3
     assert by_product[891754]["card_id"] == "en:me02-053"  # Flygon V2: its address says 052
+
+
+def test_a_row_can_carry_its_own_name():
+    by_product = {row["product_id"]: row for row in read_reviewed()}
+    # World Championships deck copies and Base Set Shadowless are named per row.
+    assert by_product[871516]["label"] == "World Championships 2005 deck (Jeremy Maron)"
+    assert by_product[660227]["label"] == "Shadowless"  # Alakazam V2
+    assert pattern_products.label("pokeball", POKE, "Shadowless") == "Shadowless"
+    assert pattern_products.label("pokeball", POKE) == "Poké Ball"
 
 
 def test_mega_dream_patterns_are_named_from_their_photos():
@@ -212,5 +221,8 @@ def test_stamped_promos_and_unseen_patterns_are_not_called_ball_names():
     assert listed[861527] == ""
     assert pattern_products.label(listed[810425], "") == "Surprise Box stamp"
     assert pattern_products.label(listed[861527], "") == "Ball pattern"
-    # Every named pattern has a label of its own.
-    assert {p for p in listed.values() if p} <= set(pattern_products.LABELS)
+    # Every named pattern has a label: a known one, or the row's own reviewed name.
+    assert not [
+        row["product_id"] for row in pattern_products.read_reviewed()
+        if row["pattern"] and row["pattern"] not in pattern_products.LABELS and not row["label"]
+    ]
