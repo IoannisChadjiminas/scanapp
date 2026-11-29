@@ -16,7 +16,7 @@ from app.card_products import SQL_JOIN, SQL_PRODUCT
 from app.catalogue_titles import stored_view_title
 from app.set_titles import ja_sets_titled, set_view_title
 from app.cardmarket import mapping_from_row, variants_for_row
-from app.price_sources import scan_finishes, scan_prices
+from app.price_sources import scan_finishes, scan_prices, trend_for_url
 from app.reverse_holos import REVERSE_SQL, with_reverse
 from app.market_stats import capabilities
 from app.recognition.language import expand_language
@@ -452,9 +452,12 @@ def get_card(card_id: str, request: Request) -> CardSummary:
     if row is None:
         raise HTTPException(status_code=404, detail="Card not found")
     summary = _summary(row, request.app.state.dbs.catalog)
+    catalog = request.app.state.dbs.catalog
+    # Each version's own trend, so the app can tell copies apart by price
+    # (a Master Ball pattern, a stamped promo) before any listing is read.
     summary.cardmarket_variants = [
-        CardmarketVariant.model_validate(variant)
-        for variant in variants_for_row(request.app.state.dbs.catalog, row)
+        CardmarketVariant.model_validate({**variant, "trend": trend_for_url(catalog, variant["url"])})
+        for variant in variants_for_row(catalog, row)
     ]
     return summary
 
