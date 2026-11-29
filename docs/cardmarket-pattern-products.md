@@ -3,7 +3,7 @@
 `api/app/cardmarket_pattern_products.csv` lists the reverse holo patterns
 (Poké Ball, Master Ball, Energy, Love/Dusk/Quick/Friend Ball, Team Rocket)
 that Cardmarket sells as their own products, one row per listing:
-`card_id, pattern, product_id, url, image`. 2,564 listings on 1,484 cards. Each row may carry its own reviewed `label`;
+`card_id, pattern, product_id, url, image`. 2,534 listings on 1,455 cards. Each row may carry its own reviewed `label`;
 otherwise the name comes from `pattern_products.LABELS`.
 
 ## Where it comes from
@@ -146,6 +146,13 @@ cards; none of those missed a version).
 - 632 added. Names come from TCGdex's fields (finish, foil, stamps, size);
   World Championships deck copies are named by year and player; Base Set V2
   listings are "Shadowless", as Cardmarket's photo caption says.
+
+Removed again on 29 November 2026: 30 listings the catalogue already links to
+their card (McDonald's 25th holos, Supreme Victors League reverses, Scarlet &
+Violet Energy tinsels, Beldum HL 29's Gym Challenge stamp, Pikachu SVP 225).
+They had no product number in the catalogue, so the audit counted them as
+missing, and staging showed them twice. Before adding a version, check that
+the card's served versions do not already hold its address.
 
 ## Other numbered listings
 
