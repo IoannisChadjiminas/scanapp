@@ -3,7 +3,7 @@
 `api/app/cardmarket_pattern_products.csv` lists the reverse holo patterns
 (Poké Ball, Master Ball, Energy, Love/Dusk/Quick/Friend Ball, Team Rocket)
 that Cardmarket sells as their own products, one row per listing:
-`card_id, pattern, product_id, url, image`. 2,541 listings on 1,463 cards. Each row may carry its own reviewed `label`;
+`card_id, pattern, product_id, url, image`. 2,564 listings on 1,484 cards. Each row may carry its own reviewed `label`;
 otherwise the name comes from `pattern_products.LABELS`.
 
 ## Where it comes from
@@ -132,9 +132,17 @@ cards; none of those missed a version).
 - All were found on Cardmarket's list pages in the owner's Chrome, signed in,
   100 listings a page, 30 seconds apart. TCGdex's Darkrai 136 Trick or Trade
   product (785593) is not shown on Cardmarket; the listed one is 785594.
-- 62 were the card's own listing already (Jungle and Team Rocket non-holo
-  prints, some Base Set cards): the catalogue's URL is right but its
-  `cardmarket_id` is the holo print's. They are left out here.
+- 62 were the card's own listing already. 36 (Jungle and Team Rocket non-holo
+  prints) carry the holo print's `cardmarket_id`, already corrected in
+  `cardmarket_card_products.csv`. For 26 others the address and the product
+  were two different listings: 22 addresses named another version (20 Base
+  Set cards pointed at Shadowless, Eevee 151 133 at its Holiday Calendar stamp,
+  Morpeko V-UNION SWSH287 at the oversized card) and are moved back with
+  `replace_url` in `catalogue_corrections.csv`, those versions added here;
+  3 products were another version (Beldum HL 29's Gym Challenge stamp, Mew ex
+  151 205's metal card, Pikachu SVP 190's Southeast Asia print) and are
+  corrected in `cardmarket_card_products.csv`. The metal Mew ex is not added
+  as a version: its address was not confirmed.
 - 632 added. Names come from TCGdex's fields (finish, foil, stamps, size);
   World Championships deck copies are named by year and player; Base Set V2
   listings are "Shadowless", as Cardmarket's photo caption says.

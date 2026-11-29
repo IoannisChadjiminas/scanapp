@@ -123,7 +123,7 @@ def test_a_pattern_photo_is_saved_on_first_request(tmp_path, monkeypatch):
 
 def test_the_shipped_list():
     rows = read_reviewed()
-    assert len(rows) == 2541
+    assert len(rows) == 2564
     by_product = {row["product_id"]: row for row in rows}
     # Cardmarket's V1 is the Poké Ball even where TCGdex says otherwise (White Flare Swadloon).
     assert by_product[836496]["pattern"] == "pokeball" and "-V1-" in by_product[836496]["url"]
