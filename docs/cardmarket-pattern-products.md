@@ -3,7 +3,7 @@
 `api/app/cardmarket_pattern_products.csv` lists the reverse holo patterns
 (Poké Ball, Master Ball, Energy, Love/Dusk/Quick/Friend Ball, Team Rocket)
 that Cardmarket sells as their own products, one row per listing:
-`card_id, pattern, product_id, url, image`. 1,746 listings on 873 cards.
+`card_id, pattern, product_id, url, image`. 1,909 listings on 989 cards.
 
 ## Where it comes from
 
@@ -77,6 +77,48 @@ Read on Cardmarket on 24 November 2026. Checked the same way and found
 correct: Foongus (Black Bolt 010) and Scream Tail (Terastal Festival 071),
 whose V2 is the Master Ball although it costs less than the V1. Cardmarket
 also lists a third Lugia ex product (868293) that is not in the list.
+
+## Perfect Order Additionals
+
+Read on 29 November 2026 in the owner's Chrome, in list view: 19 listings, of
+which 4 are Live code cards (left out). Each of the other 15 was named from
+TCGdex's variants for its product number (`variants_detailed[].thirdParty.cardmarket`)
+and checked against the caption on its own photo:
+
+| Card | Listings |
+|---|---|
+| 050 Gengar | V1 Cosmos holo with GameStop stamp, V2 Cosmos holo with EB Games stamp, V3 Cosmos holo |
+| 024 Aurorus, 028 Luxray | V1 set logo stamp, V2 Cosmos holo |
+| 045 Tyrantrum | V1 non-holo, V2 Cosmos holo |
+| 006 Serperior, 041 Landorus, 086 Growing Grass Energy, 087 Rocky Fighting Energy, 088 Telepathic Psychic Energy | Non-holo (photo caption "Non-Holo Version"; TCGdex says only "normal") |
+| 084 Rosa's Encouragement | 30th anniversary stamp (not in TCGdex; from the photo) |
+
+Telepathic Energy's address reads `xPBL088` although its listing is xPOR 088.
+
+## The other Additionals sets
+
+Also read on 29 November 2026: Delta Reign, Pitch Black, Chaos Rising,
+Phantasmal Flames, Mega Evolution, Destined Rivals, Journey Together and 30th
+Celebration (148 listings added). Cardmarket lists 18 Additionals sets; all 18
+have now been read at least once.
+
+- Named from TCGdex's variants by product number where TCGdex has them, else
+  from the caption or stamp on the photo. Every non-Cosmos listing was checked
+  against its photo; the photo wins where they differ (Team Rocket's Tyranitar
+  V3 is a Pokémon Center stamp, not a plain holo).
+- The listing's own number decides the card, not its address: Flygon V2 is
+  `xPFL052` but 053, Ho-Oh `xCRI051` is 010, Gloom and Vileplume are `xPFL001`
+  but 002 and 003, Moltres ex V2 and V3 are the 208 and 229 prints.
+- Seven 30th Celebration listings (Eevee 117 and 118, Kangaskhan, Zeraora,
+  Poké Pad, Switch, Ultra Ball) have no caption on their photo. The sellers'
+  notes on each listing agree: a reverse holo with the 30th logo from the
+  battle decks.
+- Second pages (Destined Rivals, Journey Together) were read signed in to
+  the owner's Cardmarket account; Cardmarket shows them to no one else. Two
+  Journey Together Blaziken ex listings (V2, V3) are French oversized cards
+  and are left out.
+- Team Rocket's Zapdos V1 shows the GameStop stamp and Ethan's Magcargo
+  (036) a Cosmos foil on the photo; TCGdex has neither.
 
 ## Other numbered listings
 
