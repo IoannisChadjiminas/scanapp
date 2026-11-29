@@ -76,6 +76,21 @@ def test_each_pattern_is_priced_from_its_own_product(tmp_path):
     assert trend_for_url(conn, MAIN) == 0.03
 
 
+def test_the_card_route_sends_each_version_with_its_trend(tmp_path):
+    from app.routes.cards import get_card
+
+    conn = _catalog(tmp_path)
+    apply_reviewed_file(conn, _file(tmp_path, ROWS))
+    import_guide(conn, {"version": 1, "createdAt": "2026-11-24T02:00:00+0100", "priceGuides": [
+        {"idProduct": 805390, "low": 0.02, "trend": 0.03},
+        {"idProduct": 806408, "low": 0.02, "trend": 0.25},
+    ]})
+    request = SimpleNamespace(app=SimpleNamespace(state=SimpleNamespace(dbs=SimpleNamespace(catalog=conn))))
+    summary = get_card("en:sv08.5-001", request)
+    trends = {v.label: v.trend for v in summary.cardmarket_variants}
+    assert trends["Poké Ball"] == 0.25 and trends["Normal"] == 0.03
+
+
 def test_loading_again_replaces_the_list(tmp_path):
     conn = _catalog(tmp_path)
     apply_reviewed_file(conn, _file(tmp_path, ROWS))

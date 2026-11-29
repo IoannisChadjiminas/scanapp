@@ -48,6 +48,8 @@ class CardmarketVariant(BaseModel):
     # A reverse pattern or stamped promo sold as its own product, not a
     # listing of the card that the reverse holo filter applies to.
     pattern: bool = False
+    # The price file's trend for this listing's product, in euros, when known.
+    trend: float | None = None
 
 
 class Candidate(BaseModel):
