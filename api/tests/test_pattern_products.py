@@ -165,8 +165,12 @@ def test_a_pattern_photo_is_saved_on_first_request(tmp_path, monkeypatch):
 
 def test_the_shipped_list():
     rows = read_reviewed()
-    assert len(rows) == 2534
+    assert len(rows) == 2537
     by_product = {row["product_id"]: row for row in rows}
+    # Every Base Set Shadowless listing is one, Charmander's, Pikachu's and
+    # Machamp's included: without them eBay priced those slabs as Unlimited.
+    for product in (660182, 660169, 660220):
+        assert by_product[product]["pattern"] == "shadowless"
     # Cardmarket's V1 is the Poké Ball even where TCGdex says otherwise (White Flare Swadloon).
     assert by_product[836496]["pattern"] == "pokeball" and "-V1-" in by_product[836496]["url"]
     assert by_product[837231]["card_id"] == "ja:SV2a-001" and by_product[837231]["pattern"] == "masterball"
