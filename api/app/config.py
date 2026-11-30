@@ -478,6 +478,9 @@ class Settings(BaseSettings):
     # background when nobody is waiting. Each is one eBay search, two for a
     # card with more than a page of listings.
     ebay_background_daily: int = 200
+    # eBay lookups a day for slabs a collector is waiting for (one just added
+    # or scanned): read before the daily rereads, with their own allowance.
+    ebay_asked_daily: int = 1000
     # No paid read for a card whose Cardmarket trend is below this (EUR). A card
     # with no known trend is still read. 0 reads every card.
     # 0 = no flat floor: the value tiers in CARDMARKET_FRESH_TIERS decide.

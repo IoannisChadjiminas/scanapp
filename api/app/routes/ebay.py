@@ -106,6 +106,10 @@ def _graded_card(
     pattern = _pattern(catalog, card_id, listing)
     if pattern is None:
         return None
+    # Every 1st Edition copy is shadowless and sellers title it 1st Edition,
+    # rarely Shadowless as well: it is asked for as the 1st Edition card.
+    if pattern == "shadowless" and first_edition:
+        pattern = ""
     row = catalog.execute(
         "SELECT name, set_id, set_name, collector_number, language, cardmarket_url "
         "FROM cards WHERE id = ?",
