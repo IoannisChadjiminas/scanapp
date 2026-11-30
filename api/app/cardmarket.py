@@ -1412,12 +1412,18 @@ def apply_variants_to_candidate(
 ) -> None:
     card_id = str(item.get("card_id") or "")
     row = conn.execute("SELECT * FROM cards WHERE id = ?", (card_id,)).fetchone()
+    from app.price_sources import trend_for_url
+
     variants = (
         variants_for_row(conn, row, groups=groups, owners=owners)
         if row is not None
         else []
     )
-    item["cardmarket_variants"] = variants
+    # Each version with its own price file trend, as GET /cards/{id} sends
+    # them: a scan answered here prices every version the app offers.
+    item["cardmarket_variants"] = [
+        {**variant, "trend": trend_for_url(conn, variant.get("url"))} for variant in variants
+    ]
 
 
 def _clear_auto_product_url(conn: sqlite3.Connection, card_id: str, url: str) -> None:

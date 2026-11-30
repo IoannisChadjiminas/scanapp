@@ -103,6 +103,21 @@ def test_search_sends_versions_only_when_asked(tmp_path):
     assert [v.label for v in asked.items[0].cardmarket_variants] == ["Normal", "Poké Ball", "Master Ball"]
 
 
+def test_a_scan_candidate_carries_each_version_trend(tmp_path):
+    from app.cardmarket import apply_variants_to_candidate
+
+    conn = _catalog(tmp_path)
+    apply_reviewed_file(conn, _file(tmp_path, ROWS))
+    import_guide(conn, {"version": 1, "createdAt": "2026-11-24T02:00:00+0100", "priceGuides": [
+        {"idProduct": 805390, "low": 0.02, "trend": 0.03},
+        {"idProduct": 806408, "low": 0.02, "trend": 0.25},
+    ]})
+    item = {"card_id": "en:sv08.5-001"}
+    apply_variants_to_candidate(conn, item)
+    trends = {v["label"]: v["trend"] for v in item["cardmarket_variants"]}
+    assert trends["Poké Ball"] == 0.25 and trends["Normal"] == 0.03
+
+
 def test_loading_again_replaces_the_list(tmp_path):
     conn = _catalog(tmp_path)
     apply_reviewed_file(conn, _file(tmp_path, ROWS))
