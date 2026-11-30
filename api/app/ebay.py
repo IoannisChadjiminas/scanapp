@@ -111,13 +111,18 @@ _BAIT = re.compile(
     r"\bor\s+(?:lower|better|higher)\b|\?",
     re.IGNORECASE,
 )
-# A reverse pattern a copy can be: the words sellers title it with, and what
-# eBay is asked for. The other patterns Cardmarket lists (Energy, Team
-# Rocket) and the stamped promos have no settled wording in titles, so a
-# copy of one is not priced from eBay at all.
+# A version a copy can be, priced apart from the plain card: the words
+# sellers title it with, and what eBay is asked for. The reverse patterns,
+# and Base Set's Shadowless print, which sellers always name ("Blastoise
+# Shadowless PSA 10" sold for £18,100 against an Unlimited's hundreds;
+# without it a Shadowless slab was never priced, 30 November 2026). The
+# other patterns Cardmarket lists (Energy, Team Rocket) and the stamped
+# promos have no settled wording in titles, so a copy of one is not priced
+# from eBay at all.
 PATTERNS: dict[str, tuple[str, re.Pattern[str]]] = {
     key: (label, re.compile(words, re.IGNORECASE))
     for key, label, words in (
+        ("shadowless", "Shadowless", r"\bshadow\s*-?\s*less\b"),
         ("pokeball", "Poke Ball", r"\bpok[eé]\s*-?\s*ball\b"),
         ("masterball", "Master Ball", r"\bmaster\s*-?\s*ball\b"),
         ("loveball", "Love Ball", r"\blove\s*-?\s*ball\b"),
@@ -551,6 +556,7 @@ class Ebay:
         take: int = 5,
         least: int = 2,
         background_daily: int = 200,
+        asked_daily: int = 1000,
         client: httpx.Client | None = None,
     ) -> None:
         self._basic = base64.b64encode(f"{client_id}:{client_secret}".encode()).decode()
@@ -559,11 +565,19 @@ class Ebay:
         self.reuse_s = reuse_s
         self.take = take
         self.least = least
-        # Lookups nobody is waiting for: graded copies in collections, asked
-        # about one at a time, up to a number a day.
+        # Lookups nobody is waiting for: graded copies in collections read
+        # again each day, one at a time, up to a number a day.
         self.background_daily = background_daily
+        # Lookups a collector is waiting for (a slab just added or scanned,
+        # whose value the app asks for again shortly): first in line, with
+        # an allowance of their own, so the daily rereads never hold them up.
+        self.asked_daily = asked_daily
         self._wanted: dict[GradedCard, None] = {}
+        self._refresh: dict[GradedCard, None] = {}
+        # When each eBay search was made, by kind: only real searches count,
+        # not a card found already fresh.
         self._filled: list[float] = []
+        self._asked: list[float] = []
         self._filler: threading.Thread | None = None
         self._client = client or httpx.Client(
             base_url=HOSTS.get(environment, HOSTS["production"]),
@@ -612,7 +626,7 @@ class Ebay:
                 (time.time() - self.reuse_s,),
             ).fetchall()
         for (spec,) in rows:
-            self.want(GradedCard(**json.loads(spec)))
+            self.want(GradedCard(**json.loads(spec)), waiting=False)
         return len(rows)
 
     def keep_fresh(self, every_s: float = 3600) -> None:
@@ -672,32 +686,51 @@ class Ebay:
             ).fetchone()
         return None if row is None else (time.time() - float(row[0]), json.loads(row[1]))
 
-    def want(self, card: GradedCard) -> None:
-        """Asks eBay about the card in the background, when its turn comes."""
+    def want(self, card: GradedCard, *, waiting: bool = True) -> None:
+        """Asks eBay about the card in the background, when its turn comes:
+        before the daily rereads when a collector is [waiting] for it."""
         with self._lock:
-            self._wanted.setdefault(card, None)
+            if waiting:
+                self._refresh.pop(card, None)
+                self._wanted.setdefault(card, None)
+            elif card not in self._wanted:
+                self._refresh.setdefault(card, None)
             if self._filler is None or not self._filler.is_alive():
                 self._filler = threading.Thread(target=self._fill, name="ebay-fill", daemon=True)
                 self._filler.start()
 
+    def _next(self) -> tuple[GradedCard, list[float]] | None:
+        """The next card to read and the allowance it counts against: one a
+        collector waits for first. Called with the lock held. A queue out of
+        today's allowance keeps its cards until there is room again; the
+        hourly reread or the next request starts the reading again."""
+        day_ago = time.time() - 86400
+        self._asked = [at for at in self._asked if at > day_ago]
+        self._filled = [at for at in self._filled if at > day_ago]
+        for queue, spent, allowance in (
+            (self._wanted, self._asked, self.asked_daily),
+            (self._refresh, self._filled, self.background_daily),
+        ):
+            if queue and len(spent) < allowance:
+                card = next(iter(queue))
+                del queue[card]
+                return card, spent
+        return None
+
     def _fill(self) -> None:
         while True:
             with self._lock:
-                day_ago = time.time() - 86400
-                self._filled = [at for at in self._filled if at > day_ago]
-                if not self._wanted or len(self._filled) >= self.background_daily:
-                    # Out of work, or out of today's allowance: what is left
-                    # waits for the next request to start this again.
-                    if len(self._filled) >= self.background_daily:
-                        self._wanted.clear()
+                found = self._next()
+                if found is None:
                     self._filler = None
                     return
-                card = next(iter(self._wanted))
-                del self._wanted[card]
-                self._filled.append(time.time())
+            card, spent = found
+            if self.kept(card) is not None:
+                continue  # already fresh: no search, nothing spent
+            with self._lock:
+                spent.append(time.time())
             try:
-                if self.kept(card) is None:
-                    self.graded(card)
+                self.graded(card)
             except Exception as exc:  # one card failing does not stop the rest
                 log.warning("ebay background read failed error_type=%s", type(exc).__name__)
             time.sleep(1.0)
@@ -872,5 +905,6 @@ def from_settings(settings) -> Ebay | None:
         currency=settings.ebay_currency,
         reuse_s=max(300, int(settings.ebay_reuse_minutes) * 60),
         background_daily=max(0, int(settings.ebay_background_daily)),
+        asked_daily=max(0, int(settings.ebay_asked_daily)),
         path=settings.data_dir / "ebay.sqlite",
     ).daily()

@@ -3,6 +3,7 @@
 The title rules are checked against titles eBay returned on 21 November 2026.
 """
 
+import threading
 from dataclasses import replace
 
 import httpx
@@ -640,7 +641,7 @@ def test_a_collections_graded_copies_are_valued_from_what_is_held(tmp_path):
     catalog.commit()
     calls: list[str] = []
     reader = _reader(calls, [_item(f"Pikachu 58/102 Base Set PSA 10 #{n}", n) for n in (100, 120)])
-    reader.background_daily = 0  # nothing is fetched behind the test's back
+    reader.background_daily = reader.asked_daily = 0  # nothing is fetched behind the test's back
     app = FastAPI()
     app.include_router(router, prefix="/api/v1")
     app.state.dbs = type("Dbs", (), {"catalog": catalog})()
@@ -681,7 +682,7 @@ def test_the_price_move_needs_a_week_of_history_and_held_slabs_are_read_daily():
 
     calls: list[str] = []
     reader = _reader(calls, [_item(f"Charizard 4/102 Base Set PSA 9 #{n}", n) for n in (100, 120)])
-    reader.background_daily = 0
+    reader.background_daily = reader.asked_daily = 0
     # Today's price alone is no move.
     assert reader.graded(CHARIZARD)["average"] == 110.0
     assert reader.change(CHARIZARD) is None
@@ -950,4 +951,79 @@ def test_answers_stand_six_hours_by_default_and_the_window_is_a_setting(tmp_path
     reader.reuse_s = 4 * 3600
     hold(5 * 3600)
     assert reader.graded(PIKACHU)["average"] == 110.0 and calls
+    reader.close()
+
+
+BLASTOISE = GradedCard("Blastoise", "2", "PSA", "10", total=102, year=1999, set_name="Base Set")
+BLASTOISE_SHADOWLESS = replace(BLASTOISE, pattern="shadowless")
+
+
+def test_a_shadowless_copy_is_priced_from_shadowless_listings():
+    shadowless = "Pokemon Card PSA 10 Blastoise 2/102 Base Set Shadowless Holo GEM MT"
+    unlimited = "1999 Pokemon Base Set Blastoise 2/102 Holo PSA 10 GEM MINT"
+    first = "1999 Pokemon Base Set 1st Edition Blastoise 2/102 Shadowless PSA 10"
+    reprint = "PSA 10 Blastoise #2/102 Celebrations Holo Pokemon Shadowless"
+    # The Shadowless copy takes Shadowless listings only.
+    assert listing_is(shadowless, BLASTOISE_SHADOWLESS)
+    assert listing_is(shadowless.replace("Shadowless", "Shadow-less"), BLASTOISE_SHADOWLESS)
+    assert not listing_is(unlimited, BLASTOISE_SHADOWLESS)
+    assert not listing_is(first, BLASTOISE_SHADOWLESS)
+    assert not listing_is(reprint, BLASTOISE_SHADOWLESS)
+    # "Non-Shadowless" is the Unlimited print.
+    assert not listing_is(
+        "Blastoise 2/102 Base Set Non-Shadowless PSA 10", BLASTOISE_SHADOWLESS)
+    assert listing_is("Blastoise 2/102 Base Set Non-Shadowless PSA 10", BLASTOISE)
+    # The Unlimited copy never takes a Shadowless listing.
+    assert listing_is(unlimited, BLASTOISE)
+    assert not listing_is(shadowless, BLASTOISE)
+    # It is asked for by name.
+    assert BLASTOISE_SHADOWLESS.titled == "Blastoise Shadowless"
+
+
+def test_slabs_a_collector_waits_for_are_read_before_the_daily_rereads():
+    calls: list[str] = []
+    reader = _reader(calls, [_item(f"Charizard 4/102 Base Set PSA 9 #{n}", n) for n in (100, 120)])
+    # Hold the reading back while both queues fill.
+    with reader._lock:
+        reader._filler = threading.current_thread()
+    reader.want(UMBREON, waiting=False)
+    reader.want(CHARIZARD)
+    reader.want(MEW_JA, waiting=False)
+    with reader._lock:
+        order = [reader._next()[0] for _ in range(3)]
+        assert reader._next() is None
+    assert order == [CHARIZARD, UMBREON, MEW_JA]
+    reader.close()
+
+
+def test_the_allowance_counts_real_searches_and_keeps_the_queue():
+    calls: list[str] = []
+    reader = _reader(calls, [_item(f"Charizard 4/102 Base Set PSA 9 #{n}", n) for n in (100, 120)])
+    reader.graded(CHARIZARD)  # held and fresh
+    searched = len(calls)
+    reader.background_daily = 1
+    with reader._lock:
+        reader._filler = threading.current_thread()
+    reader.want(CHARIZARD, waiting=False)
+    reader.want(UMBREON, waiting=False)
+    with reader._lock:
+        reader._filler = None
+    reader._fill()
+    # The fresh Charizard cost nothing; Umbreon took the one search allowed.
+    assert len(reader._filled) == 1 and len(calls) > searched
+    # Out of today's allowance, a reread waits in the queue, not dropped.
+    def queue(card, waiting):
+        with reader._lock:
+            reader._filler = threading.current_thread()
+        reader.want(card, waiting=waiting)
+        with reader._lock:
+            reader._filler = None
+        reader._fill()
+
+    queue(MEW_JA, False)
+    assert MEW_JA in reader._refresh and not reader._asked
+    # One a collector waits for still goes ahead, out of its own allowance.
+    queue(MEW_JA, True)
+    assert MEW_JA not in reader._refresh
+    assert len(reader._asked) == 1
     reader.close()
