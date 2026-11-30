@@ -51,6 +51,19 @@ def _product(request: Request, card_id: str, url: str | None):
     except sqlite3.OperationalError:
         other = None
     if other is None:
+        # A pattern or stamped copy (Poké Ball, Cosmos holo, a store stamp) is
+        # a product of its own: priced as itself, or not at all, never as the
+        # plain card (Noibat's Poké Ball linked to the plain Noibat until 30
+        # November 2026).
+        try:
+            pattern = catalog.execute(
+                "SELECT product_id FROM cardmarket_pattern_products WHERE url = ? AND card_id = ?",
+                (picked, card_id),
+            ).fetchone()
+        except sqlite3.OperationalError:
+            pattern = None
+        if pattern is not None:
+            return row, int(pattern["product_id"])
         return row, main
     return row, product_id_for_url(catalog, picked)
 

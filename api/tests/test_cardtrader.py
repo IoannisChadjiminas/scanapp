@@ -243,6 +243,16 @@ def test_a_picked_listing_is_priced_as_its_own_product(tmp_path):
             "(url, source, card_id, matched, imported_at, product_id) VALUES (?, 'test', ?, 1, '', ?)",
             (url, "base1-58", product),
         )
+    # Patterns and stamped copies are products of their own, kept apart.
+    from app.pattern_products import SCHEMA as PATTERNS
+
+    ball = "https://www.cardmarket.com/en/Pokemon/Products/Singles/Base-Set-Additionals/Pikachu-V1-xBS058"
+    stamp = "https://www.cardmarket.com/en/Pokemon/Products/Singles/Base-Set-Additionals/Pikachu-V2-xBS058"
+    catalog.executescript(PATTERNS)
+    catalog.executemany(
+        "INSERT INTO cardmarket_pattern_products (product_id, card_id, pattern, url, image) VALUES (?, 'base1-58', ?, ?, '')",
+        [(555001, "pokeball", ball), (777001, "stamp", stamp)],
+    )
     catalog.commit()
 
     store = TcgplayerPrices(tmp_path / "tcgplayer.sqlite", client=httpx.Client(
@@ -282,6 +292,12 @@ def test_a_picked_listing_is_priced_as_its_own_product(tmp_path):
     # A listing whose product is not known shows nothing, never another version's price.
     assert amounts("cardtrader", unknown) == []
     assert amounts("tcgplayer", unknown) == []
+    # A pattern is priced as its own product; one CardTrader does not list
+    # shows nothing rather than the plain card.
+    assert amounts("cardtrader", ball) == [9.0]
+    assert amounts("tcgplayer", ball)[0] == 60.0
+    assert amounts("cardtrader", stamp) == []
+    assert amounts("tcgplayer", stamp) == []
 
     # The card's price over time, from what was kept: Cardmarket's trend on
     # the days it changed, TCGplayer's price on the days it moved, each line
