@@ -14,6 +14,13 @@ a later catalogue that fixed the row differently is left alone.
 - ``unlink``: the listing ``url`` stops being a listing of ``card_id``.
 - ``replace_url``: the card's address ``url`` becomes ``new_url``. Its listing
   row moves too (with ``new_image``), unless a ``new_url`` row already exists.
+- ``link_product``: a card with the address ``url`` and no Cardmarket product
+  gets the address ``new_url`` and the product named by ``new_image`` (the
+  address of the product's own photo), and ``new_url`` becomes its listing.
+- ``add_listing``: ``url`` becomes a listing of ``card_id`` with the photo
+  address ``new_image``, which names its product. An existing listing of the
+  card without a photo address gets it; a listing of another card is left
+  alone.
 
 See docs/planetscale-staging.md.
 """
@@ -23,8 +30,10 @@ import csv
 import sqlite3
 from pathlib import Path
 
+from app.cardmarket import listing_product_id
+
 CORRECTIONS = Path(__file__).with_name("catalogue_corrections.csv")
-ACTIONS = {"unlink", "replace_url"}
+ACTIONS = {"unlink", "replace_url", "link_product", "add_listing"}
 
 
 def load(path: Path = CORRECTIONS) -> list[dict[str, str]]:
@@ -33,8 +42,10 @@ def load(path: Path = CORRECTIONS) -> list[dict[str, str]]:
     for row in rows:
         if row["action"] not in ACTIONS or not row["url"] or not row["card_id"]:
             raise ValueError(f"bad catalogue correction: {row['url']}")
-        if row["action"] == "replace_url" and not row["new_url"]:
-            raise ValueError(f"replace_url without new_url: {row['url']}")
+        if row["action"] in {"replace_url", "link_product"} and not row["new_url"]:
+            raise ValueError(f"{row['action']} without new_url: {row['url']}")
+        if row["action"] in {"link_product", "add_listing"} and listing_product_id(row["new_image"]) is None:
+            raise ValueError(f"{row['action']} without a product photo address: {row['url']}")
     return rows
 
 
@@ -45,6 +56,17 @@ def apply(conn: sqlite3.Connection, schema: str = "main", path: Path = CORRECTIO
     changed = 0
     for row in load(path):
         url, card = row["url"], row["card_id"]
+        if row["action"] == "link_product":
+            linked = conn.execute(
+                f"UPDATE {cards} SET cardmarket_url=?, cardmarket_id=? WHERE id=? AND cardmarket_url=? AND cardmarket_id IS NULL",
+                (row["new_url"], listing_product_id(row["new_image"]), card, url)).rowcount
+            changed += linked
+            if linked:
+                changed += _add_listing(conn, schema, row["new_url"], card, row["new_image"], row["date"])
+            continue
+        if row["action"] == "add_listing":
+            changed += _add_listing(conn, schema, url, card, row["new_image"], row["date"])
+            continue
         if row["action"] == "unlink":
             changed += conn.execute(
                 f"UPDATE {products} SET matched=0, card_id=NULL WHERE url=? AND card_id=?", (url, card)).rowcount
@@ -59,3 +81,26 @@ def apply(conn: sqlite3.Connection, schema: str = "main", path: Path = CORRECTIO
         changed += conn.execute(
             f"UPDATE {products} SET url=?{image} WHERE url=? AND card_id=?", params).rowcount
     return changed
+
+
+def _add_listing(conn: sqlite3.Connection, schema: str, url: str, card: str, image: str, date: str) -> int:
+    """Make ``url`` a listing of ``card`` with the photo address ``image``."""
+    products = f"{schema}.cardmarket_expansion_products"
+    columns = {r[1] for r in conn.execute(f"PRAGMA {schema}.table_info(cardmarket_expansion_products)")}
+    existing = conn.execute(f"SELECT card_id FROM {products} WHERE url=?", (url,)).fetchone()
+    if existing is not None:
+        if existing[0] != card or "listing_image_url" not in columns:
+            return 0
+        return conn.execute(
+            f"UPDATE {products} SET listing_image_url=? WHERE url=? AND card_id=? AND listing_image_url IS NULL",
+            (image, url, card)).rowcount
+    name = conn.execute(f"SELECT name FROM {schema}.cards WHERE id=?", (card,)).fetchone()
+    if name is None:
+        return 0
+    values = {"url": url, "expansion": url.rstrip("/").split("/")[-2], "name": name[0],
+              "source": "catalogue-correction", "page_url": url.rsplit("/", 1)[0], "card_id": card,
+              "matched": 1, "imported_at": date, "listing_image_url": image}
+    values = {k: v for k, v in values.items() if k in columns}
+    conn.execute(f"INSERT INTO {products}({','.join(values)}) VALUES ({','.join('?' for _ in values)})",
+                 tuple(values.values()))
+    return 1

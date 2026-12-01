@@ -63,3 +63,58 @@ def test_a_listing_linked_elsewhere_by_a_later_catalogue_is_kept(tmp_path):
     _product(conn, foreign["url"], "ja:some-card")
     assert catalogue_corrections.apply(conn) == 0
     assert tuple(conn.execute("SELECT card_id,matched FROM cardmarket_expansion_products").fetchone()) == ("ja:some-card", 1)
+
+
+MEP = "https://www.cardmarket.com/en/Pokemon/Products/Singles/MEP-Black-Star-Promos/"
+
+
+def _photo(product):
+    return f"https://product-images.s3.cardmarket.com/51/MEP/{product}/{product}.jpg"
+
+
+def test_mep_120_gets_its_product_and_both_listings(tmp_path):
+    """1 December 2026: MEP 120's address was gone from Cardmarket and it had no product."""
+    from app.price_sources import product_id_for_url
+
+    conn = _catalogue(tmp_path)
+    conn.execute("INSERT INTO cards(id,provider_id,set_id,name,set_name,collector_number,language,cardmarket_url)"
+                 " VALUES ('en:mep-120','mep-120','mep','Celebratory Fanfare','MEP','120','en',?)",
+                 (MEP + "Celebratory-Fanfare-MEP120",))
+    catalogue_corrections.apply(conn)
+
+    card = conn.execute("SELECT cardmarket_url, cardmarket_id FROM cards WHERE id='en:mep-120'").fetchone()
+    assert tuple(card) == (MEP + "Celebratory-Fanfare-V1-MEP120", 903004)
+    listings = conn.execute("SELECT url FROM cardmarket_expansion_products WHERE card_id='en:mep-120' AND matched=1"
+                            " ORDER BY url").fetchall()
+    assert [r[0].rsplit("/", 1)[1] for r in listings] == ["Celebratory-Fanfare-V1-MEP120", "Celebratory-Fanfare-V2-MEP120"]
+    assert product_id_for_url(conn, MEP + "Celebratory-Fanfare-V2-MEP120") == 914431
+
+    assert catalogue_corrections.apply(conn) == 0
+
+
+def test_a_listing_without_its_product_gets_its_photo_address(tmp_path):
+    """MERGE1 linked MEP 111-117's V2 listings without a photo address, so no product."""
+    from app.price_sources import product_id_for_url
+
+    conn = _catalogue(tmp_path)
+    conn.execute("INSERT INTO cards(id,provider_id,set_id,name,set_name,collector_number,language,cardmarket_id,cardmarket_url)"
+                 " VALUES ('en:mep-111','mep-111','mep','Masquerain','MEP','111','en',921287,?)",
+                 (MEP + "Masquerain-V1-MEP111",))
+    _product(conn, MEP + "Masquerain-V1-MEP111", "en:mep-111")
+    _product(conn, MEP + "Masquerain-V2-MEP111", "en:mep-111")
+    assert product_id_for_url(conn, MEP + "Masquerain-V2-MEP111") is None
+
+    assert catalogue_corrections.apply(conn) == 1
+    assert product_id_for_url(conn, MEP + "Masquerain-V2-MEP111") == 921288
+    assert conn.execute("SELECT count(*) FROM cardmarket_expansion_products").fetchone()[0] == 2
+    assert catalogue_corrections.apply(conn) == 0
+
+
+def test_a_card_that_already_has_a_product_is_not_relinked(tmp_path):
+    conn = _catalogue(tmp_path)
+    conn.execute("INSERT INTO cards(id,provider_id,set_id,name,set_name,collector_number,language,cardmarket_id,cardmarket_url)"
+                 " VALUES ('en:mep-120','mep-120','mep','Celebratory Fanfare','MEP','120','en',1,?)",
+                 (MEP + "Celebratory-Fanfare-MEP120",))
+    catalogue_corrections.apply(conn)
+    assert conn.execute("SELECT cardmarket_id FROM cards").fetchone()[0] == 1
+    assert conn.execute("SELECT count(*) FROM cardmarket_expansion_products WHERE url LIKE '%V1-MEP120'").fetchone()[0] == 0

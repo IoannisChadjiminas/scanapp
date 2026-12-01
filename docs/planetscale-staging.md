@@ -1,5 +1,17 @@
 # Staging catalogue source
 
+## MEP 120 and MEP 111-117 V2 products linked at load — 2026-12-01
+
+`en:mep-120` Celebratory Fanfare had no Cardmarket product and an address Cardmarket no longer has
+(it split the card into `-V1-MEP120` and `-V2-MEP120`), so it could never show a price or versions.
+MERGE1's V2 listings of MEP 111-114 and 117 had no photo address, so their products (and prices)
+were unknown. Read on Cardmarket on 1 December 2026: MEP 120 V1 is 903004 and V2 914431; the V2s of
+111, 112, 113, 114 and 117 are 921288, 921290, 921292, 921294 and 922656. Two new actions in
+`api/app/catalogue_corrections.csv` apply this at load: `link_product` (a card with that address and
+no product gets the new address, the product and its listing) and `add_listing` (a listing of the
+card, or the missing photo address of one). No release was needed. Cardmarket has no offers for
+MEP 120 yet, so it shows no price until someone lists it.
+
 ## Companion sets folded in, catalogue MERGE1 — 2026-12-01
 
 Staging serves `PS-CATALOGUE-EN-JA-MERGE1-20261130` (schema `pokesingle_completion_20261130_merge1`,
