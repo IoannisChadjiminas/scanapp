@@ -72,7 +72,8 @@ def main():
     pcolumns = [d[0] for d in product.description]
     local.execute('CREATE TABLE IF NOT EXISTS cardmarket_expansion_products(' + ','.join(pcolumns) + ')')
     while rows := product.fetchmany(2000):
-        local.executemany(f"INSERT INTO cardmarket_expansion_products VALUES ({','.join('?' for _ in pcolumns)})", rows)
+        local.executemany(f"INSERT INTO cardmarket_expansion_products({','.join(pcolumns)}) "
+                          f"VALUES ({','.join('?' for _ in pcolumns)})", rows)
     local.commit()
     cards = local.execute('SELECT count(*) FROM cards').fetchone()[0]
     products = local.execute('SELECT count(*) FROM cardmarket_expansion_products').fetchone()[0]

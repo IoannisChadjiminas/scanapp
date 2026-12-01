@@ -1,5 +1,14 @@
 # Staging catalogue source
 
+## Companion sets folded in, catalogue MERGE1 — 2026-12-01
+
+Staging serves `PS-CATALOGUE-EN-JA-MERGE1-20261130` (schema `pokesingle_completion_20261130_merge1`,
+features and artwork `20261130-merge1`): RAR3 with the 228 cards of 35 companion sets (`pc-*`,
+`pooka-*`) moved into their main sets under the main set's ids, 92 of them given Limitless
+rarities, `ja:neo4-229` renumbered `ja:neo4-024`, MEP 111-117 and 12 Lycanroc kit energies added.
+The phone index moved with it (`8a44d63c...`, run 4 `347edb7e...`). Gate clean (renamed ids only).
+Record: `docs/catalogue-merge1-20261130.md`.
+
 ## Japanese rarities from Limitless, catalogue RAR3 — 2026-11-27
 
 Staging serves `PS-CATALOGUE-EN-JA-RAR3-20261127` (schema `pokesingle_completion_20261127_rar3`,

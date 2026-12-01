@@ -1,0 +1,2397 @@
+{
+ "release": "PS-CATALOGUE-EN-JA-MERGE1-20261130",
+ "schema": "pokesingle_completion_20261130_merge1",
+ "parent": "pokesingle_completion_20261127_rar3",
+ "renamed": [
+  {
+   "old": "ja:pooka-rulers-of-the-heavens-8",
+   "new": "ja:jr-rulers-of-the-heavens-008",
+   "set_id": "jr-rulers-of-the-heavens",
+   "number": "008",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-wild-blaze-60",
+   "new": "ja:XY2-060",
+   "set_id": "XY2",
+   "number": "060",
+   "printed": "060/080",
+   "rarity": "Rare",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-dark-rush-14",
+   "new": "ja:BW4-014",
+   "set_id": "BW4",
+   "number": "014",
+   "printed": "014/069",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-dark-rush-15",
+   "new": "ja:BW4-015",
+   "set_id": "BW4",
+   "number": "015",
+   "printed": "015/069",
+   "rarity": "Rare",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-dark-rush-28",
+   "new": "ja:BW4-028",
+   "set_id": "BW4",
+   "number": "028",
+   "printed": "028/069",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-dark-rush-29",
+   "new": "ja:BW4-029",
+   "set_id": "BW4",
+   "number": "029",
+   "printed": "029/069",
+   "rarity": "Uncommon",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-dark-rush-30",
+   "new": "ja:BW4-030",
+   "set_id": "BW4",
+   "number": "030",
+   "printed": "030/069",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-dark-rush-31",
+   "new": "ja:BW4-031",
+   "set_id": "BW4",
+   "number": "031",
+   "printed": "031/069",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-dark-rush-32",
+   "new": "ja:BW4-032",
+   "set_id": "BW4",
+   "number": "032",
+   "printed": "032/069",
+   "rarity": "Rare",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-dragon-selection-13",
+   "new": "ja:DS-013",
+   "set_id": "DS",
+   "number": "013",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "Limitless shows no rarity"
+  },
+  {
+   "old": "ja:pc-dragon-selection-14",
+   "new": "ja:DS-014",
+   "set_id": "DS",
+   "number": "014",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "Limitless shows no rarity"
+  },
+  {
+   "old": "ja:pc-dragon-selection-15",
+   "new": "ja:DS-015",
+   "set_id": "DS",
+   "number": "015",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "Limitless shows no rarity"
+  },
+  {
+   "old": "ja:pc-dragon-selection-16",
+   "new": "ja:DS-016",
+   "set_id": "DS",
+   "number": "016",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "Limitless shows no rarity"
+  },
+  {
+   "old": "ja:pc-dragon-selection-17",
+   "new": "ja:DS-017",
+   "set_id": "DS",
+   "number": "017",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "Limitless shows no rarity"
+  },
+  {
+   "old": "ja:pc-dragon-selection-19",
+   "new": "ja:DS-019",
+   "set_id": "DS",
+   "number": "019",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "Limitless shows no rarity"
+  },
+  {
+   "old": "ja:pc-emerald-break-14",
+   "new": "ja:XY6-014",
+   "set_id": "XY6",
+   "number": "014",
+   "printed": "014/078",
+   "rarity": "Uncommon",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-explosive-flame-walker-1",
+   "new": "ja:S2a-001",
+   "set_id": "S2a",
+   "number": "001",
+   "printed": null,
+   "rarity": "Double rare",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-explosive-flame-walker-14",
+   "new": "ja:S2a-014",
+   "set_id": "S2a",
+   "number": "014",
+   "printed": null,
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-explosive-flame-walker-15",
+   "new": "ja:S2a-015",
+   "set_id": "S2a",
+   "number": "015",
+   "printed": null,
+   "rarity": "Uncommon",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-megalo-cannon-7",
+   "new": "ja:BW9-007",
+   "set_id": "BW9",
+   "number": "007",
+   "printed": "007/076",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-megalo-cannon-8",
+   "new": "ja:BW9-008",
+   "set_id": "BW9",
+   "number": "008",
+   "printed": "008/076",
+   "rarity": "Uncommon",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-phantom-gate-29",
+   "new": "ja:XY4-029",
+   "set_id": "XY4",
+   "number": "029",
+   "printed": null,
+   "rarity": "Rare",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-phantom-gate-55",
+   "new": "ja:XY4-055",
+   "set_id": "XY4",
+   "number": "055",
+   "printed": null,
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-phantom-gate-56",
+   "new": "ja:XY4-056",
+   "set_id": "XY4",
+   "number": "056",
+   "printed": null,
+   "rarity": "Uncommon",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-phantom-gate-90",
+   "new": "ja:XY4-090",
+   "set_id": "XY4",
+   "number": "090",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "no mapping for Limitless \"Secret Rare\""
+  },
+  {
+   "old": "ja:pc-plasma-gale-15",
+   "new": "ja:BW7-015",
+   "set_id": "BW7",
+   "number": "015",
+   "printed": "015/070",
+   "rarity": "Uncommon",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-plasma-gale-21",
+   "new": "ja:BW7-021",
+   "set_id": "BW7",
+   "number": "021",
+   "printed": "021/070",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-plasma-gale-22",
+   "new": "ja:BW7-022",
+   "set_id": "BW7",
+   "number": "022",
+   "printed": "022/070",
+   "rarity": "Uncommon",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-rage-of-the-broken-sky-22",
+   "new": "ja:XY9-022",
+   "set_id": "XY9",
+   "number": "022",
+   "printed": "022/080",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-rage-of-the-broken-sky-23",
+   "new": "ja:XY9-023",
+   "set_id": "XY9",
+   "number": "023",
+   "printed": "023/080",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-rage-of-the-broken-sky-24",
+   "new": "ja:XY9-024",
+   "set_id": "XY9",
+   "number": "024",
+   "printed": "024/080",
+   "rarity": "Uncommon",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-rage-of-the-broken-sky-25",
+   "new": "ja:XY9-025",
+   "set_id": "XY9",
+   "number": "025",
+   "printed": "025/080",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-rage-of-the-broken-sky-26",
+   "new": "ja:XY9-026",
+   "set_id": "XY9",
+   "number": "026",
+   "printed": "026/080",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-rage-of-the-broken-sky-31",
+   "new": "ja:XY9-031",
+   "set_id": "XY9",
+   "number": "031",
+   "printed": "031/080",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-rage-of-the-broken-sky-32",
+   "new": "ja:XY9-032",
+   "set_id": "XY9",
+   "number": "032",
+   "printed": "032/080",
+   "rarity": "Uncommon",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-rage-of-the-broken-sky-44",
+   "new": "ja:XY9-044",
+   "set_id": "XY9",
+   "number": "044",
+   "printed": "044/080",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-red-collection-10",
+   "new": "ja:BW2-010",
+   "set_id": "BW2",
+   "number": "010",
+   "printed": "010/066",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-red-collection-18",
+   "new": "ja:BW2-018",
+   "set_id": "BW2",
+   "number": "018",
+   "printed": "018/066",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-red-collection-19",
+   "new": "ja:BW2-019",
+   "set_id": "BW2",
+   "number": "019",
+   "printed": "019/066",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-red-collection-20",
+   "new": "ja:BW2-020",
+   "set_id": "BW2",
+   "number": "020",
+   "printed": "020/066",
+   "rarity": "Uncommon",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-shiny-collection-2",
+   "new": "ja:SC-002",
+   "set_id": "SC",
+   "number": "002",
+   "printed": "002/020",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-wild-blaze-14",
+   "new": "ja:XY2-014",
+   "set_id": "XY2",
+   "number": "014",
+   "printed": "014/080",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-wild-blaze-56",
+   "new": "ja:XY2-056",
+   "set_id": "XY2",
+   "number": "056",
+   "printed": "056/080",
+   "rarity": "Rare",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-wild-blaze-59",
+   "new": "ja:XY2-059",
+   "set_id": "XY2",
+   "number": "059",
+   "printed": "059/080",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pooka-wak-3",
+   "new": "ja:WAK-003",
+   "set_id": "WAK",
+   "number": "003",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "Limitless shows no rarity"
+  },
+  {
+   "old": "ja:pooka-wcs23-8",
+   "new": "ja:WCS23-008",
+   "set_id": "WCS23",
+   "number": "008",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "Limitless shows no rarity"
+  },
+  {
+   "old": "ja:pc-dark-rush-18",
+   "new": "ja:BW4-018",
+   "set_id": "BW4",
+   "number": "018",
+   "printed": "018/069",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-plasma-gale-4",
+   "new": "ja:BW7-004",
+   "set_id": "BW7",
+   "number": "004",
+   "printed": "004/070",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-emerald-break-90",
+   "new": "ja:XY6-090",
+   "set_id": "XY6",
+   "number": "090",
+   "printed": "090/078",
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-rising-fist-41",
+   "new": "ja:XY3-041",
+   "set_id": "XY3",
+   "number": "041",
+   "printed": null,
+   "rarity": "Uncommon",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pooka-cp3-5",
+   "new": "ja:CP3-005",
+   "set_id": "CP3",
+   "number": "005",
+   "printed": "005/032",
+   "rarity": "Uncommon",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-dark-rush-16",
+   "new": "ja:BW4-016",
+   "set_id": "BW4",
+   "number": "016",
+   "printed": "016/069",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-plasma-gale-33",
+   "new": "ja:BW7-033",
+   "set_id": "BW7",
+   "number": "033",
+   "printed": "033/070",
+   "rarity": "Uncommon",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pooka-wcp-14",
+   "new": "ja:WCP-014",
+   "set_id": "WCP",
+   "number": "014",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-plasma-gale-27",
+   "new": "ja:BW7-027",
+   "set_id": "BW7",
+   "number": "027",
+   "printed": "027/070",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-plasma-gale-42",
+   "new": "ja:BW7-042",
+   "set_id": "BW7",
+   "number": "042",
+   "printed": "042/070",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pooka-wcp-12",
+   "new": "ja:WCP-012",
+   "set_id": "WCP",
+   "number": "012",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-dragon-selection-10",
+   "new": "ja:DS-010",
+   "set_id": "DS",
+   "number": "010",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "Limitless shows no rarity"
+  },
+  {
+   "old": "ja:pc-dark-rush-25",
+   "new": "ja:BW4-025",
+   "set_id": "BW4",
+   "number": "025",
+   "printed": "025/069",
+   "rarity": "Rare",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-dragon-selection-11",
+   "new": "ja:DS-011",
+   "set_id": "DS",
+   "number": "011",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "Limitless shows no rarity"
+  },
+  {
+   "old": "ja:pc-wild-blaze-34",
+   "new": "ja:XY2-034",
+   "set_id": "XY2",
+   "number": "034",
+   "printed": "034/080",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-wild-blaze-58",
+   "new": "ja:XY2-058",
+   "set_id": "XY2",
+   "number": "058",
+   "printed": "058/080",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pooka-wcp-9",
+   "new": "ja:WCP-009",
+   "set_id": "WCP",
+   "number": "009",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-dark-rush-33",
+   "new": "ja:BW4-033",
+   "set_id": "BW4",
+   "number": "033",
+   "printed": "033/069",
+   "rarity": "Uncommon",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-xy-beginning-set-39",
+   "new": "ja:HXY-039",
+   "set_id": "HXY",
+   "number": "039",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "Limitless shows no rarity"
+  },
+  {
+   "old": "ja:pc-dragon-selection-4",
+   "new": "ja:DS-004",
+   "set_id": "DS",
+   "number": "004",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "Limitless shows no rarity"
+  },
+  {
+   "old": "ja:pooka-wcp-26",
+   "new": "ja:WCP-026",
+   "set_id": "WCP",
+   "number": "026",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-dark-rush-34",
+   "new": "ja:BW4-034",
+   "set_id": "BW4",
+   "number": "034",
+   "printed": "034/069",
+   "rarity": "Uncommon",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-dark-rush-4",
+   "new": "ja:BW4-004",
+   "set_id": "BW4",
+   "number": "004",
+   "printed": "004/069",
+   "rarity": "Uncommon",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pooka-wcp-33",
+   "new": "ja:WCP-033",
+   "set_id": "WCP",
+   "number": "033",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-wcp-35",
+   "new": "ja:WCP-035",
+   "set_id": "WCP",
+   "number": "035",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-wcp-42",
+   "new": "ja:WCP-042",
+   "set_id": "WCP",
+   "number": "042",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-reviving-legends-16",
+   "new": "ja:L2-016",
+   "set_id": "L2",
+   "number": "016",
+   "printed": "016/080",
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-dragon-selection-7",
+   "new": "ja:DS-007",
+   "set_id": "DS",
+   "number": "007",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "Limitless shows no rarity"
+  },
+  {
+   "old": "ja:pooka-undone-seal-10",
+   "new": "ja:jr-undone-seal-010",
+   "set_id": "jr-undone-seal",
+   "number": "010",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-rising-fist-27",
+   "new": "ja:XY3-027",
+   "set_id": "XY3",
+   "number": "027",
+   "printed": null,
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-dragon-selection-6",
+   "new": "ja:DS-006",
+   "set_id": "DS",
+   "number": "006",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "Limitless shows no rarity"
+  },
+  {
+   "old": "ja:pooka-wcp-53",
+   "new": "ja:WCP-053",
+   "set_id": "WCP",
+   "number": "053",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-wcp-74",
+   "new": "ja:WCP-074",
+   "set_id": "WCP",
+   "number": "074",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-dragon-selection-1",
+   "new": "ja:DS-001",
+   "set_id": "DS",
+   "number": "001",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "Limitless shows no rarity"
+  },
+  {
+   "old": "ja:pc-dragon-selection-3",
+   "new": "ja:DS-003",
+   "set_id": "DS",
+   "number": "003",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "Limitless shows no rarity"
+  },
+  {
+   "old": "ja:pc-emerald-break-38",
+   "new": "ja:XY6-038",
+   "set_id": "XY6",
+   "number": "038",
+   "printed": "038/078",
+   "rarity": "Uncommon",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-explosive-flame-walker-29",
+   "new": "ja:S2a-029",
+   "set_id": "S2a",
+   "number": "029",
+   "printed": null,
+   "rarity": "Uncommon",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pooka-adv-expansion-pack-27",
+   "new": "ja:jr-adv-expansion-pack-027",
+   "set_id": "jr-adv-expansion-pack",
+   "number": "027",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-clash-at-the-summit-19",
+   "new": "ja:L3-019",
+   "set_id": "L3",
+   "number": "019",
+   "printed": "019/080",
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-miracle-of-the-desert-7",
+   "new": "ja:jr-miracle-of-the-desert-007",
+   "set_id": "jr-miracle-of-the-desert",
+   "number": "007",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-adv-expansion-pack-24",
+   "new": "ja:jr-adv-expansion-pack-024",
+   "set_id": "jr-adv-expansion-pack",
+   "number": "024",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-dragon-selection-9",
+   "new": "ja:DS-009",
+   "set_id": "DS",
+   "number": "009",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "Limitless shows no rarity"
+  },
+  {
+   "old": "ja:pc-reviving-legends-25",
+   "new": "ja:L2-025",
+   "set_id": "L2",
+   "number": "025",
+   "printed": "025/080",
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-wcp-85",
+   "new": "ja:WCP-085",
+   "set_id": "WCP",
+   "number": "085",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-clash-at-the-summit-10",
+   "new": "ja:L3-010",
+   "set_id": "L3",
+   "number": "010",
+   "printed": "010/080",
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-explosive-flame-walker-38",
+   "new": "ja:S2a-038",
+   "set_id": "S2a",
+   "number": "038",
+   "printed": null,
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-clash-at-the-summit-64",
+   "new": "ja:L3-064",
+   "set_id": "L3",
+   "number": "064",
+   "printed": "064/080",
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-clash-at-the-summit-11",
+   "new": "ja:L3-011",
+   "set_id": "L3",
+   "number": "011",
+   "printed": "011/080",
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-explosive-flame-walker-2",
+   "new": "ja:S2a-002",
+   "set_id": "S2a",
+   "number": "002",
+   "printed": null,
+   "rarity": "Double rare",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pooka-undone-seal-26",
+   "new": "ja:jr-undone-seal-026",
+   "set_id": "jr-undone-seal",
+   "number": "026",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-clash-at-the-summit-20",
+   "new": "ja:L3-020",
+   "set_id": "L3",
+   "number": "020",
+   "printed": "020/080",
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-explosive-flame-walker-39",
+   "new": "ja:S2a-039",
+   "set_id": "S2a",
+   "number": "039",
+   "printed": null,
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-emerald-break-43",
+   "new": "ja:XY6-043",
+   "set_id": "XY6",
+   "number": "043",
+   "printed": "043/078",
+   "rarity": "Rare",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-explosive-flame-walker-40",
+   "new": "ja:S2a-040",
+   "set_id": "S2a",
+   "number": "040",
+   "printed": null,
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-emerald-break-54",
+   "new": "ja:XY6-054",
+   "set_id": "XY6",
+   "number": "054",
+   "printed": "054/078",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-clash-at-the-summit-26",
+   "new": "ja:L3-026",
+   "set_id": "L3",
+   "number": "026",
+   "printed": "026/080",
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-clash-at-the-summit-29",
+   "new": "ja:L3-029",
+   "set_id": "L3",
+   "number": "029",
+   "printed": "029/080",
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-clash-at-the-summit-27",
+   "new": "ja:L3-027",
+   "set_id": "L3",
+   "number": "027",
+   "printed": "027/080",
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-explosive-flame-walker-77",
+   "new": "ja:S2a-077",
+   "set_id": "S2a",
+   "number": "077",
+   "printed": null,
+   "rarity": "Ultra Rare",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-emerald-break-55",
+   "new": "ja:XY6-055",
+   "set_id": "XY6",
+   "number": "055",
+   "printed": "055/078",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-clash-at-the-summit-30",
+   "new": "ja:L3-030",
+   "set_id": "L3",
+   "number": "030",
+   "printed": "030/080",
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-adv-expansion-pack-49",
+   "new": "ja:jr-adv-expansion-pack-049",
+   "set_id": "jr-adv-expansion-pack",
+   "number": "049",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-dragon-selection-2",
+   "new": "ja:DS-002",
+   "set_id": "DS",
+   "number": "002",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "Limitless shows no rarity"
+  },
+  {
+   "old": "ja:pc-explosive-flame-walker-32",
+   "new": "ja:S2a-032",
+   "set_id": "S2a",
+   "number": "032",
+   "printed": null,
+   "rarity": "Uncommon",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-clash-at-the-summit-52",
+   "new": "ja:L3-052",
+   "set_id": "L3",
+   "number": "052",
+   "printed": "052/080",
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-clash-at-the-summit-4",
+   "new": "ja:L3-004",
+   "set_id": "L3",
+   "number": "004",
+   "printed": "004/080",
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-clash-at-the-summit-67",
+   "new": "ja:L3-067",
+   "set_id": "L3",
+   "number": "067",
+   "printed": "067/080",
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-clash-at-the-summit-7",
+   "new": "ja:L3-007",
+   "set_id": "L3",
+   "number": "007",
+   "printed": "007/080",
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-adv-expansion-pack-6",
+   "new": "ja:jr-adv-expansion-pack-006",
+   "set_id": "jr-adv-expansion-pack",
+   "number": "006",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-cp3-13",
+   "new": "ja:CP3-013",
+   "set_id": "CP3",
+   "number": "013",
+   "printed": "013/032",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pooka-l2-80",
+   "new": "ja:L2-080",
+   "set_id": "L2",
+   "number": "080",
+   "printed": "080/080",
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-undone-seal-3",
+   "new": "ja:jr-undone-seal-003",
+   "set_id": "jr-undone-seal",
+   "number": "003",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-plasma-gale-55",
+   "new": "ja:BW7-055",
+   "set_id": "BW7",
+   "number": "055",
+   "printed": "055/070",
+   "rarity": "Uncommon",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-megalo-cannon-33",
+   "new": "ja:BW9-033",
+   "set_id": "BW9",
+   "number": "033",
+   "printed": "033/076",
+   "rarity": "Rare",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-plasma-gale-56",
+   "new": "ja:BW7-056",
+   "set_id": "BW7",
+   "number": "056",
+   "printed": "056/070",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-reviving-legends-23",
+   "new": "ja:L2-023",
+   "set_id": "L2",
+   "number": "023",
+   "printed": "023/080",
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-wcp-92",
+   "new": "ja:WCP-092",
+   "set_id": "WCP",
+   "number": "092",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-megalo-cannon-4",
+   "new": "ja:BW9-004",
+   "set_id": "BW9",
+   "number": "004",
+   "printed": "004/076",
+   "rarity": "Uncommon",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-rising-fist-51",
+   "new": "ja:XY3-051",
+   "set_id": "XY3",
+   "number": "051",
+   "printed": null,
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pooka-cp5-7",
+   "new": "ja:CP5-007",
+   "set_id": "CP5",
+   "number": "007",
+   "printed": "007/036",
+   "rarity": null,
+   "rarity_reason": "Limitless shows no rarity"
+  },
+  {
+   "old": "ja:pooka-undone-seal-16",
+   "new": "ja:jr-undone-seal-016",
+   "set_id": "jr-undone-seal",
+   "number": "016",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-adv-expansion-pack-28",
+   "new": "ja:jr-adv-expansion-pack-028",
+   "set_id": "jr-adv-expansion-pack",
+   "number": "028",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-rage-of-the-broken-sky-14",
+   "new": "ja:XY9-014",
+   "set_id": "XY9",
+   "number": "014",
+   "printed": "014/080",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pooka-undone-seal-25",
+   "new": "ja:jr-undone-seal-025",
+   "set_id": "jr-undone-seal",
+   "number": "025",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-megalo-cannon-40",
+   "new": "ja:BW9-040",
+   "set_id": "BW9",
+   "number": "040",
+   "printed": "040/076",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pooka-l2-79",
+   "new": "ja:L2-079",
+   "set_id": "L2",
+   "number": "079",
+   "printed": "079/080",
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-megalo-cannon-49",
+   "new": "ja:BW9-049",
+   "set_id": "BW9",
+   "number": "049",
+   "printed": "049/076",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-reviving-legends-19",
+   "new": "ja:L2-019",
+   "set_id": "L2",
+   "number": "019",
+   "printed": "019/080",
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-rage-of-the-broken-sky-38",
+   "new": "ja:XY9-038",
+   "set_id": "XY9",
+   "number": "038",
+   "printed": "038/080",
+   "rarity": "Uncommon",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-reviving-legends-20",
+   "new": "ja:L2-020",
+   "set_id": "L2",
+   "number": "020",
+   "printed": "020/080",
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-miracle-of-the-desert-25",
+   "new": "ja:jr-miracle-of-the-desert-025",
+   "set_id": "jr-miracle-of-the-desert",
+   "number": "025",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-undone-seal-44",
+   "new": "ja:jr-undone-seal-044",
+   "set_id": "jr-undone-seal",
+   "number": "044",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-rage-of-the-broken-sky-48",
+   "new": "ja:XY9-048",
+   "set_id": "XY9",
+   "number": "048",
+   "printed": "048/080",
+   "rarity": "Uncommon",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-megalo-cannon-50",
+   "new": "ja:BW9-050",
+   "set_id": "BW9",
+   "number": "050",
+   "printed": "050/076",
+   "rarity": "Uncommon",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pooka-undone-seal-4",
+   "new": "ja:jr-undone-seal-004",
+   "set_id": "jr-undone-seal",
+   "number": "004",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-undone-seal-42",
+   "new": "ja:jr-undone-seal-042",
+   "set_id": "jr-undone-seal",
+   "number": "042",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-megalo-cannon-85",
+   "new": "ja:BW9-085",
+   "set_id": "BW9",
+   "number": "085",
+   "printed": "085/076",
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-phantom-gate-30",
+   "new": "ja:XY4-030",
+   "set_id": "XY4",
+   "number": "030",
+   "printed": null,
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pooka-undone-seal-51",
+   "new": "ja:jr-undone-seal-051",
+   "set_id": "jr-undone-seal",
+   "number": "051",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-phantom-gate-35",
+   "new": "ja:XY4-035",
+   "set_id": "XY4",
+   "number": "035",
+   "printed": null,
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-rage-of-the-broken-sky-64",
+   "new": "ja:XY9-064",
+   "set_id": "XY9",
+   "number": "064",
+   "printed": "064/080",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-plasma-gale-3",
+   "new": "ja:BW7-003",
+   "set_id": "BW7",
+   "number": "003",
+   "printed": "003/070",
+   "rarity": "Uncommon",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-reviving-legends-74",
+   "new": "ja:L2-074",
+   "set_id": "L2",
+   "number": "074",
+   "printed": "074/080",
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-undone-seal-6",
+   "new": "ja:jr-undone-seal-006",
+   "set_id": "jr-undone-seal",
+   "number": "006",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-rage-of-the-broken-sky-18",
+   "new": "ja:XY9-018",
+   "set_id": "XY9",
+   "number": "018",
+   "printed": "018/080",
+   "rarity": "Double rare",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pooka-undone-seal-9",
+   "new": "ja:jr-undone-seal-009",
+   "set_id": "jr-undone-seal",
+   "number": "009",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-rulers-of-the-heavens-16",
+   "new": "ja:jr-rulers-of-the-heavens-016",
+   "set_id": "jr-rulers-of-the-heavens",
+   "number": "016",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-bkr-5",
+   "new": "ja:BKR-005",
+   "set_id": "BKR",
+   "number": "005",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "Limitless shows no rarity"
+  },
+  {
+   "old": "ja:pooka-wak-11",
+   "new": "ja:WAK-011",
+   "set_id": "WAK",
+   "number": "011",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "Limitless shows no rarity"
+  },
+  {
+   "old": "ja:pooka-rulers-of-the-heavens-17",
+   "new": "ja:jr-rulers-of-the-heavens-017",
+   "set_id": "jr-rulers-of-the-heavens",
+   "number": "017",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-plasma-gale-1",
+   "new": "ja:BW7-001",
+   "set_id": "BW7",
+   "number": "001",
+   "printed": "001/070",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pooka-mdb-15",
+   "new": "ja:MDB-015",
+   "set_id": "MDB",
+   "number": "015",
+   "printed": "015/046",
+   "rarity": null,
+   "rarity_reason": "Limitless shows no rarity"
+  },
+  {
+   "old": "ja:pc-rising-fist-75",
+   "new": "ja:XY3-075",
+   "set_id": "XY3",
+   "number": "075",
+   "printed": null,
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pooka-miracle-of-the-desert-26",
+   "new": "ja:jr-miracle-of-the-desert-026",
+   "set_id": "jr-miracle-of-the-desert",
+   "number": "026",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-wcp-105",
+   "new": "ja:WCP-105",
+   "set_id": "WCP",
+   "number": "105",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-plasma-gale-19",
+   "new": "ja:BW7-019",
+   "set_id": "BW7",
+   "number": "019",
+   "printed": "019/070",
+   "rarity": "Uncommon",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-plasma-gale-2",
+   "new": "ja:BW7-002",
+   "set_id": "BW7",
+   "number": "002",
+   "printed": "002/070",
+   "rarity": "Uncommon",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pooka-wcp-10",
+   "new": "ja:WCP-010",
+   "set_id": "WCP",
+   "number": "010",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-plasma-gale-28",
+   "new": "ja:BW7-028",
+   "set_id": "BW7",
+   "number": "028",
+   "printed": "028/070",
+   "rarity": "Uncommon",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-plasma-gale-29",
+   "new": "ja:BW7-029",
+   "set_id": "BW7",
+   "number": "029",
+   "printed": "029/070",
+   "rarity": "Rare",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pooka-rulers-of-the-heavens-30",
+   "new": "ja:jr-rulers-of-the-heavens-030",
+   "set_id": "jr-rulers-of-the-heavens",
+   "number": "030",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-plasma-gale-31",
+   "new": "ja:BW7-031",
+   "set_id": "BW7",
+   "number": "031",
+   "printed": "031/070",
+   "rarity": "Rare",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pooka-wcp-100",
+   "new": "ja:WCP-100",
+   "set_id": "WCP",
+   "number": "100",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-wcp-103",
+   "new": "ja:WCP-103",
+   "set_id": "WCP",
+   "number": "103",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-lost-link-10",
+   "new": "ja:LL-010",
+   "set_id": "LL",
+   "number": "010",
+   "printed": "010/040",
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-lost-link-34",
+   "new": "ja:LL-034",
+   "set_id": "LL",
+   "number": "034",
+   "printed": "034/040",
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pc-megalo-cannon-18",
+   "new": "ja:BW9-018",
+   "set_id": "BW9",
+   "number": "018",
+   "printed": "018/076",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-megalo-cannon-3",
+   "new": "ja:BW9-003",
+   "set_id": "BW9",
+   "number": "003",
+   "printed": "003/076",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-rage-of-the-broken-sky-20",
+   "new": "ja:XY9-020",
+   "set_id": "XY9",
+   "number": "020",
+   "printed": "020/080",
+   "rarity": "Rare",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-red-collection-8",
+   "new": "ja:BW2-008",
+   "set_id": "BW2",
+   "number": "008",
+   "printed": "008/066",
+   "rarity": "Rare",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pc-wild-blaze-13",
+   "new": "ja:XY2-013",
+   "set_id": "XY2",
+   "number": "013",
+   "printed": "013/080",
+   "rarity": "Uncommon",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pooka-wcp-104",
+   "new": "ja:WCP-104",
+   "set_id": "WCP",
+   "number": "104",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-bkr-1",
+   "new": "ja:BKR-001",
+   "set_id": "BKR",
+   "number": "001",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "Limitless shows no rarity"
+  },
+  {
+   "old": "ja:pooka-adv-expansion-pack-12",
+   "new": "ja:jr-adv-expansion-pack-012",
+   "set_id": "jr-adv-expansion-pack",
+   "number": "012",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-adv-expansion-pack-25",
+   "new": "ja:jr-adv-expansion-pack-025",
+   "set_id": "jr-adv-expansion-pack",
+   "number": "025",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-bkr-2",
+   "new": "ja:BKR-002",
+   "set_id": "BKR",
+   "number": "002",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "Limitless shows no rarity"
+  },
+  {
+   "old": "ja:pooka-rulers-of-the-heavens-40",
+   "new": "ja:jr-rulers-of-the-heavens-040",
+   "set_id": "jr-rulers-of-the-heavens",
+   "number": "040",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-adv-expansion-pack-44",
+   "new": "ja:jr-adv-expansion-pack-044",
+   "set_id": "jr-adv-expansion-pack",
+   "number": "044",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-miracle-of-the-desert-20",
+   "new": "ja:jr-miracle-of-the-desert-020",
+   "set_id": "jr-miracle-of-the-desert",
+   "number": "020",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-clk-14",
+   "new": "ja:CLK-014",
+   "set_id": "CLK",
+   "number": "014",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-adv-expansion-pack-13",
+   "new": "ja:jr-adv-expansion-pack-013",
+   "set_id": "jr-adv-expansion-pack",
+   "number": "013",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-wcp-106",
+   "new": "ja:WCP-106",
+   "set_id": "WCP",
+   "number": "106",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-cp3-1",
+   "new": "ja:CP3-001",
+   "set_id": "CP3",
+   "number": "001",
+   "printed": "001/032",
+   "rarity": "Common",
+   "rarity_reason": "set calibration"
+  },
+  {
+   "old": "ja:pooka-wcp-108",
+   "new": "ja:WCP-108",
+   "set_id": "WCP",
+   "number": "108",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-cll-25",
+   "new": "ja:CLL-025",
+   "set_id": "CLL",
+   "number": "025",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-wcp-13",
+   "new": "ja:WCP-013",
+   "set_id": "WCP",
+   "number": "013",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-wcp-18",
+   "new": "ja:WCP-018",
+   "set_id": "WCP",
+   "number": "018",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-cp5-3",
+   "new": "ja:CP5-003",
+   "set_id": "CP5",
+   "number": "003",
+   "printed": "003/036",
+   "rarity": null,
+   "rarity_reason": "Limitless shows no rarity"
+  },
+  {
+   "old": "ja:pooka-adv-expansion-pack-8",
+   "new": "ja:jr-adv-expansion-pack-008",
+   "set_id": "jr-adv-expansion-pack",
+   "number": "008",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-clf-7",
+   "new": "ja:CLF-007",
+   "set_id": "CLF",
+   "number": "007",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-bkb-4",
+   "new": "ja:BKB-004",
+   "set_id": "BKB",
+   "number": "004",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "Limitless shows no rarity"
+  },
+  {
+   "old": "ja:pooka-adv-expansion-pack-29",
+   "new": "ja:jr-adv-expansion-pack-029",
+   "set_id": "jr-adv-expansion-pack",
+   "number": "029",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": null
+  },
+  {
+   "old": "ja:pooka-adv-expansion-pack-38",
+   "new": "ja:jr-adv-expansion-pack-038",
+   "set_id": "jr-adv-expansion-pack",
+   "number": "038",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-bkb-5",
+   "new": "ja:BKB-005",
+   "set_id": "BKB",
+   "number": "005",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "Limitless shows no rarity"
+  },
+  {
+   "old": "ja:pooka-bkb-6",
+   "new": "ja:BKB-006",
+   "set_id": "BKB",
+   "number": "006",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "Limitless shows no rarity"
+  },
+  {
+   "old": "ja:pooka-clk-4",
+   "new": "ja:CLK-004",
+   "set_id": "CLK",
+   "number": "004",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-clk-5",
+   "new": "ja:CLK-005",
+   "set_id": "CLK",
+   "number": "005",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-clk-8",
+   "new": "ja:CLK-008",
+   "set_id": "CLK",
+   "number": "008",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-cll-13",
+   "new": "ja:CLL-013",
+   "set_id": "CLL",
+   "number": "013",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-cll-2",
+   "new": "ja:CLL-002",
+   "set_id": "CLL",
+   "number": "002",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-cll-24",
+   "new": "ja:CLL-024",
+   "set_id": "CLL",
+   "number": "024",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-miracle-of-the-desert-6",
+   "new": "ja:jr-miracle-of-the-desert-006",
+   "set_id": "jr-miracle-of-the-desert",
+   "number": "006",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-wcp-23",
+   "new": "ja:WCP-023",
+   "set_id": "WCP",
+   "number": "023",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-rulers-of-the-heavens-45",
+   "new": "ja:jr-rulers-of-the-heavens-045",
+   "set_id": "jr-rulers-of-the-heavens",
+   "number": "045",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "not on Limitless"
+  },
+  {
+   "old": "ja:pooka-wcs23-16",
+   "new": "ja:WCS23-016",
+   "set_id": "WCS23",
+   "number": "016",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": "Limitless shows no rarity"
+  },
+  {
+   "old": "en:pooka-clb-14",
+   "new": "en:CLB-014",
+   "set_id": "CLB",
+   "number": "014",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": null
+  },
+  {
+   "old": "en:pooka-clb-18",
+   "new": "en:CLB-018",
+   "set_id": "CLB",
+   "number": "018",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": null
+  },
+  {
+   "old": "en:pooka-clb-23",
+   "new": "en:CLB-023",
+   "set_id": "CLB",
+   "number": "023",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": null
+  },
+  {
+   "old": "en:pooka-clb-29",
+   "new": "en:CLB-029",
+   "set_id": "CLB",
+   "number": "029",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": null
+  },
+  {
+   "old": "en:pooka-clb-4",
+   "new": "en:CLB-004",
+   "set_id": "CLB",
+   "number": "004",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": null
+  },
+  {
+   "old": "en:pooka-clb-5",
+   "new": "en:CLB-005",
+   "set_id": "CLB",
+   "number": "005",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": null
+  },
+  {
+   "old": "en:pooka-clb-8",
+   "new": "en:CLB-008",
+   "set_id": "CLB",
+   "number": "008",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": null
+  },
+  {
+   "old": "en:pooka-clc-1",
+   "new": "en:CLC-001",
+   "set_id": "CLC",
+   "number": "001",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": null
+  },
+  {
+   "old": "en:pooka-clc-13",
+   "new": "en:CLC-013",
+   "set_id": "CLC",
+   "number": "013",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": null
+  },
+  {
+   "old": "en:pooka-clc-18",
+   "new": "en:CLC-018",
+   "set_id": "CLC",
+   "number": "018",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": null
+  },
+  {
+   "old": "en:pooka-clc-2",
+   "new": "en:CLC-002",
+   "set_id": "CLC",
+   "number": "002",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": null
+  },
+  {
+   "old": "en:pooka-clc-21",
+   "new": "en:CLC-021",
+   "set_id": "CLC",
+   "number": "021",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": null
+  },
+  {
+   "old": "en:pooka-clc-29",
+   "new": "en:CLC-029",
+   "set_id": "CLC",
+   "number": "029",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": null
+  },
+  {
+   "old": "en:pooka-clv-18",
+   "new": "en:CLV-018",
+   "set_id": "CLV",
+   "number": "018",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": null
+  },
+  {
+   "old": "en:pooka-clv-21",
+   "new": "en:CLV-021",
+   "set_id": "CLV",
+   "number": "021",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": null
+  },
+  {
+   "old": "en:pooka-clv-29",
+   "new": "en:CLV-029",
+   "set_id": "CLV",
+   "number": "029",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": null
+  },
+  {
+   "old": "en:pooka-clv-7",
+   "new": "en:CLV-007",
+   "set_id": "CLV",
+   "number": "007",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": null
+  },
+  {
+   "old": "ja:neo4-229",
+   "new": "ja:neo4-024",
+   "set_id": "neo4",
+   "number": "024",
+   "printed": null,
+   "rarity": null,
+   "rarity_reason": null
+  }
+ ],
+ "bill_category_fixed": [
+  "en:pooka-clb-18",
+  "en:pooka-clc-18",
+  "en:pooka-clv-18"
+ ],
+ "new_cards": [
+  {
+   "id": "en:mep-111",
+   "name": "Masquerain",
+   "collector_number": "111",
+   "treatment": "scannable",
+   "nearest": [
+    "en:me06-003",
+    0.7775
+   ],
+   "cardmarket_id": 921287,
+   "cardmarket_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/MEP-Black-Star-Promos/Masquerain-V1-MEP111",
+   "versions": [
+    "https://www.cardmarket.com/en/Pokemon/Products/Singles/MEP-Black-Star-Promos/Masquerain-V2-MEP111"
+   ],
+   "remote_image_url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/MEP/MEP_EN_111.png",
+   "image_path": "/data/reference-images/en-20261130-merge1/en_mep-111.jpg",
+   "image_sha256": "d1730cb88e4f0476ca37126cf27e9640ad63daf1b44c53965d65edde8f2f17e6"
+  },
+  {
+   "id": "en:mep-112",
+   "name": "Magmortar",
+   "collector_number": "112",
+   "treatment": "scannable",
+   "nearest": [
+    "en:sv09-021",
+    0.8315
+   ],
+   "cardmarket_id": 921289,
+   "cardmarket_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/MEP-Black-Star-Promos/Magmortar-V1-MEP112",
+   "versions": [
+    "https://www.cardmarket.com/en/Pokemon/Products/Singles/MEP-Black-Star-Promos/Magmortar-V2-MEP112"
+   ],
+   "remote_image_url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/MEP/MEP_EN_112.png",
+   "image_path": "/data/reference-images/en-20261130-merge1/en_mep-112.jpg",
+   "image_sha256": "ac346f537f88c8c0c9c4cad8e771b0a6c8801d32a6b989c2073b3b585e67b881"
+  },
+  {
+   "id": "en:mep-113",
+   "name": "Enamorus",
+   "collector_number": "113",
+   "treatment": "scannable",
+   "nearest": [
+    "en:svp-117",
+    0.8824
+   ],
+   "cardmarket_id": 921291,
+   "cardmarket_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/MEP-Black-Star-Promos/Enamorus-V1-MEP113",
+   "versions": [
+    "https://www.cardmarket.com/en/Pokemon/Products/Singles/MEP-Black-Star-Promos/Enamorus-V2-MEP113"
+   ],
+   "remote_image_url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/MEP/MEP_EN_113.png",
+   "image_path": "/data/reference-images/en-20261130-merge1/en_mep-113.jpg",
+   "image_sha256": "34fdbb9c96c2bfdae3479948b8a67a0be915a7c3189211619c4e82d0a23af33e"
+  },
+  {
+   "id": "en:mep-114",
+   "name": "Kommo-o",
+   "collector_number": "114",
+   "treatment": "scannable",
+   "nearest": [
+    "en:me01-056",
+    0.7714
+   ],
+   "cardmarket_id": 921293,
+   "cardmarket_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/MEP-Black-Star-Promos/Kommo-o-V1-MEP114",
+   "versions": [
+    "https://www.cardmarket.com/en/Pokemon/Products/Singles/MEP-Black-Star-Promos/Kommo-o-V2-MEP114"
+   ],
+   "remote_image_url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/MEP/MEP_EN_114.png",
+   "image_path": "/data/reference-images/en-20261130-merge1/en_mep-114.jpg",
+   "image_sha256": "8ce53af92bb7283ccf23c4b4684f59a98108b3ce35efa6bb5b550000a811258d"
+  },
+  {
+   "id": "en:mep-115",
+   "name": "Spritzee",
+   "collector_number": "115",
+   "treatment": "scannable",
+   "nearest": [
+    "en:sv09-037",
+    0.9232
+   ],
+   "cardmarket_id": 923521,
+   "cardmarket_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/MEP-Black-Star-Promos/Spritzee-MEP115",
+   "versions": [],
+   "remote_image_url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/MEP/MEP_EN_115.png",
+   "image_path": "/data/reference-images/en-20261130-merge1/en_mep-115.jpg",
+   "image_sha256": "3bdd8b6561ffc871097f2d9b391593e5742fa2c52ba1a79986edc85392687fb3"
+  },
+  {
+   "id": "en:mep-116",
+   "name": "Seel",
+   "collector_number": "116",
+   "treatment": "scannable",
+   "nearest": [
+    "en:sv10.5b-025",
+    0.8971
+   ],
+   "cardmarket_id": 923539,
+   "cardmarket_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/MEP-Black-Star-Promos/Seel-MEP116",
+   "versions": [],
+   "remote_image_url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/MEP/MEP_EN_116.png",
+   "image_path": "/data/reference-images/en-20261130-merge1/en_mep-116.jpg",
+   "image_sha256": "2b435b878a3f1eb1dae5389c5a9da7d9568ffc9fc2aae9ec26adccbe418e30f2"
+  },
+  {
+   "id": "en:mep-117",
+   "name": "Kyogre",
+   "collector_number": "117",
+   "treatment": "scannable",
+   "nearest": [
+    "en:PPS4-CRZ-036",
+    0.7688
+   ],
+   "cardmarket_id": 922655,
+   "cardmarket_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/MEP-Black-Star-Promos/Kyogre-V1-MEP117",
+   "versions": [
+    "https://www.cardmarket.com/en/Pokemon/Products/Singles/MEP-Black-Star-Promos/Kyogre-V2-MEP117"
+   ],
+   "remote_image_url": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/MEP/MEP_EN_117.png",
+   "image_path": "/data/reference-images/en-20261130-merge1/en_mep-117.jpg",
+   "image_sha256": "a5ea54f9400b273192a916b5530191152e8485f2b1e1e9871588e3ef68f4bb28"
+  },
+  {
+   "id": "en:tk-sm-l-2",
+   "name": "Fighting Energy",
+   "collector_number": "2",
+   "treatment": "printing_alternative",
+   "nearest": [
+    "en:tk-sm-l-5",
+    0.9864
+   ],
+   "cardmarket_id": 297233,
+   "cardmarket_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/SM-Trainer-Kit-Lycanroc-Alolan-Raichu/Fighting-Energy-V1-TK10L02",
+   "versions": [],
+   "remote_image_url": "https://images.scrydex.com/pokemon/tk10a-2/large",
+   "image_path": "/data/reference-images/en-20261130-merge1/en_tk-sm-l-2.jpg",
+   "image_sha256": "c4aba3f1742145878e4a918be0e7f69e29f8916c604be2a772bfe2ae3372ba8c"
+  },
+  {
+   "id": "en:tk-sm-l-3",
+   "name": "Fighting Energy",
+   "collector_number": "3",
+   "treatment": "printing_alternative",
+   "nearest": [
+    "en:tk-sm-l-5",
+    0.9879
+   ],
+   "cardmarket_id": 297234,
+   "cardmarket_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/SM-Trainer-Kit-Lycanroc-Alolan-Raichu/Fighting-Energy-V2-TK10L03",
+   "versions": [],
+   "remote_image_url": "https://images.scrydex.com/pokemon/tk10a-3/large",
+   "image_path": "/data/reference-images/en-20261130-merge1/en_tk-sm-l-3.jpg",
+   "image_sha256": "7828af0ba85ea3a1150e68c5560bf259ae7013a5e40d3c00f0ef25095a0e6e62"
+  },
+  {
+   "id": "en:tk-sm-l-6",
+   "name": "Fighting Energy",
+   "collector_number": "6",
+   "treatment": "printing_alternative",
+   "nearest": [
+    "en:tk-sm-l-5",
+    0.9848
+   ],
+   "cardmarket_id": 297236,
+   "cardmarket_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/SM-Trainer-Kit-Lycanroc-Alolan-Raichu/Fighting-Energy-V4-TK10L06",
+   "versions": [],
+   "remote_image_url": "https://images.scrydex.com/pokemon/tk10a-6/large",
+   "image_path": "/data/reference-images/en-20261130-merge1/en_tk-sm-l-6.jpg",
+   "image_sha256": "8beb9b9a52f43a6d547df4d4e45f27e0e7bd606beb70bdc0e0f2442f2a7b085e"
+  },
+  {
+   "id": "en:tk-sm-l-7",
+   "name": "Fighting Energy",
+   "collector_number": "7",
+   "treatment": "printing_alternative",
+   "nearest": [
+    "en:tk-sm-l-5",
+    0.9855
+   ],
+   "cardmarket_id": 297237,
+   "cardmarket_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/SM-Trainer-Kit-Lycanroc-Alolan-Raichu/Fighting-Energy-V5-TK10L07",
+   "versions": [],
+   "remote_image_url": "https://images.scrydex.com/pokemon/tk10a-7/large",
+   "image_path": "/data/reference-images/en-20261130-merge1/en_tk-sm-l-7.jpg",
+   "image_sha256": "ef45aec63ec4990426dd88c4f32a9137d4840738738a793edb87a5d0758f0025"
+  },
+  {
+   "id": "en:tk-sm-l-8",
+   "name": "Fighting Energy",
+   "collector_number": "8",
+   "treatment": "printing_alternative",
+   "nearest": [
+    "en:tk-sm-l-5",
+    0.9879
+   ],
+   "cardmarket_id": 297238,
+   "cardmarket_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/SM-Trainer-Kit-Lycanroc-Alolan-Raichu/Fighting-Energy-V6-TK10L08",
+   "versions": [],
+   "remote_image_url": "https://images.scrydex.com/pokemon/tk10a-8/large",
+   "image_path": "/data/reference-images/en-20261130-merge1/en_tk-sm-l-8.jpg",
+   "image_sha256": "bc0e807d9b41a9319d22ade1815470e8938e7fd68c7792a3bb52b93754b7f793"
+  },
+  {
+   "id": "en:tk-sm-l-9",
+   "name": "Fighting Energy",
+   "collector_number": "9",
+   "treatment": "printing_alternative",
+   "nearest": [
+    "en:tk-sm-l-5",
+    0.9864
+   ],
+   "cardmarket_id": 297239,
+   "cardmarket_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/SM-Trainer-Kit-Lycanroc-Alolan-Raichu/Fighting-Energy-V7-TK10L09",
+   "versions": [],
+   "remote_image_url": "https://images.scrydex.com/pokemon/tk10a-9/large",
+   "image_path": "/data/reference-images/en-20261130-merge1/en_tk-sm-l-9.jpg",
+   "image_sha256": "dc56c1c4e4c6ab07a47f83862a1ccd71b917da5a61a8a327cde9f835e48d18ae"
+  },
+  {
+   "id": "en:tk-sm-l-10",
+   "name": "Fighting Energy",
+   "collector_number": "10",
+   "treatment": "printing_alternative",
+   "nearest": [
+    "en:tk-sm-l-5",
+    0.9832
+   ],
+   "cardmarket_id": 297240,
+   "cardmarket_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/SM-Trainer-Kit-Lycanroc-Alolan-Raichu/Fighting-Energy-V8-TK10L10",
+   "versions": [],
+   "remote_image_url": "https://images.scrydex.com/pokemon/tk10a-10/large",
+   "image_path": "/data/reference-images/en-20261130-merge1/en_tk-sm-l-10.jpg",
+   "image_sha256": "92e82f5b026b8284084f3c57a12e3481d7eafd00cb63dd1b9d51a1208a12a0b4"
+  },
+  {
+   "id": "en:tk-sm-l-17",
+   "name": "Fighting Energy",
+   "collector_number": "17",
+   "treatment": "printing_alternative",
+   "nearest": [
+    "en:tk-sm-l-5",
+    0.987
+   ],
+   "cardmarket_id": 297248,
+   "cardmarket_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/SM-Trainer-Kit-Lycanroc-Alolan-Raichu/Fighting-Energy-V9-TK10L17",
+   "versions": [],
+   "remote_image_url": "https://images.scrydex.com/pokemon/tk10a-17/large",
+   "image_path": "/data/reference-images/en-20261130-merge1/en_tk-sm-l-17.jpg",
+   "image_sha256": "f4d60863a1d703135fda7c69957ff3931e5a5d727cc765b4798b14b78d19c66e"
+  },
+  {
+   "id": "en:tk-sm-l-20",
+   "name": "Fighting Energy",
+   "collector_number": "20",
+   "treatment": "printing_alternative",
+   "nearest": [
+    "en:tk-sm-l-5",
+    0.9915
+   ],
+   "cardmarket_id": 297249,
+   "cardmarket_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/SM-Trainer-Kit-Lycanroc-Alolan-Raichu/Fighting-Energy-V10-TK10L20",
+   "versions": [],
+   "remote_image_url": "https://images.scrydex.com/pokemon/tk10a-20/large",
+   "image_path": "/data/reference-images/en-20261130-merge1/en_tk-sm-l-20.jpg",
+   "image_sha256": "245c5623f300c81ebdf38e32620b4db7cdabf9d383e3fb0eb4d1e06ac8396273"
+  },
+  {
+   "id": "en:tk-sm-l-24",
+   "name": "Fighting Energy",
+   "collector_number": "24",
+   "treatment": "printing_alternative",
+   "nearest": [
+    "en:tk-sm-l-5",
+    0.9899
+   ],
+   "cardmarket_id": 297250,
+   "cardmarket_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/SM-Trainer-Kit-Lycanroc-Alolan-Raichu/Fighting-Energy-V11-TK10L24",
+   "versions": [],
+   "remote_image_url": "https://images.scrydex.com/pokemon/tk10a-24/large",
+   "image_path": "/data/reference-images/en-20261130-merge1/en_tk-sm-l-24.jpg",
+   "image_sha256": "8e7038f550f324c93e0cbb2e151310de13722c372a754dbf4552f6af30a9382e"
+  },
+  {
+   "id": "en:tk-sm-l-26",
+   "name": "Fighting Energy",
+   "collector_number": "26",
+   "treatment": "printing_alternative",
+   "nearest": [
+    "en:tk-sm-l-5",
+    0.9841
+   ],
+   "cardmarket_id": 297251,
+   "cardmarket_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/SM-Trainer-Kit-Lycanroc-Alolan-Raichu/Fighting-Energy-V12-TK10L26",
+   "versions": [],
+   "remote_image_url": "https://images.scrydex.com/pokemon/tk10a-26/large",
+   "image_path": "/data/reference-images/en-20261130-merge1/en_tk-sm-l-26.jpg",
+   "image_sha256": "da82483a05851e434c404536d16d480de5e01b501384e651f00ec6c821f0fae9"
+  },
+  {
+   "id": "en:tk-sm-l-28",
+   "name": "Fighting Energy",
+   "collector_number": "28",
+   "treatment": "printing_alternative",
+   "nearest": [
+    "en:tk-sm-l-5",
+    0.9848
+   ],
+   "cardmarket_id": 297252,
+   "cardmarket_url": "https://www.cardmarket.com/en/Pokemon/Products/Singles/SM-Trainer-Kit-Lycanroc-Alolan-Raichu/Fighting-Energy-V13-TK10L28",
+   "versions": [],
+   "remote_image_url": "https://images.scrydex.com/pokemon/tk10a-28/large",
+   "image_path": "/data/reference-images/en-20261130-merge1/en_tk-sm-l-28.jpg",
+   "image_sha256": "d861a257d3f879ee734fbeb03b0c9312e8245167b631388c1023ef32240a28b9"
+  }
+ ],
+ "digests": {
+  "cards_md5": "55cd4e86798682eae965dfe2f153ee2e",
+  "products_md5": "51160a9bb22f9c7265386e4f625154a7",
+  "pad_aggregate_md5": "9dd6b3f297161f8794bb5129b90ae5af",
+  "square_aggregate_md5": "124fb74f3d3dc189b693629c96b5a279",
+  "artwork_aggregate_md5": "131c729c21b79264d2aee33c8dc7da20",
+  "feature_manifest_sha256": "25e1a8b281b774e1f1de04b0a597fe28421bd1dc9eab4e42898badba56345d0c"
+ }
+}
