@@ -330,6 +330,15 @@ def test_a_picked_listing_is_priced_as_its_own_product(tmp_path):
         "cardmarket": [("2026-11-08", 90.0), ("2026-11-20", 90.0)],
         "tcgplayer": [("2026-11-01", 50.0), ("2026-11-20", 50.0)],
     }
+    # A placeholder first price, far above the next, is not drawn.
+    from app.routes.cardtrader import _without_placeholder_start
+
+    assert _without_placeholder_start([("2026-09-10", 99.0), ("2026-09-11", 0.8), ("2026-12-04", 0.68)]) == [
+        ("2026-09-11", 0.8), ("2026-12-04", 0.68)]
+    # A real fall stays: under ten times, or later in the line.
+    assert _without_placeholder_start([("a", 9.0), ("b", 1.0)]) == [("a", 9.0), ("b", 1.0)]
+    assert _without_placeholder_start([("a", 1.0), ("b", 99.0), ("c", 1.0)]) == [("a", 1.0), ("b", 99.0), ("c", 1.0)]
+    assert _without_placeholder_start([("a", 99.0)]) == [("a", 99.0)]
     # A first edition has no Cardmarket trend, and no such printing here.
     assert history(first_edition="true") == {"cardmarket": [], "tcgplayer": []}
 
