@@ -257,6 +257,25 @@ def _reaching(points: list[tuple[str, float]], last_day: str | None) -> list[His
     return found
 
 
+# A listing's first price is sometimes a placeholder set before release
+# ($99.00 for a card that sells at $0.68 from its first real day), which
+# made a new card's graph start with a near-100% fall.
+PLACEHOLDER_FACTOR = 10
+
+
+def _without_placeholder_start(points: list[tuple[str, float]]) -> list[tuple[str, float]]:
+    """[points] without leading prices more than [PLACEHOLDER_FACTOR] times
+    the next one: a placeholder, not a price anyone paid."""
+    start = 0
+    while (
+        start + 1 < len(points)
+        and points[start + 1][1] > 0
+        and points[start][1] > PLACEHOLDER_FACTOR * points[start + 1][1]
+    ):
+        start += 1
+    return points[start:]
+
+
 @router.get("/prices/history", response_model=PriceHistory)
 def get_price_history(
     request: Request,
@@ -294,7 +313,7 @@ def get_price_history(
             points = store.history(candidate, reverse=reverse, first_edition=first_edition)
             if points:
                 priced = (store._meta("priced_at") or "")[:10] or None
-                answer.tcgplayer = _reaching(points, priced)
+                answer.tcgplayer = _reaching(_without_placeholder_start(points), priced)
                 break
     return answer
 
