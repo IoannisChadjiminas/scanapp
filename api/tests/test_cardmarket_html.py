@@ -269,3 +269,37 @@ def test_canonical_for_another_product_is_not_this_page():
     parsed = parse_cardmarket_html(URL, html)
     assert parsed["url"] == other
     assert parsed["rows"] == []
+
+
+def test_a_seller_who_does_not_deliver_to_the_buyer_is_marked():
+    html = _page(
+        """
+        <div id="articleRow1" class="row g-0 article-row">
+          <a class="article-condition" data-bs-original-title="Near Mint"><span class="badge">NM</span></a>
+          <span class="icon" data-bs-original-title="English"></span>
+          <div class="price-container"><span>0,39 €</span></div>
+          <div class="actions-container">
+            <a class="btn btn-sm btn-grey" data-bs-original-title="You cannot buy the offered item, because the seller does not ship to your country. The seller may also be on your blacklist, or vice versa."></a>
+          </div>
+        </div>
+        <div id="articleRow2" class="row g-0 article-row">
+          <a class="article-condition" data-bs-original-title="Near Mint"><span class="badge">NM</span></a>
+          <span class="icon" data-bs-original-title="English"></span>
+          <div class="price-container"><span>0,50 €</span></div>
+          <div class="actions-container">
+            <a class="modal-link mobile-cart btn btn-sm btn-primary"></a>
+          </div>
+        </div>
+        """
+    )
+    rows = parse_cardmarket_html(URL, html)["rows"]
+    assert [row.get("undeliverable") for row in rows] == ["1", None]
+
+
+def test_the_stored_read_does_not_keep_who_delivers_to_the_reader():
+    from app.cardmarket_queue import rows_to_prices
+
+    prices = rows_to_prices(
+        [{"price": "0,39 €", "condition": "NM", "language": "English", "undeliverable": "1"}]
+    )
+    assert prices == [{"label": "NM · English", "amount": 0.39, "currency": "EUR"}]
