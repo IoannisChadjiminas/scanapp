@@ -147,3 +147,16 @@ def test_card_index_download_diagnostics_accept_bounded_version_and_size():
     assert 'installed_age_days=3' in lines[0]
     assert 'version=' not in phone_diagnostic_lines({'events': [
         {'event': 'card_index.download', 'version': 'private-value'}]})[0]
+
+
+def test_scan_box_test_fields_are_kept_only_as_booleans():
+    lines = phone_diagnostic_lines({"events": [
+        {"event": "queue.enqueued", "scan": "s1", "queued": 1, "outline_shown": False},
+        {"event": "camera.opened", "plain_frame": True},
+        {"event": "queue.enqueued", "scan": "s2", "outline_shown": "yes", "plain_frame": 1},
+    ]})
+    assert lines == [
+        "phone event=queue.enqueued scan=s1 queued=1 outline_shown=false",
+        "phone event=camera.opened plain_frame=true",
+        "phone event=queue.enqueued scan=s2",
+    ]
