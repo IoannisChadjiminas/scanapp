@@ -20,7 +20,9 @@ _TEXT_KEYS = {"route", "host", "cf_ray", "server_trace", "language", "server_sca
               # Catalogue card ids and short reason words only (the token pattern), never card text.
               "card", "provisional", "final", "reason", "kind"}
 # Yes/no fields. Only a real boolean is kept, so "name"/"number" can never carry the card's text.
-_BOOL_KEYS = {"cancelled", "stored", "guessed", "agree", "ok", "name", "number", "text_name", "text_number"}
+_BOOL_KEYS = {"cancelled", "stored", "guessed", "agree", "ok", "name", "number", "text_name", "text_number",
+              # The scan box test: the live outline was on screen for this photo, and the build's plain-frame switch.
+              "outline_shown", "plain_frame"}
 _MAX_EVENTS = 40
 _MAX_TIMINGS = 40
 
@@ -113,6 +115,8 @@ def _event_line(item: Any) -> str | None:
         "candidates",
         "guide_w",
         "guide_h",
+        "outline_shown",
+        "plain_frame",
     ):
         value = _scalar(key, item.get(key))
         if value is not None:
