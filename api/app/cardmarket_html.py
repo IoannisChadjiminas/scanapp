@@ -96,6 +96,10 @@ _HEADER_MONEY = {
 }
 _AVAILABLE_RE = re.compile(r"Available items\s*(\d+)", re.IGNORECASE)
 _LOCATION_RE = re.compile(r"Item location:\s*(.+)", re.IGNORECASE)
+# The grey basket Cardmarket shows a signed-in buyer in place of the blue
+# one: "You cannot buy the offered item, because the seller does not ship to
+# your country. The seller may also be on your blacklist, or vice versa."
+_NO_DELIVERY_RE = re.compile(r"does not ship to your country", re.IGNORECASE)
 
 
 class _Node:
@@ -372,6 +376,15 @@ def _rows(root: _Node) -> list[dict[str, str]]:
             item["seller"] = seller
         if country:
             item["country"] = country
+        # True for the buyer whose page this is, and nobody else: the phone
+        # that read the page is told, and the stored read does not keep it.
+        if any(
+            node.tag == "a"
+            and "btn-grey" in node.classes()
+            and _NO_DELIVERY_RE.search(_label(node))
+            for node in row.walk()
+        ):
+            item["undeliverable"] = "1"
         key = row.attr("id") or "|".join(
             (
                 price,

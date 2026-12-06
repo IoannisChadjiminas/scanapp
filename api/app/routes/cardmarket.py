@@ -188,6 +188,10 @@ class ParseOffer(BaseModel):
     sales: str = ""
     seller: str = ""
     country: str = ""
+    # The signed-in buyer whose page this is cannot buy from this seller
+    # (no delivery to their country, or a blacklist). Told to that phone
+    # only: the read kept for other collectors leaves it out.
+    undeliverable: bool = False
 
 
 class ChartPoint(BaseModel):
