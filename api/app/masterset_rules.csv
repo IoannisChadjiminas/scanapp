@@ -1,0 +1,24 @@
+rule,language,set_id,value,note,date
+companion,en,swsh12.5,swsh12.5gg,Crown Zenith Galarian Gallery (GG01-GG70); published master set 342 includes it,2026-12-07
+companion,en,swsh12,swsh12tg,Silver Tempest Trainer Gallery,2026-12-07
+companion,en,swsh11,swsh11tg,Lost Origin Trainer Gallery,2026-12-07
+companion,en,swsh10,swsh10tg,Astral Radiance Trainer Gallery,2026-12-07
+companion,en,swsh9,swsh9tg,Brilliant Stars Trainer Gallery,2026-12-07
+companion,en,sm115,sma,Hidden Fates Shiny Vault,2026-12-07
+companion,en,swsh4.5,swsh4.5sv,Shining Fates Shiny Vault,2026-12-07
+companion,en,cel25,cel25cc,Celebrations Classic Collection,2026-12-07
+companion,en,30th,30th-c,30th Celebration Classic Collection,2026-12-07
+label,,,extra:Southeast Asia promo,Regional promo print; not part of the set's master set,2026-12-07
+label,,,extra:Professor Program,Professor Program print,2026-12-07
+label,,,extra:Trainer Kit,Trainer Kit print,2026-12-07
+label,,,extra:Metal card,Metal card product,2026-12-07
+label,,,extra:Best Buy promo,Retailer promo,2026-12-07
+label,,,extra:Poké Post pop-up exclusive promo,Event promo,2026-12-07
+unnamed_listing,,,extra,"A listing still named after its Cardmarket address, e.g. ""Palkia (V2-PAR040)"" or ""Nest Ball (Nest-Ball-V2-PRSVI-181)"", has not been reviewed: never a master set slot until named in cardmarket_listing_labels.csv",2026-12-07
+master_unavailable,en,me06,,Delta Reign (released 6 November 2026) has no finish data yet: Base and Full only until it is filled,2026-12-07
+master_reviewed,ja,SV2a,,"Pokémon Card 151: 165 / 210 / 516 (Poké Ball and Master Ball mirrors on 1-153), matches the published 516",2026-12-07
+label,,,extra:High Plains pattern,Vivillon wing pattern print,2026-12-07
+label,,,extra:Continental pattern,Vivillon wing pattern print,2026-12-07
+label,,,extra:Marine pattern,Vivillon wing pattern print,2026-12-07
+label,,,extra:Savanna pattern,Vivillon wing pattern print,2026-12-07
+label,,,extra:Icy Snow pattern,Vivillon wing pattern print,2026-12-07
