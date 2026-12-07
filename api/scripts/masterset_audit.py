@@ -89,10 +89,12 @@ _companions = masterset.companions
 _label_classes = masterset.label_classes
 
 
-def audit_set(meta: dict, cards: list[dict], reviewed: dict[str, str] | None = None) -> dict:
+def audit_set(meta: dict, cards: list[dict], reviewed: dict[str, str] | None = None,
+              rules: list[dict[str, str]] | None = None) -> dict:
+    all_numbers = bool(rules) and masterset.every_number(rules, meta["language"], meta["set_id"])
     return {
         "language": meta["language"], "set_id": meta["set_id"], "set_name": meta["set_name"],
-        "release_date": meta.get("release_date"), **masterset.audit_counts(cards, reviewed),
+        "release_date": meta.get("release_date"), **masterset.audit_counts(cards, reviewed, all_numbers),
     }
 
 
@@ -170,7 +172,7 @@ def report(cache: Path, out: Path, languages: set[str] = frozenset()) -> None:
     for meta in sets:
         path = _cached(cache, meta["language"], meta["set_id"])
         if path.exists():
-            rows.append(audit_set(meta, json.loads(path.read_text()), reviewed))
+            rows.append(audit_set(meta, json.loads(path.read_text()), reviewed, rules))
     _with_companions(rows, _companions(rules))
     for rule in rules:
         for row in rows:

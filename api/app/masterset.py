@@ -11,9 +11,10 @@ Levels (the app's docs/masterset-plan.md):
   full    every card of the set, plus its companion sets (galleries, vaults)
   master  one slot per finish, plus ball patterns and editions
 
-Stamps, promos, Vivillon wing patterns and unnamed listings are Extras: slots
-with `option: extras`, never counted. World Championship decks, jumbo and
-oversized cards and misprints are never slots.
+Stamps, promos, jumbo and oversized cards, Vivillon wing patterns and unnamed
+listings are Extras: slots with `option: extras`, never counted. World
+Championship decks and misprints are never slots. Growing promo sets
+(`base_every_number` in masterset_rules.csv) count every number in Base.
 """
 from __future__ import annotations
 
@@ -36,10 +37,10 @@ BALL = re.compile(
     r"^(poké ?ball|master ball|energy|love ball|dusk ball|quick ball|friend ball|team rocket)"
     r"( pattern)?$", re.I)
 EDITION = re.compile(r"^(1st edition|shadowless|unlimited)$", re.I)
-EXCLUDED = re.compile(r"world championships|oversized|jumbo|misprint|error", re.I)
+EXCLUDED = re.compile(r"world championships|misprint|error", re.I)
 EXTRA = re.compile(
     r"stamp|staff|prerelease|cosmos|non-holo|holo|league|calendar|box|collection|tinsel|"
-    r"cracked ice|lenticular|gold|thank you|deck", re.I)
+    r"cracked ice|lenticular|gold|thank you|deck|oversized|jumbo", re.I)
 PLAIN = re.compile(r"^(normal|holo|reverse holo|)$", re.I)
 UNNAMED = re.compile(r"\((?:[A-Za-z0-9]+-)+[A-Za-z0-9]+\)$")
 
@@ -88,6 +89,13 @@ def master_flags(rules: list[dict[str, str]], language: str, set_id: str) -> tup
     flags = {r["rule"] for r in rules
              if r["rule"].startswith("master_") and (r["language"], r["set_id"]) == (language, set_id)}
     return "master_unavailable" in flags, "master_reviewed" in flags
+
+
+def every_number(rules: list[dict[str, str]], language: str, set_id: str) -> bool:
+    """A promo set that keeps growing: Base is every number, whatever total
+    the catalogue's cards carry (it goes stale with each new promo)."""
+    return any(r["rule"] == "base_every_number" and (r["language"], r["set_id"]) == (language, set_id)
+               for r in rules)
 
 
 # --- one card ---------------------------------------------------------------
@@ -178,9 +186,12 @@ def printed_total(cards: Iterable[dict]) -> int | None:
     return totals.most_common(1)[0][0] if totals else None
 
 
-def audit_counts(cards: list[dict], reviewed: dict[str, str] | None = None) -> dict[str, Any]:
-    """Slot counts of one set's own cards (no companions)."""
-    printed = printed_total(cards)
+def audit_counts(
+    cards: list[dict], reviewed: dict[str, str] | None = None, all_numbers: bool = False,
+) -> dict[str, Any]:
+    """Slot counts of one set's own cards (no companions). `all_numbers`: Base
+    is every card (see `every_number`)."""
+    printed = None if all_numbers else printed_total(cards)
     base = full = finish_slots = unknown_finish = reverse = 0
     kinds: collections.Counter[str] = collections.Counter()
     unknown_labels: collections.Counter[str] = collections.Counter()
@@ -188,7 +199,7 @@ def audit_counts(cards: list[dict], reviewed: dict[str, str] | None = None) -> d
     for card in cards:
         full += 1
         number = numbered(card.get("collector_number") or "")
-        if printed and number is not None and number <= printed:
+        if all_numbers or (printed and number is not None and number <= printed):
             base += 1
         if not has_finish_data(card):
             unknown_finish += 1
@@ -251,7 +262,8 @@ def build_checklist(
     """The checklist body for one set (without `revision`)."""
     reviewed = label_classes(rules)
     language, set_id = meta["language"], meta["set_id"]
-    printed = printed_total(cards)
+    all_numbers = every_number(rules, language, set_id)
+    printed = None if all_numbers else printed_total(cards)
     everything = [*cards, *(c for _, group in companion_sets for c in group)]
     unavailable, marked = master_flags(rules, language, set_id)
     master_ok = (
@@ -264,7 +276,8 @@ def build_checklist(
     for companion, card in sorted(groups, key=lambda g: (g[0] is not None, g[0] or "", _order(g[1].get("collector_number") or ""))):
         number = card.get("collector_number") or ""
         digits = numbered(number)
-        in_base = companion is None and printed is not None and digits is not None and digits <= printed
+        in_base = companion is None and (
+            all_numbers or (printed is not None and digits is not None and digits <= printed))
         edition_slots = [v for v in classified_versions(card, reviewed) if v["kind"] == "edition"]
         base = {
             "card_id": card["id"], "number": number, "name": card.get("name") or "",
@@ -317,7 +330,7 @@ def build_checklist(
         "companions": [{"set_id": info["set_id"], "name": info["set_name"]} for info, _ in companion_sets],
         "printed_total": printed,
         "levels": {
-            "base": counts["base"] if printed else None,
+            "base": counts["base"] if printed or all_numbers else None,
             "full": counts["full"],
             "master": counts["master"] if master_ok else None,
         },

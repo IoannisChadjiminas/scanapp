@@ -148,18 +148,28 @@ def test_base_set_editions(catalogue):
     assert card == [("holo", "Holo (Unlimited)"), ("1st", "1st Edition"), ("shadowless", "Shadowless")]
 
 
-def test_black_star_promos_have_no_base_and_no_reverse(catalogue):
-    catalogue.add_set("en", "svp", "SVP Black Star Promos", 30)
+def test_a_set_with_no_printed_total_has_no_base_and_no_reverse(catalogue):
+    catalogue.add_set("en", "tk-xy-p", "XY trainer Kit (Pikachu Libre)", 30)
+    response = get(catalogue, "en", "tk-xy-p")
+    body = response.json()
+    assert body["printed_total"] is None
+    assert levels(response) == (None, 30, 30)
+    assert "reverse" not in {s["version"] for s in body["slots"]}
+
+
+def test_black_star_promos_count_every_number_in_base(catalogue):
+    # The catalogue gives SVP's cards a total that goes stale with each new
+    # promo (225 on all 226 cards on staging); Base is still every number.
+    catalogue.add_set("en", "svp", "SVP Black Star Promos", 30, total=29)
     catalogue.pattern("en", "svp", 1, "staff-stamp", "Staff stamp")
     catalogue.pattern("en", "svp", 2, "jumbo", "Jumbo")
     response = get(catalogue, "en", "svp")
     body = response.json()
     assert body["printed_total"] is None
-    assert levels(response) == (None, 30, 30)
-    assert "reverse" not in {s["version"] for s in body["slots"]}
-    assert [s["version"] for s in body["slots"] if s["option"] == "extras"] == ["extra:staff-stamp"]
-    # Jumbo cards are never slots, not even extras.
-    assert not any("jumbo" in s["version"] for s in body["slots"])
+    assert levels(response) == (30, 30, 30)
+    assert {s["section"] for s in body["slots"]} == {"Main set"}
+    # Stamped and jumbo copies are Extras: offered, never counted.
+    assert [s["version"] for s in body["slots"] if s["option"] == "extras"] == ["extra:staff-stamp", "extra:jumbo"]
 
 
 def test_world_championship_decks_are_never_returned(catalogue):
