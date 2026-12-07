@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 
 from fastapi import APIRouter, HTTPException, Request, Response
 
@@ -26,12 +27,22 @@ def _cards(catalog, language: str, set_id: str) -> list[dict]:  # noqa: ANN001
     return cards
 
 
+# A proxy that compresses the response (Caddy's encode on staging) rewrites
+# the tag to W/"<revision>-gzip"; clients send that form back.
+_ENCODED = re.compile(r'^(W/)?"(?P<tag>[^"]*?)(-(gzip|br|zstd))?"$')
+
+
 def _matches(header: str | None, etag: str) -> bool:
     if not header:
         return False
     if header.strip() == "*":
         return True
-    return any(part.strip().removeprefix("W/") == etag for part in header.split(","))
+    wanted = etag.strip('"')
+    for part in header.split(","):
+        match = _ENCODED.match(part.strip())
+        if match and match["tag"] == wanted:
+            return True
+    return False
 
 
 @router.get("/sets/{language}/{set_id}/checklist")
