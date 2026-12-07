@@ -118,3 +118,40 @@ def test_a_card_that_already_has_a_product_is_not_relinked(tmp_path):
     catalogue_corrections.apply(conn)
     assert conn.execute("SELECT cardmarket_id FROM cards").fetchone()[0] == 1
     assert conn.execute("SELECT count(*) FROM cardmarket_expansion_products WHERE url LIKE '%V1-MEP120'").fetchone()[0] == 0
+
+
+PRE = "https://www.cardmarket.com/en/Pokemon/Products/Singles/Prismatic-Evolutions/"
+
+
+def test_a_card_cardmarket_never_linked_gets_its_listing_and_its_pattern(tmp_path):
+    """7 December 2026: PRE 123 (Professor Elm) sits at a PRE124 address on Cardmarket,
+    so it was never linked, had no price, and its Poké Ball pattern was not offered."""
+    from app import pattern_products
+    from app.cardmarket import variants_for_row
+
+    conn = _catalogue(tmp_path)
+    conn.execute("INSERT INTO cards(id,provider_id,set_id,name,set_name,collector_number,language,variants_json)"
+                 " VALUES ('en:sv08.5-123','sv08.5-123','sv08.5',\"Professor's Research\",'Prismatic Evolutions',"
+                 "'123','en','{\"normal\": true, \"reverse\": true}')")
+    conn.execute("INSERT INTO cardmarket_expansion_products(url,expansion,name,source,matched,imported_at)"
+                 " VALUES (?,'Prismatic-Evolutions',\"Professor's Research - Professor Elm (PRE 123)\",'crawl',0,'now')",
+                 (PRE + "Professors-Research-Professor-Elm-PRE124",))
+    pattern_products.apply_reviewed_file(conn)
+    row = conn.execute("SELECT * FROM cards WHERE id='en:sv08.5-123'").fetchone()
+    assert variants_for_row(conn, row) == []
+
+    assert catalogue_corrections.apply(conn) == 2
+    row = conn.execute("SELECT * FROM cards WHERE id='en:sv08.5-123'").fetchone()
+    assert (row["cardmarket_url"], row["cardmarket_id"]) == (PRE + "Professors-Research-Professor-Elm-PRE124", 805517)
+    assert [v["label"] for v in variants_for_row(conn, row)] == ["Normal", "Poké Ball pattern"]
+    assert conn.execute("SELECT count(*) FROM cardmarket_expansion_products").fetchone()[0] == 1
+
+    assert catalogue_corrections.apply(conn) == 0
+
+
+def test_a_card_linked_since_is_left_alone(tmp_path):
+    conn = _catalogue(tmp_path)
+    conn.execute("INSERT INTO cards(id,provider_id,set_id,name,set_name,collector_number,language,cardmarket_url)"
+                 " VALUES ('en:sv08.5-123','sv08.5-123','sv08.5','x','x','123','en',?)", (PRE + "Elsewhere",))
+    catalogue_corrections.apply(conn)
+    assert conn.execute("SELECT cardmarket_url FROM cards").fetchone()[0] == PRE + "Elsewhere"

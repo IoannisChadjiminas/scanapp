@@ -12,6 +12,13 @@ no product gets the new address, the product and its listing) and `add_listing` 
 card, or the missing photo address of one). No release was needed. Cardmarket has no offers for
 MEP 120 yet, so it shows no price until someone lists it.
 
+7 December 2026: `en:sv08.5-123` Professor's Research (Professor Elm) had no Cardmarket address at
+all. Cardmarket titles it PRE 123 but serves it at `Professors-Research-Professor-Elm-PRE124`, so
+the matcher never linked it: no price, and its reviewed Poké Ball pattern (xPRE123) was not offered,
+which left the Prismatic Evolutions master set one card short (446 of 447). A third action,
+`link_card`, gives a card with no address the address and product (805517, read on Cardmarket on
+7 December 2026) and claims the crawled listing row that belonged to no card.
+
 ## Companion sets folded in, catalogue MERGE1 — 2026-12-01
 
 Staging serves `PS-CATALOGUE-EN-JA-MERGE1-20261130` (schema `pokesingle_completion_20261130_merge1`,

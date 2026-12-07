@@ -17,6 +17,10 @@ a later catalogue that fixed the row differently is left alone.
 - ``link_product``: a card with the address ``url`` and no Cardmarket product
   gets the address ``new_url`` and the product named by ``new_image`` (the
   address of the product's own photo), and ``new_url`` becomes its listing.
+- ``link_card``: a card with no Cardmarket address at all gets the address
+  ``url`` and the product named by ``new_image``. A crawled listing row at
+  ``url`` that belongs to no card becomes the card's listing; otherwise one
+  is added.
 - ``add_listing``: ``url`` becomes a listing of ``card_id`` with the photo
   address ``new_image``, which names its product. An existing listing of the
   card without a photo address gets it; a listing of another card is left
@@ -33,7 +37,7 @@ from pathlib import Path
 from app.cardmarket import listing_product_id
 
 CORRECTIONS = Path(__file__).with_name("catalogue_corrections.csv")
-ACTIONS = {"unlink", "replace_url", "link_product", "add_listing"}
+ACTIONS = {"unlink", "replace_url", "link_product", "link_card", "add_listing"}
 
 
 def load(path: Path = CORRECTIONS) -> list[dict[str, str]]:
@@ -44,7 +48,7 @@ def load(path: Path = CORRECTIONS) -> list[dict[str, str]]:
             raise ValueError(f"bad catalogue correction: {row['url']}")
         if row["action"] in {"replace_url", "link_product"} and not row["new_url"]:
             raise ValueError(f"{row['action']} without new_url: {row['url']}")
-        if row["action"] in {"link_product", "add_listing"} and listing_product_id(row["new_image"]) is None:
+        if row["action"] in {"link_product", "link_card", "add_listing"} and listing_product_id(row["new_image"]) is None:
             raise ValueError(f"{row['action']} without a product photo address: {row['url']}")
     return rows
 
@@ -64,6 +68,17 @@ def apply(conn: sqlite3.Connection, schema: str = "main", path: Path = CORRECTIO
             if linked:
                 changed += _add_listing(conn, schema, row["new_url"], card, row["new_image"], row["date"])
             continue
+        if row["action"] == "link_card":
+            product = listing_product_id(row["new_image"])
+            linked = conn.execute(
+                f"UPDATE {cards} SET cardmarket_url=?, cardmarket_id=? WHERE id=?"
+                " AND COALESCE(cardmarket_url, '')='' AND (cardmarket_id IS NULL OR cardmarket_id=?)",
+                (url, product, card, product)).rowcount
+            changed += linked
+            if linked:
+                changed += _claim_listing(conn, schema, url, card, row["new_image"], has_image) or \
+                    _add_listing(conn, schema, url, card, row["new_image"], row["date"])
+            continue
         if row["action"] == "add_listing":
             changed += _add_listing(conn, schema, url, card, row["new_image"], row["date"])
             continue
@@ -81,6 +96,16 @@ def apply(conn: sqlite3.Connection, schema: str = "main", path: Path = CORRECTIO
         changed += conn.execute(
             f"UPDATE {products} SET url=?{image} WHERE url=? AND card_id=?", params).rowcount
     return changed
+
+
+def _claim_listing(conn: sqlite3.Connection, schema: str, url: str, card: str, image: str, has_image: bool) -> int:
+    """Make a crawled listing row that belongs to no card a listing of ``card``."""
+    products = f"{schema}.cardmarket_expansion_products"
+    photo = ", listing_image_url=COALESCE(listing_image_url, ?)" if has_image else ""
+    params = (card, image, url) if has_image else (card, url)
+    return conn.execute(
+        f"UPDATE {products} SET card_id=?, matched=1{photo} WHERE url=? AND COALESCE(card_id, '')=''",
+        params).rowcount
 
 
 def _add_listing(conn: sqlite3.Connection, schema: str, url: str, card: str, image: str, date: str) -> int:
