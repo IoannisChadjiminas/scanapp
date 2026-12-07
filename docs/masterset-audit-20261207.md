@@ -57,3 +57,22 @@ To review:
 
 - macOS file names ignore case, so the cache marks capitals (`HSP` vs `HSp` would otherwise overwrite each other).
 - Always fetch with language-prefixed set keys (`ja:HSP`): they match exactly.
+
+## The checklist endpoint
+
+`GET /api/v1/sets/{language}/{set_id}/checklist` (`api/app/routes/masterset.py`) returns one set's slots. The counting rules live in `api/app/masterset.py` and are shared with the audit script, so the endpoint and the audit give the same counts.
+
+```
+{ set, companions, printed_total, revision,
+  levels: { base, full, master },
+  options: [{ id: "ball_patterns" | "editions" | "extras", label, default, slots }],
+  slots: [{ card_id, number, section, name, rarity, image_url,
+            version, label, price, levels: ["base"|"full"|"master"], option }] }
+```
+
+- **Levels.** Base: numbered cards up to the printed total (most common `set_total` of the set's cards; `null` when there is none). Full: every card plus companion sets (their slots carry the companion's name as `section` and are never in Base). Master: one slot per finish, plus ball patterns and editions. `master` is `null` unless every card (companions too) has finish data and the set is not `master_unavailable`; a Japanese set also needs `master_reviewed`. When `master` is `null`, only Base/Full slots and extras are returned.
+- **Extras** (stamps, promos, Vivillon wing patterns, unnamed or unclassified listings) are slots with `option: "extras"` and `levels: []`: never counted. World Championship decks, jumbo/oversized cards and misprints are never returned.
+- **Version keys** (stable; the app stores them): `normal`, `holo`, `reverse`, `1st`, `shadowless`, `unlimited`, `pattern:<code>` (`pokeball`, `masterball`, `energy`, `team-rocket`...), `extra:<label slug>`. A repeated key on one card gets `-2`, `-3` in listing-URL order. A card with no finish data has `version: null` (Base and Full only). Editions: the card's own finish slot keeps its finish key (labelled "(Unlimited)" when the card has edition slots); `1st` and `shadowless` are the extra slots.
+- **`price`**: the Cardmarket trend in euros of that slot's own product (the reverse's figure for `reverse`), or `null`.
+- **`revision`** is a hash of the content (prices included); it is also the strong `ETag`. Send `If-None-Match` to get `304`. `Cache-Control: no-cache`.
+- **404**: any language other than `en` and `ja`, a set that is not in `GET /sets` (TCG Pocket, duplicated listings), and a companion set asked on its own (`swsh12.5gg`).

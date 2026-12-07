@@ -76,113 +76,24 @@ def fetch(base: str, cache: Path, languages: set[str], pause: float) -> None:
         print(f"{index}/{len(todo)} {item['language']}:{item['set_id']} {len(cards)}", flush=True)
 
 
-# Version labels, matched case-insensitively against a listing's label.
-BALL = re.compile(
-    r"^(poké ?ball|master ball|energy|love ball|dusk ball|quick ball|friend ball|team rocket)"
-    r"( pattern)?$", re.I)
-EDITION = re.compile(r"^(1st edition|shadowless|unlimited)$", re.I)
-EXCLUDED = re.compile(r"world championships|oversized|jumbo|misprint|error", re.I)
-EXTRA = re.compile(
-    r"stamp|staff|prerelease|cosmos|non-holo|holo|league|calendar|box|collection|tinsel|"
-    r"cracked ice|lenticular|gold|thank you|deck", re.I)
-PLAIN = re.compile(r"^(normal|holo|reverse holo|)$", re.I)
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from app import masterset  # noqa: E402  (the counting rules are shared with the checklist route)
 
-UNNAMED = re.compile(r"\((?:[A-Za-z0-9]+-)+[A-Za-z0-9]+\)$")
-
-
-def classify(label: str, pattern: bool, reviewed: dict[str, str] | None = None) -> str:
-    text = label.strip()
-    if reviewed and text.lower() in reviewed:
-        return reviewed[text.lower()]
-    if UNNAMED.search(text):
-        return "unnamed"
-    if PLAIN.match(text):
-        return "plain"
-    if BALL.match(text):
-        return "ball"
-    if EDITION.match(text):
-        return "edition"
-    if EXCLUDED.search(text):
-        return "excluded"
-    if EXTRA.search(text):
-        return "extra"
-    return "ball" if pattern else "unknown"
-
-
-def _numbered(number: str) -> int | None:
-    return int(number) if number.isdigit() else None
+BALL, EDITION, EXCLUDED, EXTRA, PLAIN, UNNAMED = (
+    masterset.BALL, masterset.EDITION, masterset.EXCLUDED, masterset.EXTRA, masterset.PLAIN, masterset.UNNAMED)
+classify = masterset.classify
+RULES = masterset.RULES
+load_rules = masterset.load_rules
+_companions = masterset.companions
+_label_classes = masterset.label_classes
 
 
 def audit_set(meta: dict, cards: list[dict], reviewed: dict[str, str] | None = None) -> dict:
-    totals = collections.Counter(c.get("set_total") for c in cards if c.get("set_total"))
-    printed = totals.most_common(1)[0][0] if totals else None
-    base = full = finish_slots = 0
-    unknown_finish = reverse = 0
-    kinds: collections.Counter[str] = collections.Counter()
-    unknown_labels: collections.Counter[str] = collections.Counter()
-    labels: collections.Counter[tuple[str, str]] = collections.Counter()
-    for card in cards:
-        full += 1
-        number = _numbered(card.get("collector_number") or "")
-        if printed and number is not None and number <= printed:
-            base += 1
-        variants = card.get("variants") or {}
-        known = any(variants.get(k) for k in ("normal", "holo", "reverse"))
-        if not known:
-            unknown_finish += 1
-        finishes = card.get("finishes") or []
-        finish_slots += max(1, len(finishes))
-        reverse += "reverse" in finishes
-        own = card.get("cardmarket_url")
-        seen_own = False
-        versions = card.get("cardmarket_variants") or []
-        # 1st Edition is a filter on the card's own listing (variants.firstEdition),
-        # not a product of its own, unless a listing is named so.
-        if variants.get("firstEdition") and not any(
-                (v.get("label") or "").lower() == "1st edition" for v in versions):
-            kinds["edition"] += 1
-            labels[("edition", "1st Edition (flag)")] += 1
-        for version in versions:
-            if version.get("url") == own and not seen_own:
-                seen_own = True
-                continue
-            kind = classify(version.get("label") or "", bool(version.get("pattern")), reviewed)
-            kinds[kind] += 1
-            labels[(kind, version.get("label") or "")] += 1
-            if kind == "unknown":
-                unknown_labels[version.get("label") or ""] += 1
-    master = finish_slots + kinds["ball"] + kinds["edition"]
     return {
         "language": meta["language"], "set_id": meta["set_id"], "set_name": meta["set_name"],
-        "release_date": meta.get("release_date"), "printed_total": printed,
-        "base": base, "full": full, "master": master, "reverse": reverse,
-        "unknown_finish": unknown_finish, "ball": kinds["ball"], "edition": kinds["edition"],
-        "extra": kinds["extra"], "excluded": kinds["excluded"], "plain_listings": kinds["plain"],
-        "unknown_versions": kinds["unknown"], "unnamed_versions": kinds["unnamed"],
-        "unknown_labels": dict(unknown_labels), "labels": {f"{k}|{l}": n for (k, l), n in labels.items()},
+        "release_date": meta.get("release_date"), **masterset.audit_counts(cards, reviewed),
     }
-
-
-RULES = Path(__file__).resolve().parents[1] / "app" / "masterset_rules.csv"
-
-
-def load_rules(path: Path = RULES) -> list[dict[str, str]]:
-    import csv
-    with open(path, newline="", encoding="utf-8") as handle:
-        return list(csv.DictReader(handle))
-
-
-def _companions(rules: list[dict[str, str]]) -> dict[tuple[str, str], list[str]]:
-    found: dict[tuple[str, str], list[str]] = {}
-    for rule in rules:
-        if rule["rule"] == "companion":
-            found.setdefault((rule["language"], rule["set_id"]), []).append(rule["value"])
-    return found
-
-
-def _label_classes(rules: list[dict[str, str]]) -> dict[str, str]:
-    return {r["value"].split(":", 1)[1].lower(): r["value"].split(":", 1)[0] for r in rules if r["rule"] == "label"}
 
 
 # Published master set counts (base, full, master), checked 7 December 2026
