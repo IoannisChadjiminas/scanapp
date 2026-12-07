@@ -224,10 +224,14 @@ def test_revision_etag_and_304(catalogue):
     url = "/api/v1/sets/en/ok/checklist"
     again = client.get(url)
     assert again.json() == first.json()
-    for header in (f'"{revision}"', f'W/"{revision}"', f'"x", "{revision}"', "*"):
+    # Staging's proxy compresses responses and rewrites the tag to
+    # W/"<revision>-gzip"; the app sends that back as it received it.
+    for header in (f'"{revision}"', f'W/"{revision}"', f'"x", "{revision}"', "*",
+                   f'W/"{revision}-gzip"', f'"{revision}-br"', f'W/"{revision}-zstd"'):
         cached = client.get(url, headers={"If-None-Match": header})
         assert cached.status_code == 304 and cached.content == b"" and cached.headers["etag"] == f'"{revision}"'
     assert client.get(url, headers={"If-None-Match": '"other"'}).status_code == 200
+    assert client.get(url, headers={"If-None-Match": f'W/"{revision}-deflate2"'}).status_code == 200
     # A different set's content has a different revision.
     catalogue.add_set("en", "ok2", "Fine 2", 4, total=4)
     assert get(catalogue, "en", "ok2").json()["revision"] != revision
