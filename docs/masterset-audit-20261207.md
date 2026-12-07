@@ -67,13 +67,14 @@ To review:
   levels: { base, full, master },
   options: [{ id: "ball_patterns" | "editions" | "extras", label, default, slots }],
   slots: [{ card_id, number, section, name, rarity, image_url,
-            version, label, price, levels: ["base"|"full"|"master"], option }] }
+            version, label, price, levels: ["base"|"full"|"master"], option, listing_url }] }
 ```
 
 - **Levels.** Base: numbered cards up to the printed total (most common `set_total` of the set's cards; `null` when there is none). Full: every card plus companion sets (their slots carry the companion's name as `section` and are never in Base). Master: one slot per finish, plus ball patterns and editions. `master` is `null` unless every card (companions too) has finish data and the set is not `master_unavailable`; a Japanese set also needs `master_reviewed`. When `master` is `null`, only Base/Full slots and extras are returned.
 - **Extras** (stamps, promos, jumbo and oversized cards, Vivillon wing patterns, unnamed or unclassified listings) are slots with `option: "extras"` and `levels: []`: never counted. World Championship decks and misprints are never returned.
 - **Growing promo sets** (`base_every_number` in `masterset_rules.csv`: the Black Star promos, and Japanese promo series such as SV-P) count every number in Base and report `printed_total: null`. Their cards carry a total (SVP's is 225 on 226 cards) that goes stale with each new promo.
 - **Version keys** (stable; the app stores them): `normal`, `holo`, `reverse`, `1st`, `shadowless`, `unlimited`, `pattern:<code>` (`pokeball`, `masterball`, `energy`, `team-rocket`...), `extra:<label slug>`. A repeated key on one card gets `-2`, `-3` in listing-URL order. A card with no finish data has `version: null` (Base and Full only). Editions: the card's own finish slot keeps its finish key (labelled "(Unlimited)" when the card has edition slots); `1st` and `shadowless` are the extra slots.
+- **`listing_url`**: the Cardmarket address of the slot's own product: the card's own listing for finish slots (`normal`, `holo`, `reverse`), the version's listing for pattern, edition and extra slots. `null` for a 1st Edition that is only a flag on the card's listing (no product of its own). The app matches copies by this address, as a copy stores the listing it was added from.
 - **`price`**: the Cardmarket trend in euros of that slot's own product (the reverse's figure for `reverse`), or `null`.
 - **`revision`** is a hash of the content (prices included); it is also the strong `ETag`. Send `If-None-Match` to get `304`. `Cache-Control: no-cache`.
 - **404**: any language other than `en` and `ja`, a set that is not in `GET /sets` (TCG Pocket, duplicated listings), and a companion set asked on its own (`swsh12.5gg`).

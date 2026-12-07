@@ -151,7 +151,7 @@ def classified_versions(card: dict, reviewed: dict[str, str] | None = None) -> l
     versions = card.get("cardmarket_variants") or []
     if variants.get("firstEdition") and not any(
             (v.get("label") or "").lower() == "1st edition" for v in versions):
-        found.append({"kind": "edition", "label": "1st Edition", "flag": True, "trend": None})
+        found.append({"kind": "edition", "label": "1st Edition", "flag": True, "trend": None, "url": None})
     seen_own = False
     for version in versions:
         if version.get("url") == own and not seen_own:
@@ -161,6 +161,7 @@ def classified_versions(card: dict, reviewed: dict[str, str] | None = None) -> l
         found.append({
             "kind": classify(label, bool(version.get("pattern")), reviewed),
             "label": label, "flag": False, "trend": version.get("trend"),
+            "url": version.get("url"),
         })
     return found
 
@@ -296,6 +297,7 @@ def build_checklist(
             slots.append({
                 **base, "version": _unique(finish, used) if finish else None, "label": label,
                 "price": price, "levels": levels + (["master"] if master_ok else []), "option": None,
+                "listing_url": card.get("cardmarket_url"),
             })
         for version in classified_versions(card, reviewed):
             kind = version["kind"]
@@ -313,6 +315,7 @@ def build_checklist(
                 **base, "version": _unique(key, used), "label": version["label"],
                 "price": version["trend"], "levels": ["master"] if option != "extras" else [],
                 "option": option,
+                "listing_url": version.get("url"),
             })
     counts = collections.Counter(level for slot in slots for level in slot["levels"])
     options = []

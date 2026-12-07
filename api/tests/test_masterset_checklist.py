@@ -264,3 +264,25 @@ def test_the_audit_script_counts_the_same_as_the_endpoint(catalogue):
     assert (row["base"], row["full"], row["master"]) == (
         body["levels"]["base"], body["levels"]["full"], body["levels"]["master"])
     assert audit.classify is masterset.classify
+
+
+def test_every_slot_carries_its_own_listing_url(catalogue):
+    catalogue.add_set("en", "sv03.5", "151", 3, total=3, finish=reverse_up_to(3))
+    catalogue.pattern("en", "sv03.5", 1, "pokeball")
+    catalogue.conn.execute("UPDATE cards SET cardmarket_verified = 1")
+    slots = get(catalogue, "en", "sv03.5").json()["slots"]
+    own = BASE_URL.format(set="sv03.5", slug="Card-1-V1")
+    first = {s["version"]: s["listing_url"] for s in slots if s["number"] == "1"}
+    assert first["normal"] == own and first["reverse"] == own
+    assert first["pattern:pokeball"].startswith(BASE_URL.format(set="sv03.5-Additionals", slug="Card-1-V"))
+    assert first["pattern:pokeball"] != own
+    assert all("listing_url" in s for s in slots)
+
+
+def test_a_first_edition_flag_has_no_listing_of_its_own(catalogue):
+    catalogue.add_set("en", "base1", "Base Set", 2, total=2, first_edition=True)
+    catalogue.conn.execute("UPDATE cards SET cardmarket_verified = 1")
+    slots = get(catalogue, "en", "base1").json()["slots"]
+    first = {s["version"]: s["listing_url"] for s in slots if s["number"] == "1"}
+    assert first["1st"] is None
+    assert first["normal"] == BASE_URL.format(set="base1", slug="Card-1-V1")
