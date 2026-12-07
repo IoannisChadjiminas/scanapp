@@ -34,6 +34,7 @@ Runtime containers do not include Node.js, PyTorch, or PaddlePaddle. Those are o
 - `POST /api/v1/images/prepare` — JPEG preview for HEIC and other uploads the browser cannot show
 - `POST /api/v1/scans` — recognize a card
 - `GET /api/v1/cards?q=` — catalogue search
+- `GET /api/v1/sets/{language}/{set_id}/checklist` — masterset checklist (see `docs/masterset-audit-20261207.md`)
 - `POST /api/v1/scans/{id}/feedback` — confirm, correct, or reject
 - `GET /api/v1/session/results` — anonymous session results
 - `GET /api/v1/health` — catalogue and model readiness

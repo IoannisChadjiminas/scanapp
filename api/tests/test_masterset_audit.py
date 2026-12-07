@@ -45,7 +45,8 @@ def test_labels_nobody_has_named_are_never_slots():
 
 def test_the_rules_file():
     rules = audit.load_rules()
-    assert {r["rule"] for r in rules} <= {"companion", "label", "unnamed_listing", "master_unavailable", "master_reviewed"}
+    assert {r["rule"] for r in rules} <= {"companion", "label", "unnamed_listing", "master_unavailable", "master_reviewed",
+                                         "base_every_number"}
     companions = audit._companions(rules)
     assert companions[("en", "swsh12.5")] == ["swsh12.5gg"]
     # A companion is never a main set of its own.
