@@ -230,9 +230,13 @@ def _holo_first(variants: dict[str, Any]) -> bool:
     )
 
 
+# The guide's figures that have a holo twin.
+_HOLO_FIELDS = ("low", "trend", "avg", "avg1", "avg7", "avg30")
+
+
 def _swap_holo(market: dict[str, Any]) -> dict[str, Any]:
     swapped = dict(market)
-    for name in ("low", "trend", "avg7"):
+    for name in _HOLO_FIELDS:
         holo = market.get(f"{name}-holo")
         if holo:
             swapped[name] = holo
@@ -243,7 +247,7 @@ def _swap_holo(market: dict[str, Any]) -> dict[str, Any]:
 def _reverse_only(market: dict[str, Any]) -> dict[str, Any]:
     """The -holo figures as the plain ones, with no fallback to normal sales."""
     reverse = {key: value for key, value in market.items() if not key.endswith("-holo")}
-    for name in ("low", "trend", "avg7"):
+    for name in _HOLO_FIELDS:
         reverse[name] = market.get(f"{name}-holo")
     return reverse
 

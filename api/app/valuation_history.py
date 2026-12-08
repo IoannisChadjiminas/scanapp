@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS valuation_listing_history (
 )
 """
 
-GUIDE_LABELS = {"From", "Trend", "7-day", "30-day", "1-day", "Available"}
+GUIDE_LABELS = {"From", "Trend", "7-day", "30-day", "1-day", "Average", "Available"}
 REFERENCE_SOURCES = {"cardmarket_file", "tcgdex", "tcgplayer"}
 SELLER_STATUSES = {"Professional", "Power Seller", "Professional Power Seller"}
 SALES = re.compile(r"^(\d+(?:[.,]\d+)?)\s*([kKmM])?\s+sales$")

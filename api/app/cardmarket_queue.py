@@ -69,7 +69,7 @@ def fresh_seconds() -> int:
     """How long a stored price stays fresh. Set CARDMARKET_PRICE_FRESH_MINUTES."""
     minutes = int(get_settings().cardmarket_price_fresh_minutes)
     return max(1, min(minutes, 24 * 60)) * 60
-_GUIDE_LABELS = frozenset({"From", "Trend", "7-day", "1-day"})
+_GUIDE_LABELS = frozenset({"From", "Trend", "7-day", "30-day", "1-day", "Average"})
 _EURO_RE = re.compile(
     r"^(?:€|EUR)?(\d{1,3}(?:\.\d{3})+,\d{2}|\d{1,3}(?:,\d{3})+\.\d{2}|\d+[.,]\d{2})(?:€|EUR)?$",
     re.IGNORECASE,

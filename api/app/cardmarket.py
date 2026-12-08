@@ -2814,7 +2814,8 @@ def _positive_amount(value: object) -> float | None:
 
 
 def prices_from_market(market: dict[str, Any] | None) -> list[dict[str, Any]]:
-    """Cardmarket From / Trend / 7-day average (latest published guide)."""
+    """Every figure the latest published guide gives a product: From, Trend,
+    the 1, 7 and 30-day averages and the average sale price."""
     if not isinstance(market, dict):
         return []
     currency = str(market.get("unit") or "EUR")
@@ -2822,7 +2823,10 @@ def prices_from_market(market: dict[str, Any] | None) -> list[dict[str, Any]]:
     for label, key, holo_key in (
         ("From", "low", "low-holo"),
         ("Trend", "trend", "trend-holo"),
+        ("1-day", "avg1", "avg1-holo"),
         ("7-day", "avg7", "avg7-holo"),
+        ("30-day", "avg30", "avg30-holo"),
+        ("Average", "avg", "avg-holo"),
     ):
         amount = _positive_amount(market.get(key)) or _positive_amount(
             market.get(holo_key)
@@ -2832,7 +2836,7 @@ def prices_from_market(market: dict[str, Any] | None) -> list[dict[str, Any]]:
         prices.append(
             {"label": label, "amount": round(amount, 2), "currency": currency}
         )
-    return prices[:3]
+    return prices
 
 
 def singles_code_and_number(url: str | None) -> tuple[str, str] | None:
