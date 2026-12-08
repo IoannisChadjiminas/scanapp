@@ -198,17 +198,19 @@ def test_sync_from_cache_without_reloading_images(tmp_path: Path) -> None:
     assert int(row["cardmarket_verified"] or 0) == 0
 
 
-def test_prices_from_market_are_from_trend_and_7day() -> None:
+def test_prices_from_market_are_every_figure_the_guide_gives() -> None:
     prices = prices_from_market(
         {
             "unit": "EUR",
             "low": 129.9,
             "trend": 233.74,
+            "avg1": 230.0,
             "avg7": 224.14,
+            "avg30": 219.5,
             "avg": 239.83,
         }
     )
-    assert [item["label"] for item in prices] == ["From", "Trend", "7-day"]
+    assert [item["label"] for item in prices] == ["From", "Trend", "1-day", "7-day", "30-day", "Average"]
     assert prices[0]["amount"] == 129.9
     assert prices[0]["currency"] == "EUR"
 
