@@ -119,7 +119,12 @@ def test_no_available_offers_keeps_averages():
     parsed = parse_cardmarket_html(URL, html)
     assert parsed["empty"] is True
     assert parsed["pending"] is False
-    assert parsed["header"] == {"7-day": 2.99, "30-day": 2.99, "Available": 0}
+    assert parsed["header"] == {
+        "7-day": 2.99,
+        "30-day": 2.99,
+        "1-day": 5.5,
+        "Available": 0,
+    }
 
 
 def test_zero_available_items_is_empty_without_notice():

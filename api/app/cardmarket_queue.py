@@ -69,7 +69,7 @@ def fresh_seconds() -> int:
     """How long a stored price stays fresh. Set CARDMARKET_PRICE_FRESH_MINUTES."""
     minutes = int(get_settings().cardmarket_price_fresh_minutes)
     return max(1, min(minutes, 24 * 60)) * 60
-_GUIDE_LABELS = frozenset({"From", "Trend", "7-day"})
+_GUIDE_LABELS = frozenset({"From", "Trend", "7-day", "1-day"})
 _EURO_RE = re.compile(
     r"^(?:€|EUR)?(\d{1,3}(?:\.\d{3})+,\d{2}|\d{1,3}(?:,\d{3})+\.\d{2}|\d+[.,]\d{2})(?:€|EUR)?$",
     re.IGNORECASE,
@@ -514,7 +514,7 @@ def chart_prices(chart: list | None) -> list[dict[str, Any]]:
 def header_prices(header: dict | None) -> list[dict[str, Any]]:
     """Cardmarket's product-wide figures, used when a filtered page has no offers."""
     prices: list[dict[str, Any]] = []
-    for label in ("From", "Trend", "7-day", "30-day"):
+    for label in ("From", "Trend", "7-day", "30-day", "1-day"):
         amount = (header or {}).get(label)
         if isinstance(amount, (int, float)) and 0 < float(amount) <= 1_000_000:
             prices.append(

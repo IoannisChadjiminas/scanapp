@@ -93,6 +93,9 @@ _HEADER_MONEY = {
     "30-day": re.compile(
         r"30-days average price\s*([0-9][0-9.\s]*,\d{2})\s*€", re.IGNORECASE
     ),
+    "1-day": re.compile(
+        r"1-days? average price\s*([0-9][0-9.\s]*,\d{2})\s*€", re.IGNORECASE
+    ),
 }
 _AVAILABLE_RE = re.compile(r"Available items\s*(\d+)", re.IGNORECASE)
 _LOCATION_RE = re.compile(r"Item location:\s*(.+)", re.IGNORECASE)
