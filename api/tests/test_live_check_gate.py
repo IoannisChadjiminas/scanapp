@@ -172,6 +172,13 @@ def test_cached_ebay_and_non_live_parses_need_no_permit(app, gate):
     assert app.state.stored == ['session', 'offers', 'listing'] * 2
 
 
+def test_a_seller_narrowed_page_is_parsed_but_its_offers_are_not_kept(app, gate):
+    response = TestClient(app).post('/api/v1/cardmarket/parse', headers=HEADERS,
+                                    json={'url': URL + '?language=1&sellerType=1', 'html': 'x', 'live': True})
+    assert response.status_code == 200
+    assert app.state.stored == ['session', 'listing']
+
+
 def test_a_live_parse_of_a_foreign_url_is_400_before_any_claim(app, gate):
     response = TestClient(app).post('/api/v1/cardmarket/parse', headers=HEADERS,
                                     json={'url': 'https://example.com/page', 'html': 'x', 'live': True})

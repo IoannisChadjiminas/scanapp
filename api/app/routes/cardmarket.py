@@ -4,6 +4,7 @@ import json
 import logging
 import time
 from typing import Any
+from urllib.parse import parse_qsl, urlparse
 
 log = logging.getLogger("cardmarket.prices")
 
@@ -658,6 +659,10 @@ def sync_portfolio(
     return {"count": count}
 
 
+def _narrowed_by_seller(url: str) -> bool:
+    return any(key == "sellerType" for key, _ in parse_qsl(urlparse(url).query))
+
+
 @router.post("/cardmarket/parse", response_model=ParseResponse)
 def parse_cardmarket_page(
     payload: ParseRequest, request: Request, response: Response
@@ -682,7 +687,9 @@ def parse_cardmarket_page(
             ip=client_ip(request),
             url=payload.url,
         )
-    elif parsed.get("rows") or parsed.get("empty"):
+    elif (parsed.get("rows") or parsed.get("empty")) and not _narrowed_by_seller(payload.url):
+        # A page narrowed to some sellers (the app's own price setting) is
+        # not the card's price: the phone gets its rows, nothing is kept.
         remember_phone_offers(
             catalog,
             payload.url,
