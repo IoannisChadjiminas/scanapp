@@ -245,6 +245,9 @@ class PriceHistory(BaseModel):
     # Cardmarket's daily trend, in euros, on the days it changed, with the
     # newest day repeated so the line reaches it.
     cardmarket: list[HistoryPoint] = Field(default_factory=list)
+    # Cardmarket's 1-day and 7-day averages, in euros, kept the same way.
+    cardmarket_day1: list[HistoryPoint] = Field(default_factory=list)
+    cardmarket_day7: list[HistoryPoint] = Field(default_factory=list)
     # TCGplayer's market price (or lowest listing), in dollars, likewise.
     tcgplayer: list[HistoryPoint] = Field(default_factory=list)
 
@@ -292,20 +295,27 @@ def get_price_history(
     # Cardmarket's trend is the unlimited print's: a first edition has none.
     if product is not None and not first_edition:
         history = request.app.state.dbs.portfolio
-        first, second = ("trend_holo", "trend") if reverse else ("trend", "trend_holo")
         try:
             rows = price_history.guide_history(history, product)
             last = history.execute("SELECT MAX(day) FROM price_guide_import_days").fetchone()
         except Exception as exc:  # no history tables yet
             log.warning("price history read failed error_type=%s", type(exc).__name__)
             rows, last = [], None
-        points: list[tuple[str, float]] = []
-        for item in rows:
-            amount = item.get(first) or item.get(second)
-            # Rows are kept when any figure changed: only a new trend is a point.
-            if amount and (not points or points[-1][1] != amount):
-                points.append((str(item["day"]), float(amount)))
-        answer.cardmarket = _reaching(points, None if last is None else str(last[0] or "") or None)
+        newest = None if last is None else str(last[0] or "") or None
+
+        def line(figure: str) -> list[HistoryPoint]:
+            names = (f"{figure}_holo", figure) if reverse else (figure, f"{figure}_holo")
+            points: list[tuple[str, float]] = []
+            for item in rows:
+                amount = item.get(names[0]) or item.get(names[1])
+                # Rows are kept when any figure changed: only a new one of this figure is a point.
+                if amount and (not points or points[-1][1] != amount):
+                    points.append((str(item["day"]), float(amount)))
+            return _reaching(points, newest)
+
+        answer.cardmarket = line("trend")
+        answer.cardmarket_day1 = line("avg1")
+        answer.cardmarket_day7 = line("avg7")
     reader = getattr(request.app.state, "cardtrader", None)
     store = getattr(request.app.state, "tcgplayer", None)
     if reader is not None and store is not None and str(row["language"] or "en").lower() in {"en", "ja"}:

@@ -310,6 +310,7 @@ def test_a_picked_listing_is_priced_as_its_own_product(tmp_path):
         [(271823, "2026-11-07", 10.0, 5.0), (271823, "2026-11-09", 10.0, 6.0),
          (271823, "2026-11-12", 12.5, 6.0), (555001, "2026-11-08", 90.0, 80.0)],
     )
+    catalog.execute("UPDATE price_history_daily SET avg1 = low + 1, avg7 = trend + 1 WHERE id_product = 271823")
     catalog.execute("INSERT INTO price_guide_import_days VALUES ('2026-11-20')")
     catalog.commit()
     app.state.dbs.portfolio = catalog
@@ -324,10 +325,14 @@ def test_a_picked_listing_is_priced_as_its_own_product(tmp_path):
 
     assert history() == {
         "cardmarket": [("2026-11-07", 10.0), ("2026-11-12", 12.5), ("2026-11-20", 12.5)],
+        "cardmarket_day1": [("2026-11-07", 6.0), ("2026-11-09", 7.0), ("2026-11-20", 7.0)],
+        "cardmarket_day7": [("2026-11-07", 11.0), ("2026-11-12", 13.5), ("2026-11-20", 13.5)],
         "tcgplayer": [("2026-11-01", 4.0), ("2026-11-10", 4.5), ("2026-11-20", 4.5)],
     }
     assert history(url=second) == {
         "cardmarket": [("2026-11-08", 90.0), ("2026-11-20", 90.0)],
+        "cardmarket_day1": [],
+        "cardmarket_day7": [],
         "tcgplayer": [("2026-11-01", 50.0), ("2026-11-20", 50.0)],
     }
     # A placeholder first price, far above the next, is not drawn.
@@ -340,7 +345,8 @@ def test_a_picked_listing_is_priced_as_its_own_product(tmp_path):
     assert _without_placeholder_start([("a", 1.0), ("b", 99.0), ("c", 1.0)]) == [("a", 1.0), ("b", 99.0), ("c", 1.0)]
     assert _without_placeholder_start([("a", 99.0)]) == [("a", 99.0)]
     # A first edition has no Cardmarket trend, and no such printing here.
-    assert history(first_edition="true") == {"cardmarket": [], "tcgplayer": []}
+    assert history(first_edition="true") == {
+        "cardmarket": [], "cardmarket_day1": [], "cardmarket_day7": [], "tcgplayer": []}
 
     # A collection's copies valued from TCGplayer's market price, in euros.
     from app.fx import EuroRate
