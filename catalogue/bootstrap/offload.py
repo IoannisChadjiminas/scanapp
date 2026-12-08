@@ -33,6 +33,7 @@ CARD_FIELDS = (
     "cardmarket_provenance",
     "cardmarket_verified_at",
     "remote_image_url",
+    "tcgdex_dex_ids",
 )
 
 
@@ -287,6 +288,7 @@ def apply_bundle(archive: Path, data_dir: Path) -> dict[str, Any]:
                 cardmarket_provenance=payload.get("cardmarket_provenance"),
                 cardmarket_verified_at=payload.get("cardmarket_verified_at"),
                 remote_image_url=payload.get("remote_image_url"),
+                dex_ids=payload.get("tcgdex_dex_ids"),
             )
             imported += 1
         expansions = _apply_expansions(conn, root / "expansion-products.jsonl")

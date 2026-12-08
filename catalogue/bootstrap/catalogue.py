@@ -892,7 +892,10 @@ def upsert_card(
     cardmarket_provenance: str | None,
     cardmarket_verified_at: str | None,
     remote_image_url: str | None = None,
+    dex_ids: list | str | None = None,
 ) -> None:
+    if isinstance(dex_ids, list):
+        dex_ids = json.dumps(dex_ids) if dex_ids else None
     conn.execute(
         """
         INSERT INTO cards (
@@ -900,8 +903,8 @@ def upsert_card(
             language, category, rarity, illustrator, variants_json,
             image_path, has_image, cardmarket_id, cardmarket_url,
             cardmarket_verified, cardmarket_provenance, cardmarket_verified_at,
-            remote_image_url
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            remote_image_url, tcgdex_dex_ids
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(id) DO UPDATE SET
             provider_id = excluded.provider_id,
             name = excluded.name,
@@ -939,7 +942,8 @@ def upsert_card(
                 WHEN cards.cardmarket_verified = 1 THEN cards.cardmarket_verified_at
                 ELSE excluded.cardmarket_verified_at
             END,
-            remote_image_url = COALESCE(excluded.remote_image_url, cards.remote_image_url)
+            remote_image_url = COALESCE(excluded.remote_image_url, cards.remote_image_url),
+            tcgdex_dex_ids = COALESCE(excluded.tcgdex_dex_ids, cards.tcgdex_dex_ids)
         """,
         (
             card_id,
@@ -961,6 +965,7 @@ def upsert_card(
             cardmarket_provenance,
             cardmarket_verified_at,
             remote_image_url,
+            dex_ids,
         ),
     )
     conn.execute("DELETE FROM cards_fts WHERE id = ?", (card_id,))
@@ -1259,6 +1264,7 @@ def import_catalogue(
                     cardmarket_provenance=mapping.provenance,
                     cardmarket_verified_at=mapping.verified_at,
                     remote_image_url=card.get("_remote_image_url"),
+                    dex_ids=card.get("dexId"),
                 )
             total_cards += len(cards)
             per_language[language] = len(cards)

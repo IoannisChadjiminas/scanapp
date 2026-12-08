@@ -1,0 +1,230 @@
+rule,language,key,species,note,date
+alias,en,Nidoran ♀,29,Nidoran female printed with a space,2026-12-08
+alias,en,Nidoran F,29,Nidoran female written without the sign,2026-12-08
+alias,en,Nidoran ♂,32,Nidoran male printed with a space,2026-12-08
+alias,en,Nidoran M,32,Nidoran male written without the sign,2026-12-08
+alias,en,Mr Mime,122,Mr. Mime without the dot,2026-12-08
+alias,en,Mime Jr,439,Mime Jr. without the dot,2026-12-08
+alias,en,Mr Rime,866,Mr. Rime without the dot,2026-12-08
+alias,en,Type Null,772,Type: Null without the colon,2026-12-08
+alias,en,Farfetchd,83,Farfetch'd without the apostrophe,2026-12-08
+alias,en,Sirfetchd,865,Sirfetch'd without the apostrophe,2026-12-08
+alias,en,Ho Oh,250,Ho-Oh without the hyphen,2026-12-08
+alias,en,Porygon Z,474,Porygon-Z without the hyphen,2026-12-08
+card,en,en:2021swsh-12,390,"McDonald's 2021 Chimchar: TCGdex dexId says 391 (Monferno)",2026-12-08
+card,en,en:mfb-22,101,My First Battle Electrode: TCGdex dexId says 130 (Gyarados),2026-12-08
+card,en,en:mfb-31,131,My First Battle Lapras: TCGdex dexId says 129 (Magikarp),2026-12-08
+card,ja,ja:S6K-017,883,Arctovish V: TCGdex dexId says 881 (Arctozolt),2026-12-08
+card,ja,ja:S6K-072,883,Arctovish V: TCGdex dexId says 881 (Arctozolt),2026-12-08
+card,ja,ja:SV-P-132,569,Garbodor: TCGdex dexId says 659 (Bunnelby),2026-12-08
+card,en,en:pooka-clb-18,,Bill is a Trainer the catalogue categorises as Pokemon,2026-12-08
+card,en,en:pooka-clc-18,,Bill is a Trainer the catalogue categorises as Pokemon,2026-12-08
+card,en,en:pooka-clv-18,,Bill is a Trainer the catalogue categorises as Pokemon,2026-12-08
+pokemon,en,en:30th-B,,Mew: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:30th-G,,Mew: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:30th-R,,Mew: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-001,,Heracross: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-002,,Surskit: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-003,,Masquerain: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-004,,Cacnea: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-005,,Cacturne: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-006,,Combee: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-007,,Vespiquen: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-008,,Shaymin: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-009,,Virizion: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-010,,Wimpod: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-011,,Mega Golisopod ex: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-012,,Sprigatito: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-013,,Floragato: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-014,,Meowscarada ex: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-015,,Smoliv: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-016,,Dolliv: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-017,,Arboliva: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-018,,Growlithe: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-019,,Arcanine: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-020,,Magmar: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-021,,Magmortar: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-022,,Torkoal: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-023,,Heat Rotom ex: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-024,,Heatmor: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-025,,Mantine: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-026,,Kyogre: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-027,,Frillish: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-028,,Jellicent: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-029,,Wishiwashi ex: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-030,,Electabuzz: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-031,,Electivire: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-032,,Jolteon: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-033,,Raikou ex: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-034,,Rotom: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-035,,Thundurus: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-036,,Pincurchin: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-037,,Pawmi: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-038,,Pawmo: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-039,,Pawmot: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-040,,Wattrel: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-041,,Kilowattrel: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-042,,Miraidon: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-043,,Drowzee: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-044,,Hypno: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-045,,Giratina: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-046,,Golett: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-047,,Mega Golurk ex: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-048,,Enamorus: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-049,,Sandshrew: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-050,,Sandslash: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-051,,Onix: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-052,,Steelix: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-053,,Groudon: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-054,,Landorus: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-055,,Nidoran♀: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-056,,Nidorina: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-057,,Nidoqueen: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-058,,Spinarak: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-059,,Ariados: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-060,,Sableye: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-061,,Carvanha: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-062,,Sharpedo: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-063,,Darkrai: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-064,,Purrloin: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-065,,Liepard: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-066,,Zorua: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-067,,Zoroark ex: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-068,,Inkay: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-069,,Mega Malamar ex: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-070,,Morpeko: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-071,,Zarude: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-072,,Druddigon: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-073,,Jangmo-o: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-074,,Hakamo-o: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-075,,Kommo-o: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-076,,Cyclizar: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-077,,Tauros: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-078,,Eevee: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-079,,Delibird: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-080,,Azurill: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-081,,Swablu: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-082,,Altaria: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-083,,Kecleon: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-084,,Mega Rayquaza ex: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-085,,Tornadus: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-086,,Fletchling: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-087,,Fletchinder: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-088,,Talonflame ex: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-104,,Masquerain: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-105,,Sprigatito: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-106,,Growlithe: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-107,,Magmortar: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-108,,Electivire: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-109,,Pincurchin: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-110,,Enamorus: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-111,,Groudon: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-112,,Zorua: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-113,,Inkay: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-114,,Eevee: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-115,,Azurill: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-116,,Altaria: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-117,,Kecleon: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-118,,Mega Golisopod ex: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-119,,Heat Rotom ex: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-120,,Wishiwashi ex: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-121,,Raikou ex: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-122,,Mega Golurk ex: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-123,,Mega Malamar ex: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-124,,Talonflame ex: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-135,,Mega Golisopod ex: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-136,,Raikou ex: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-137,,Mega Golurk ex: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-138,,Mega Rayquaza ex: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:me06-141,,Mega Rayquaza ex: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:mep-099,,Greninja ex: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:mep-100,,Sylveon ex: no category in the catalogue; TCGdex says Pokemon,2026-12-08
+pokemon,en,en:tot22-cre-55,,Gastly: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot22-cre-56,,Haunter: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot22-cre-57,,Gengar: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot22-cre-73,,Hatterene: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot22-swsh05-69,,Cubone: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot22-swsh05-89,,Zubat: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot22-swsh05-93,,Murkrow: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot22-swsh09-56,,Mewtwo: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot22-swsh09-60,,Duskull: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot22-swsh09-61,,Dusclops: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot22-swsh09-62,,Dusknoir: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot22-swsh10-103,,Nickit: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot22-swsh10-58,,Misdreavus: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot22-swsh10-59,,Mismagius: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot22-swsh2-15,,Trevenant: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot22-swsh2-31,,Litwick: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot22-swsh2-32,,Lampent: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot22-swsh2-33,,Chandelure: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot22-swsh3-102,,Spinarak: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot22-swsh3-103,,Ariados: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot22-swsh3-105,,Darkrai: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot22-swsh3-18,,Hatenna: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot22-swsh3-81,,Mimikyu: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot22-swsh3-82,,Sinistea: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot22-swsh3-83,,Polteageist: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot22-swsh7-49,,Pikachu: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot22-swsh7-76,,Pumpkaboo: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot22-swsh7-77,,Gourgeist: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot22-swsh8-16,,Phantump: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot23-pal-131,,Murkrow: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot23-pal-62,,Pikachu: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot23-pal-88,,Mismagius: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot23-pal-97,,Mimikyu: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot23-sh01-89,,Sinistea: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot23-sh01-90,,Polteageist: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot23-sv1en-104,,Greavard: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot23-sv1en-106,,Houndstone: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot23-sv1en-34,,Houndoom: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot23-sv1en-87,,Shuppet: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot23-sv1en-89,,Drifloon: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot23-sv1en-90,,Drifblim: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot23-swsh10-16,,Phantump: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot23-swsh10-17,,Trevenant: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot23-swsh10-24,,Litwick: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot23-swsh10-25,,Lampent: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot23-swsh10-26,,Chandelure: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot23-swsh10-64,,Gastly: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot23-swsh10-65,,Haunter: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot23-swsh10-66,,Gengar: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot23-swsh10-73,,Banette: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot23-swsh10-81,,Spectrier: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot23-swsh12-103,,Zubat: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot23-swsh2-102,,Galarian Runerigus: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot23-swsh4-19,,Dhelmise: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot23-swsh4-69,,Duskull: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot23-swsh4-70,,Dusclops: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot23-swsh4-71,,Dusknoir: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot23-swsh4-95,,Lycanroc: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot23-swsh7-80,,Marshadow: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot24-obf-130,,Umbreon: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot24-obf-131,,Houndour: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot24-obf-133,,Houndoom: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot24-obf-136,,Darkrai: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot24-paf-18,,Pikachu: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot24-paf-37,,Mimikyu: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot24-paf-42,,Greavard: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot24-paf-43,,Houndstone: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot24-paf-57,,Gengar: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot24-pal-12,,Sprigatito: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot24-pal-50,,Quaxly: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot24-par-23,,Fuecoco: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot24-par-77,,Pumpkaboo: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot24-par-78,,Gourgeist: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot24-tem-102,,Gastly: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot24-tem-103,,Haunter: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot24-tem-139,,Iron Jugulis: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot24-tem-77,,Scream Tail: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot24-tem-78,,Flutter Mane: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot24-twm-111,,Okidogi: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot24-twm-12,,Phantump: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot24-twm-13,,Trevenant: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot24-twm-21,,Poltchageist: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot24-twm-22,,Sinistcha: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot24-twm-24,,Teal Mask Ogerpon: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot24-twm-36,,Litwick: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot24-twm-37,,Lampent: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot24-twm-38,,Chandelure: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot24-twm-95,,Munkidori: no category in the catalogue; a Pokémon by its name,2026-12-08
+pokemon,en,en:tot24-twm-96,,Fezandipiti: no category in the catalogue; a Pokémon by its name,2026-12-08
