@@ -100,6 +100,7 @@ from app.routes.cardmarket import router as cardmarket_router
 from app.routes.cardtrader import router as cardtrader_router
 from app.routes.ebay import router as ebay_router
 from app.routes.cards import router as cards_router
+from app.routes.custom_sets import router as custom_sets_router
 from app.routes.health import router as health_router
 from app.routes.images import router as images_router
 from app.routes.internal import router as internal_router
@@ -270,6 +271,7 @@ app.include_router(review_router, prefix="/api/v1", tags=["review"])
 app.include_router(scans_router, prefix="/api/v1", tags=["scans"])
 app.include_router(cards_router, prefix="/api/v1", tags=["cards"])
 app.include_router(masterset_router, prefix="/api/v1", tags=["masterset"])
+app.include_router(custom_sets_router, prefix="/api/v1", tags=["custom-sets"])
 app.include_router(cardmarket_router, prefix="/api/v1", tags=["cardmarket"])
 app.include_router(cardtrader_router, prefix="/api/v1", tags=["cardtrader"])
 app.include_router(ebay_router, prefix="/api/v1", tags=["ebay"])

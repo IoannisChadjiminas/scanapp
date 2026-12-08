@@ -149,6 +149,9 @@ def init_catalog(conn: sqlite3.Connection) -> None:
             "remote_image_url": "TEXT",
             "printed_collector_number": "TEXT",
             "view_title": "TEXT",
+            # app.species: TCGdex's dexId as imported, and the card's species.
+            "tcgdex_dex_ids": "TEXT",
+            "species": "TEXT",
         },
     )
     conn.execute(
@@ -670,11 +673,14 @@ class Databases:
         sync_cardmarket_links(settings.data_dir, self.catalog)
         import logging
 
-        from app import catalogue_corrections
+        from app import catalogue_corrections, species
 
         corrected = catalogue_corrections.apply(self.catalog)
         self.catalog.commit()
         logging.getLogger("catalogue").info("catalogue corrections applied=%s", corrected)
+        filled = species.apply(self.catalog)
+        self.catalog.commit()
+        logging.getLogger("catalogue").info("species filled=%s", filled)
         _load_patterns(self.catalog)
 
     def close(self) -> None:

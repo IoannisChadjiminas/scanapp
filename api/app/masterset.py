@@ -256,21 +256,26 @@ def _unique(key: str, used: set[str]) -> str:
     return candidate
 
 
+def master_available(rules: list[dict[str, str]], language: str, set_id: str, cards: Iterable[dict]) -> bool:
+    """Whether a set offers Master; `cards` are all its cards and its companions'."""
+    unavailable, marked = master_flags(rules, language, set_id)
+    return (all(has_finish_data(c) for c in cards) and not unavailable
+            and (language != "ja" or marked))
+
+
 def build_checklist(
     meta: dict, cards: list[dict], companion_sets: list[tuple[dict, list[dict]]],
-    rules: list[dict[str, str]],
+    rules: list[dict[str, str]], master_ok: bool | None = None,
 ) -> dict[str, Any]:
-    """The checklist body for one set (without `revision`)."""
+    """The checklist body for one set (without `revision`). `master_ok` is for
+    a caller that passes only some of the set's cards (app/custom_sets.py)."""
     reviewed = label_classes(rules)
     language, set_id = meta["language"], meta["set_id"]
     all_numbers = every_number(rules, language, set_id)
     printed = None if all_numbers else printed_total(cards)
     everything = [*cards, *(c for _, group in companion_sets for c in group)]
-    unavailable, marked = master_flags(rules, language, set_id)
-    master_ok = (
-        all(has_finish_data(c) for c in everything) and not unavailable
-        and (language != "ja" or marked)
-    )
+    if master_ok is None:
+        master_ok = master_available(rules, language, set_id, everything)
     groups = [(None, card) for card in cards]
     groups += [(info["set_name"], card) for info, group in companion_sets for card in group]
     slots: list[dict] = []

@@ -19,12 +19,13 @@ def _cards(catalog, language: str, set_id: str) -> list[dict]:  # noqa: ANN001
         " ORDER BY CAST(collector_number AS INTEGER), collector_number, id",
         (language, set_id),
     ).fetchall()
-    cards = []
-    for row in rows:
-        card = _summary(row, catalog).model_dump(mode="json")
-        card["cardmarket_variants"] = [v.model_dump(mode="json") for v in _versions(catalog, row)]
-        cards.append(card)
-    return cards
+    return [card_of(catalog, row) for row in rows]
+
+
+def card_of(catalog, row) -> dict:  # noqa: ANN001
+    card = _summary(row, catalog).model_dump(mode="json")
+    card["cardmarket_variants"] = [v.model_dump(mode="json") for v in _versions(catalog, row)]
+    return card
 
 
 # A proxy that compresses the response (Caddy's encode on staging) rewrites
@@ -32,7 +33,7 @@ def _cards(catalog, language: str, set_id: str) -> list[dict]:  # noqa: ANN001
 _ENCODED = re.compile(r'^(W/)?"(?P<tag>[^"]*?)(-(gzip|br|zstd))?"$')
 
 
-def _matches(header: str | None, etag: str) -> bool:
+def matches(header: str | None, etag: str) -> bool:
     if not header:
         return False
     if header.strip() == "*":
@@ -46,7 +47,7 @@ def _matches(header: str | None, etag: str) -> bool:
 
 
 @router.get("/sets/{language}/{set_id}/checklist")
-def set_checklist(language: str, set_id: str, request: Request, response: Response) -> Response:
+def set_checklist(language: str, set_id: str, request: Request) -> Response:
     if language not in masterset.LANGUAGES:
         raise HTTPException(404, "Mastersets are offered for English and Japanese sets")
     rules = masterset.load_rules()
@@ -72,8 +73,13 @@ def set_checklist(language: str, set_id: str, request: Request, response: Respon
         body["revision"] = masterset.revision(body)
         entry = cache["sets"][(language, set_id)] = (body["revision"], json.dumps(body, ensure_ascii=False).encode())
     revision, payload = entry
+    return tagged(request, revision, payload)
+
+
+def tagged(request: Request, revision: str, payload: bytes) -> Response:
+    """The JSON with its strong ETag, or 304 for a client that has it."""
     etag = f'"{revision}"'
     headers = {"ETag": etag, "Cache-Control": "no-cache"}
-    if _matches(request.headers.get("if-none-match"), etag):
+    if matches(request.headers.get("if-none-match"), etag):
         return Response(status_code=304, headers=headers)
     return Response(payload, media_type="application/json", headers=headers)

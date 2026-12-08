@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 
 import numpy as np
 
-from app import catalogue_corrections
+from app import catalogue_corrections, species
 from app.config import Settings
 from app.db import SerializedConnection, SerializedCursor
 from app.recognition.artifacts import ArtifactError, ArtifactSnapshot, sha256_file, validate_embeddings
@@ -115,6 +115,7 @@ def load_cloud_catalogue(settings: Settings, local: sqlite3.Connection) -> Artif
                     raise ArtifactError("PlanetScale catalogue checksum mismatch")
             corrected = catalogue_corrections.apply(local, "cloud")
             logging.getLogger("catalogue").info("catalogue corrections applied=%s", corrected)
+            logging.getLogger("catalogue").info("species filled=%s", species.apply(local, "cloud"))
             local.execute("CREATE UNIQUE INDEX cloud.cards_id ON cards(id)")
             local.execute("CREATE INDEX cloud.cards_language ON cards(language)")
             local.execute("CREATE INDEX cloud.cards_url ON cards(cardmarket_url)")
