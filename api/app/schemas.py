@@ -305,6 +305,9 @@ class CardSummary(BaseModel):
     set_total: int | None = None
     language: str
     rarity: str = ""
+    # National Pokédex numbers the card shows (app.species): one, two or three
+    # for a tag team, empty for a Trainer, an Energy or an unknown card.
+    species: list[int] = Field(default_factory=list)
     has_image: bool
     image_url: str | None = None
     image_owner_id: str | None = None
