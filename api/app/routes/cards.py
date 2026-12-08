@@ -45,6 +45,15 @@ _PHYSICAL = (
 _LISTED_ONCE = "NOT (cards.language = 'en' AND cards.set_id = 'exu')"
 
 
+def _species(row) -> list[int]:  # noqa: ANN001
+    """The card's `species` column (a JSON list of dex numbers), or none."""
+    try:
+        value = json.loads(row["species"] or "[]")
+    except (IndexError, KeyError, TypeError, ValueError):
+        return []
+    return [n for n in value if isinstance(n, int)] if isinstance(value, list) else []
+
+
 def _summary(row, catalog=None) -> CardSummary:  # noqa: ANN001
     image_url = display_image_url(row, catalog)
     owner = visual_image_owner(row, catalog)
@@ -60,6 +69,7 @@ def _summary(row, catalog=None) -> CardSummary:  # noqa: ANN001
         set_total=set_total(catalog, row["language"], row["set_id"]) if catalog is not None else None,
         language=row["language"],
         rarity="" if str(row["rarity"] or "").strip().lower() in ("none", "null") else str(row["rarity"] or ""),
+        species=_species(row),
         market=_market(row),
         has_image=bool(image_url),
         image_url=image_url,

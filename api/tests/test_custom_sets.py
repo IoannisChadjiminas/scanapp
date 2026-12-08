@@ -241,3 +241,13 @@ def test_unknown_rules_and_languages(catalogue):
                  "checklists/en/rarity/none"):
         assert catalogue.get(path).status_code == 404, path
     assert catalogue.get("species", language="fr").status_code == 404
+
+
+def test_a_card_says_its_species(catalogue):
+    from app.routes.cards import router as cards_router
+
+    client = catalogue.client()
+    client.app.include_router(cards_router, prefix="/api/v1")
+    assert client.get("/api/v1/cards/en:new-6").json()["species"] == [6]
+    assert sorted(client.get("/api/v1/cards/en:new-20").json()["species"]) == [6, 643]
+    assert client.get("/api/v1/cards/en:new-30").json()["species"] == []
