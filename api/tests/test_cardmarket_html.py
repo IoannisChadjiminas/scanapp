@@ -308,3 +308,27 @@ def test_the_stored_read_does_not_keep_who_delivers_to_the_reader():
         [{"price": "0,39 €", "condition": "NM", "language": "English", "undeliverable": "1"}]
     )
     assert prices == [{"label": "NM · English", "amount": 0.39, "currency": "EUR"}]
+
+
+def test_more_listings_keep_the_cheapest_of_each_condition():
+    def row(index: int, condition: str) -> str:
+        return (
+            f'<div class="article-row" id="articleRow{index}">'
+            f'<span class="article-condition">{condition}</span>'
+            f'<div class="price-container">{index},00 €</div></div>'
+        )
+
+    conditions = ["PO"] * 60 + ["PL"] * 5 + ["NM"] * 30
+    html = "<html><body>" + "".join(
+        row(index + 1, condition) for index, condition in enumerate(conditions)
+    ) + "</body></html>"
+    rows = parse_cardmarket_html(
+        "https://www.cardmarket.com/en/Pokemon/Products/Singles/Base-Set/Charizard-V1-BS4",
+        html,
+    )["rows"]
+    kept = [item["condition"] for item in rows]
+    # The first 50 stay, then up to ten of each condition further down.
+    assert kept.count("PO") == 50
+    assert kept.count("PL") == 5
+    assert kept.count("NM") == 10
+    assert rows[-10]["price"] == "66,00 €"

@@ -202,7 +202,8 @@ class ChartPoint(BaseModel):
 
 class ParseRequest(BaseModel):
     url: str = Field(min_length=8, max_length=500)
-    html: str = Field(min_length=1, max_length=2_000_000)
+    # About 300 listings when a signed-in phone loaded more of them.
+    html: str = Field(min_length=1, max_length=4_000_000)
     # A collector's "Check live offers" read: spends a live-check permit once
     # the gate is ready. Background and scan-time parses leave it False.
     live: bool = False
