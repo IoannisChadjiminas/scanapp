@@ -12,7 +12,13 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
 PARSER_VERSION = "offers-html-v1"
-MAX_ROWS = 50
+# The page's first listings are always kept. A signed-in collector's phone
+# loads more of them ("Show more results"), up to MAX_SCANNED: of those only
+# the cheapest few of each condition are kept, so conditions can be compared
+# without storing hundreds of rows.
+FIRST_ROWS = 50
+PER_CONDITION = 10
+MAX_SCANNED = 300
 
 _VOID = frozenset(
     {
@@ -402,9 +408,25 @@ def _rows(root: _Node) -> list[dict[str, str]]:
             continue
         seen.add(key)
         found.append(item)
-        if len(found) == MAX_ROWS:
+        if len(found) == MAX_SCANNED:
             break
-    return found
+    return _kept_rows(found)
+
+
+def _kept_rows(rows: list[dict[str, str]]) -> list[dict[str, str]]:
+    """The first FIRST_ROWS, then more of any condition still under
+    PER_CONDITION. The page lists the cheapest first, and the order holds."""
+    counts: dict[str, int] = {}
+    kept: list[dict[str, str]] = []
+    for index, row in enumerate(rows):
+        condition = row["condition"].upper()
+        if index >= FIRST_ROWS and (
+            not condition or counts.get(condition, 0) >= PER_CONDITION
+        ):
+            continue
+        counts[condition] = counts.get(condition, 0) + 1
+        kept.append(row)
+    return kept
 
 
 def _euro_amount(raw: str) -> float | None:
