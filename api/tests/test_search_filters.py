@@ -61,6 +61,16 @@ def test_holo_rare_is_priced_from_the_plain_columns(catalog):
     assert (card.market.basis, card.market.trend, card.market.low) == ('normal', 10, 1)
 
 
+def test_exclude_chinese_leaves_the_rest_of_all_languages(catalog):
+    catalog.execute("UPDATE cards SET language='zh-tw' WHERE id='c'")
+    catalog.commit()
+    assert search(catalog).total == 5
+    result = search(catalog, exclude_chinese=True)
+    assert 'c' not in ids(result) and result.total == 4
+    # A language asked for by name is still served.
+    assert ids(search(catalog, language='zh-tw', exclude_chinese=True)) == ['c']
+
+
 def test_sets_and_language_and_fts(catalog):
     assert ids(search(catalog, sets=['en:new'])) == ['b']
     assert ids(search(catalog, sets=['new'], language='ja')) == ['c']
