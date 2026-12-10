@@ -210,6 +210,7 @@ services:
       EBAY_ENVIRONMENT: ${EBAY_ENVIRONMENT:-production}
       # eBay's licence: listing data shown is at most 6 hours old.
       EBAY_REUSE_MINUTES: ${EBAY_REUSE_MINUTES:-360}
+      EBAY_VISIT_DAILY: ${EBAY_VISIT_DAILY:-2000}
     volumes:
       - scanapp-data:/data
       - scanapp-tmp:/tmp/scanapp

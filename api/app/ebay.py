@@ -2,8 +2,10 @@
 
 Only graded copies, and only asking prices: eBay gives sold prices to approved
 partners alone, so this is the average of the cheapest Buy It Now listings for
-the card in the copy's grade. Auctions are left out: a current bid says
-nothing until the auction ends. The server asks, never the phone; an answer is
+the card in the copy's grade. Auctions never count in that figure: a current
+bid says nothing until the auction ends. The PSA 10 box of an ungraded card
+lists the ones ending soonest beside it (`Ebay.visit`), asked for when the card
+is opened. The server asks, never the phone; an answer is
 reused for six hours (EBAY_REUSE_MINUTES), by everyone: eBay's API License
 Agreement allows displayed listing data to be at most six hours older than
 eBay's. The first
@@ -57,6 +59,9 @@ GRADER_NAMES = {
 GRADED_CONDITION = "2750"
 # Listings in one search: eBay's most.
 PAGE = 200
+# Auctions kept with an answer. The app shows two; the spares stand in for
+# ones that end while the answer is reused.
+AUCTIONS = 5
 # How long an answer is kept at all. A day old it is asked again when someone
 # looks; a collection's value may use it for longer than see no value.
 KEEP_S = 45 * 86400
@@ -537,6 +542,54 @@ def graded_listings(
     return found
 
 
+def graded_auctions(
+    items: list[dict[str, Any]], card: GradedCard, *, currency: str
+) -> list[dict[str, Any]]:
+    """Auctions of the card in its grade that are still running, ending
+    soonest first. One with a Buy It Now price is left to those listings."""
+    found = []
+    now = datetime.now(timezone.utc)
+    for item in items:
+        title = str(item.get("title") or "")
+        options = item.get("buyingOptions") or []
+        if "AUCTION" not in options or "FIXED_PRICE" in options:
+            continue
+        bid = item.get("currentBidPrice") or item.get("price") or {}
+        try:
+            amount = float(bid.get("value"))
+        except (TypeError, ValueError):
+            continue
+        if amount <= 0 or bid.get("currency") != currency:
+            continue
+        ends = str(item.get("itemEndDate") or "")
+        if not running(ends, now):
+            continue
+        if not listing_is(title, card, graded=True):
+            continue
+        found.append({
+            "title": title[:120],
+            "amount": round(amount, 2),
+            "currency": currency,
+            "bids": int(item.get("bidCount") or 0),
+            "ends_at": ends,
+            "url": str(item.get("itemWebUrl") or ""),
+        })
+    found.sort(key=lambda auction: _ends(auction["ends_at"]))
+    return found[:AUCTIONS]
+
+
+def _ends(text: str) -> datetime:
+    return datetime.fromisoformat(text.replace("Z", "+00:00"))
+
+
+def running(ends_at: str, now: datetime | None = None) -> bool:
+    """Whether an auction that ends at [ends_at] is still going."""
+    try:
+        return _ends(ends_at) > (now or datetime.now(timezone.utc))
+    except (ValueError, TypeError):
+        return False
+
+
 def _key(item: dict[str, Any]) -> str:
     """One listing found by both searches counts once."""
     return str(item.get("itemId") or item.get("itemWebUrl") or item.get("title"))
@@ -557,6 +610,7 @@ class Ebay:
         least: int = 2,
         background_daily: int = 200,
         asked_daily: int = 1000,
+        visit_daily: int = 2000,
         client: httpx.Client | None = None,
     ) -> None:
         self._basic = base64.b64encode(f"{client_id}:{client_secret}".encode()).decode()
@@ -572,6 +626,15 @@ class Ebay:
         # whose value the app asks for again shortly): first in line, with
         # an allowance of their own, so the daily rereads never hold them up.
         self.asked_daily = asked_daily
+        # Searches made because someone opened an ungraded card (`visit`):
+        # nobody pressed anything, so they are capped on their own.
+        self.visit_daily = visit_daily
+        self._visits: list[float] = []
+        # One read at a time for a card, so two people opening it at once
+        # cost one.
+        self._visiting: dict[str, threading.Lock] = {}
+        # Searches made by the current thread, for `visit` to count its own.
+        self._made = threading.local()
         self._wanted: dict[GradedCard, None] = {}
         self._refresh: dict[GradedCard, None] = {}
         # When each eBay search was made, by kind: only real searches count,
@@ -755,9 +818,14 @@ class Ebay:
             self._token = (time.time() + max(60, int(body.get("expires_in", 7200)) - 60), token)
         return token
 
-    def _page(self, query: str, card: GradedCard, *, offset: int = 0) -> tuple[list[dict[str, Any]], int]:
-        """One page of the cheapest Buy It Now slabs eBay files under the
-        card's grader and grade, and how many there are in all."""
+    def _page(
+        self, query: str, card: GradedCard, *, offset: int = 0, auctions: bool = False,
+    ) -> tuple[list[dict[str, Any]], int]:
+        """One page of the slabs eBay files under the card's grader and grade,
+        and how many there are in all: the cheapest Buy It Now ones, or the
+        [auctions] ending soonest."""
+        self._made.count = getattr(self._made, "count", 0) + 1
+        buying = "AUCTION" if auctions else "FIXED_PRICE"
         reply = self._client.get(
             "/buy/browse/v1/item_summary/search",
             headers={
@@ -767,12 +835,12 @@ class Ebay:
             params={
                 "q": query,
                 "category_ids": SINGLE_CARDS,
-                "filter": f"buyingOptions:{{FIXED_PRICE}},conditionIds:{{{GRADED_CONDITION}}}",
+                "filter": f"buyingOptions:{{{buying}}},conditionIds:{{{GRADED_CONDITION}}}",
                 "aspect_filter": (
                     f"categoryId:{SINGLE_CARDS},"
                     f"Professional Grader:{{{GRADER_NAMES[card.grader]}}},Grade:{{{card.grade_number}}}"
                 ),
-                "sort": "price",
+                "sort": "endingSoonest" if auctions else "price",
                 "limit": PAGE,
                 **({"offset": offset} if offset else {}),
             },
@@ -798,6 +866,21 @@ class Ebay:
         total or the set ("Charizard (4, 004) (102, base)": Celebrations
         reprints fill the cheapest pages of "Charizard 4").
         """
+        first, narrower = self._queries(card)
+        items, total = self._page(first, card)
+        if total > len(items):
+            if total <= 2 * PAGE:
+                more, _ = self._page(first, card, offset=PAGE)
+            elif narrower:
+                more, _ = self._page(narrower, card)
+            else:
+                more = []
+            items = list({_key(item): item for item in (*items, *more)}.values())
+        return [{**item, "gradedByEbay": True} for item in items]
+
+    def _queries(self, card: GradedCard) -> tuple[str, str]:
+        """The words a card is searched with, and the narrower ones for a
+        card with too many listings ("" when there are none)."""
         jp = " Japanese" if card.japanese else ""
         # Older CGC labels say "Perfect 10".
         pristine = " (Pristine, Perfect)" if card.pristine else ""
@@ -814,16 +897,52 @@ class Ebay:
             told = hints[0] if len(hints) == 1 else f"({', '.join(hints)})" if hints else ""
             first = f"{card.titled} {card.number_search}{jp}{pristine}"
             narrower = f"{card.titled} {card.number_search} {told}{jp}{pristine}" if told else ""
-        items, total = self._page(first, card)
-        if total > len(items):
-            if total <= 2 * PAGE:
-                more, _ = self._page(first, card, offset=PAGE)
-            elif narrower:
-                more, _ = self._page(narrower, card)
-            else:
-                more = []
-            items = list({_key(item): item for item in (*items, *more)}.values())
-        return [{**item, "gradedByEbay": True} for item in items]
+        return first, narrower
+
+    def visit(self, card: GradedCard) -> dict[str, Any] | None:
+        """The answer for someone who just opened the card, with the auctions
+        ending soonest: what is held while it stands, else read from eBay now.
+        None when nothing is held and today's searches for visits are spent."""
+        key = repr(card)
+        with self._lock:
+            one = self._visiting.setdefault(key, threading.Lock())
+        try:
+            with one:
+                return self._visit(card)
+        finally:
+            with self._lock:
+                self._visiting.pop(key, None)
+
+    def _visit(self, card: GradedCard) -> dict[str, Any] | None:
+        kept = self.kept(card)
+        if kept is not None and "auctions" in kept:
+            return kept
+        day_ago = time.time() - 86400
+        with self._lock:
+            self._visits = [at for at in self._visits if at > day_ago]
+            if len(self._visits) >= self.visit_daily:
+                return kept
+        self._made.count = 0
+        try:
+            answer = kept if kept is not None else self.graded(card)
+            try:
+                items, _ = self._page(self._queries(card)[0], card, auctions=True)
+            except (httpx.HTTPError, ValueError, KeyError) as exc:
+                # The price stands without them; the next visit asks again.
+                log.warning("ebay auction read failed error_type=%s", type(exc).__name__)
+                return answer
+            answer = {**answer, "auctions": graded_auctions(items, card, currency=self.currency)}
+            with self._lock:
+                with self._store:
+                    # The time stays that of the price: it is what ages.
+                    self._store.execute(
+                        "UPDATE answers SET answer = ? WHERE card = ?",
+                        (json.dumps(answer), repr(card)),
+                    )
+            return answer
+        finally:
+            with self._lock:
+                self._visits.extend([time.time()] * self._made.count)
 
     def graded(self, card: GradedCard) -> dict[str, Any]:
         """The app's payload: the average of the cheapest listings, how many
@@ -906,5 +1025,6 @@ def from_settings(settings) -> Ebay | None:
         reuse_s=max(300, int(settings.ebay_reuse_minutes) * 60),
         background_daily=max(0, int(settings.ebay_background_daily)),
         asked_daily=max(0, int(settings.ebay_asked_daily)),
+        visit_daily=max(0, int(settings.ebay_visit_daily)),
         path=settings.data_dir / "ebay.sqlite",
     ).daily()
