@@ -10,7 +10,7 @@ from pydantic import BaseModel, Field
 
 from app.live_permit import require_live_permit
 from app.ebay import (
-    GRADE, GRADERS, PATTERNS, PRISTINE, PRISTINE_GRADERS, GradedCard, name_from_listing,
+    GRADE, GRADERS, PATTERNS, PRISTINE, PRISTINE_GRADERS, GradedCard, name_from_listing, running,
 )
 
 router = APIRouter()
@@ -20,8 +20,21 @@ log = logging.getLogger("ebay")
 class EbayListing(BaseModel):
     title: str
     amount: float
+    # The same in euros at the day's reference rate.
+    amount_eur: float | None = None
     currency: str
     country: str = ""
+    url: str = ""
+
+
+class EbayAuction(BaseModel):
+    title: str
+    # The bid when eBay was read; it may have risen since.
+    amount: float
+    amount_eur: float | None = None
+    currency: str
+    bids: int = 0
+    ends_at: str
     url: str = ""
 
 
@@ -35,6 +48,12 @@ class EbayGraded(BaseModel):
     currency: str = "USD"
     count: int = 0
     listings: list[EbayListing] = Field(default_factory=list)
+    # Running auctions, ending soonest first. Never part of [average]. Only
+    # read for a visit (auto=true).
+    auctions: list[EbayAuction] = Field(default_factory=list)
+    # A visit found nothing held and today's searches for visits are spent:
+    # the app offers its button instead.
+    limited: bool = False
     # When eBay was read (UTC), not when this request was made: a reused
     # answer keeps the time of the read it came from.
     observed_at: str | None = None
@@ -151,11 +170,25 @@ def _in_euros(request: Request, answer: dict, card: GradedCard | None = None) ->
     """The answer with its price in euros beside the dollars, and how the
     price moved over the last month once there is a week of history."""
     rate = getattr(request.app.state, "fx", None)
-    euros = rate.usd_to_eur(answer.get("average")) if rate is not None else None
+
+    def convert(amount):
+        return rate.usd_to_eur(amount) if rate is not None else None
+
+    euros = convert(answer.get("average"))
     reader = getattr(request.app.state, "ebay", None)
     change = reader.change(card) if reader is not None and card is not None else None
     return {
         **answer,
+        "listings": [
+            {**listing, "amount_eur": convert(listing["amount"])}
+            for listing in answer.get("listings") or []
+        ],
+        # One that ended since eBay was read is no longer an auction.
+        "auctions": [
+            {**auction, "amount_eur": convert(auction["amount"])}
+            for auction in answer.get("auctions") or []
+            if running(auction["ends_at"])
+        ],
         "average_eur": euros,
         "change_percent": change["percent"] if change else None,
         "change_days": change["days"] if change else None,
@@ -173,6 +206,9 @@ def get_graded(
     # Only what is already held: eBay is not asked. For showing a price
     # another collector's check already paid for, without a press.
     cached_only: bool = False,
+    # Someone opened an ungraded card: its PSA 10 price and auctions, read
+    # without a press or a permit, within a daily number of searches.
+    auto: bool = False,
     # The Cardmarket listing of the version the copy is, when the collector
     # chose one: a Master Ball copy is asked for as one.
     listing: str | None = Query(default=None, max_length=500),
@@ -184,6 +220,9 @@ def get_graded(
     grade = grade.upper()
     if not _grade_known(grader, grade):
         raise HTTPException(status_code=422, detail="Unknown grade")
+    # Without a permit only the one figure an ungraded card shows.
+    if auto and (grader, grade) != ("PSA", "10"):
+        raise HTTPException(status_code=422, detail="Only PSA 10 is read on a visit")
     catalog = request.app.state.dbs.catalog
     if catalog.execute("SELECT 1 FROM cards WHERE id = ?", (card_id,)).fetchone() is None:
         raise HTTPException(status_code=404, detail="Card not found")
@@ -194,9 +233,13 @@ def get_graded(
         kept = reader.kept(card)
         return EbayGraded.model_validate(_in_euros(request, kept, card)) if kept else EbayGraded(enabled=True)
     # A live read is a Pro check: it spends one permit (no-op before the gate is ready).
-    require_live_permit(request, 'ebay')
+    if not auto:
+        require_live_permit(request, 'ebay')
     try:
-        return EbayGraded.model_validate(_in_euros(request, reader.graded(card), card))
+        answer = reader.visit(card) if auto else reader.graded(card)
+        if answer is None:
+            return EbayGraded(enabled=True, limited=True)
+        return EbayGraded.model_validate(_in_euros(request, answer, card))
     except (httpx.HTTPError, ValueError, KeyError) as exc:
         # Never the keys or the request: only what kind of failure it was.
         log.warning("ebay read failed error_type=%s", type(exc).__name__)

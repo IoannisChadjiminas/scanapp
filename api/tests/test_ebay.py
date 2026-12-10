@@ -576,7 +576,8 @@ def test_the_route_builds_the_search_from_the_catalogue_card(tmp_path):
     before = len(calls)
     assert ask(card_id="de:x-1", grader="PSA", grade="10").json() == {
         "enabled": True, "average": None, "average_eur": None, "currency": "USD", "count": 0,
-        "listings": [], "observed_at": None, "change_percent": None, "change_days": None,
+        "listings": [], "auctions": [], "limited": False, "observed_at": None,
+        "change_percent": None, "change_days": None,
     }
     assert len(calls) == before
     assert ask(card_id="en:base1-58", grader="XYZ", grade="10").status_code == 422
@@ -1027,3 +1028,123 @@ def test_the_allowance_counts_real_searches_and_keeps_the_queue():
     assert MEW_JA not in reader._refresh
     assert len(reader._asked) == 1
     reader.close()
+
+
+def _auction(title, bid, *, ends="2999-01-01T00:00:00.000Z", bids=3, options=("AUCTION",)):
+    return {
+        "itemId": f"v1|{next(_ids)}|0",
+        "title": title,
+        "currentBidPrice": {"value": str(bid), "currency": "USD"},
+        "bidCount": bids,
+        "itemEndDate": ends,
+        "buyingOptions": list(options),
+        "itemWebUrl": "https://www.ebay.com/itm/2",
+    }
+
+
+def _visit_reader(searches, *, auctions, auction_status=200, **settings):
+    """Answers both searches of a visit, noting which kind each one was."""
+    listed = [_item(f"Pikachu 58/102 Base Set PSA 10 #{n}", n) for n in (100, 110, 120)]
+
+    def handle(request: httpx.Request) -> httpx.Response:
+        if request.url.path.endswith("/oauth2/token"):
+            return httpx.Response(200, json={"access_token": "token", "expires_in": 7200})
+        if "AUCTION" in request.url.params["filter"]:
+            assert request.url.params["sort"] == "endingSoonest"
+            searches.append("auctions")
+            return httpx.Response(auction_status, json={"itemSummaries": auctions})
+        searches.append("listed")
+        return httpx.Response(200, json={"itemSummaries": listed, "total": len(listed)})
+
+    return Ebay("id", "secret", client=httpx.Client(
+        base_url="https://ebay.test", transport=httpx.MockTransport(handle)), **settings)
+
+
+def test_a_visit_reads_price_and_auctions_once_and_auctions_never_move_the_price():
+    searches: list[str] = []
+    title = "Pikachu 58/102 Base Set PSA 10"
+    reader = _visit_reader(searches, auctions=[
+        _auction(title, 9, ends="2999-01-03T00:00:00.000Z"),
+        _auction(title, 5, ends="2999-01-02T00:00:00.000Z", bids=7),
+        _auction(title, 1, ends="2000-01-01T00:00:00.000Z"),  # ended
+        _auction(title, 2, options=("AUCTION", "FIXED_PRICE")),  # a listing
+        _auction("Charizard 4/102 PSA 10", 3),  # another card
+    ])
+    answer = reader.visit(PIKACHU)
+    assert answer["average"] == 110.0 and answer["count"] == 3
+    assert [(a["amount"], a["bids"]) for a in answer["auctions"]] == [(5.0, 7), (9.0, 3)]
+    assert reader.visit(PIKACHU) == answer
+    assert searches == ["listed", "auctions"]
+    reader.close()
+
+
+def test_a_visit_adds_auctions_to_a_price_already_held():
+    searches: list[str] = []
+    reader = _visit_reader(searches, auctions=[])
+    first = reader.graded(PIKACHU)
+    answer = reader.visit(PIKACHU)
+    assert answer["auctions"] == [] and answer["observed_at"] == first["observed_at"]
+    # Nobody selling at auction is an answer too: not asked again.
+    reader.visit(PIKACHU)
+    assert searches == ["listed", "auctions"]
+    reader.close()
+
+
+def test_a_failed_auction_search_keeps_the_price():
+    searches: list[str] = []
+    reader = _visit_reader(searches, auctions=[], auction_status=500)
+    assert reader.visit(PIKACHU)["average"] == 110.0
+    assert "auctions" not in reader.kept(PIKACHU)
+    reader.close()
+
+
+def test_visits_stop_at_the_days_searches_but_still_show_what_is_held():
+    searches: list[str] = []
+    reader = _visit_reader(searches, auctions=[], visit_daily=2)
+    reader.visit(PIKACHU)
+    assert reader.visit(CHARIZARD) is None
+    assert reader.visit(PIKACHU)["average"] == 110.0
+    # A press is not a visit.
+    reader.graded(CHARIZARD)
+    assert searches == ["listed", "auctions", "listed"]
+    reader.close()
+
+
+def test_the_route_reads_only_psa_10_on_a_visit_and_needs_no_permit(tmp_path, monkeypatch):
+    from app.routes import ebay as routes
+
+    def refuse(request, kind):
+        raise AssertionError("a visit spends no permit")
+
+    monkeypatch.setattr(routes, "require_live_permit", refuse)
+    catalog = connect(tmp_path / "catalog.sqlite")
+    init_catalog(catalog)
+    values = {"id": "en:base1-58", "name": "Pikachu", "language": "en", "set_id": "base1",
+              "set_name": "Base Set", "collector_number": "58"}
+    values.update({
+        row[1]: "" for row in catalog.execute("PRAGMA table_info(cards)")
+        if row[3] and row[4] is None and row[1] not in values
+    })
+    catalog.execute(
+        f"INSERT INTO cards ({', '.join(values)}) VALUES ({', '.join('?' for _ in values)})",
+        list(values.values()),
+    )
+    catalog.commit()
+    app = FastAPI()
+    app.include_router(routes.router, prefix="/api/v1")
+    app.state.dbs = type("Dbs", (), {"catalog": catalog})()
+    app.state.fx = type("Fx", (), {"usd_to_eur": lambda self, v: None if v is None else v / 2})()
+    app.state.ebay = _visit_reader([], auctions=[_auction("Pikachu 58/102 Base Set PSA 10", 8)])
+    client = TestClient(app)
+    ask = lambda **params: client.get(  # noqa: E731
+        "/api/v1/ebay/graded", params={"card_id": "en:base1-58", "grader": "PSA", **params})
+
+    body = ask(grade="10", auto="true").json()
+    assert body["average_eur"] == 55.0 and body["limited"] is False
+    assert [item["amount_eur"] for item in body["listings"]] == [50.0, 55.0, 60.0]
+    assert body["auctions"][0]["amount_eur"] == 4.0
+    assert ask(grade="9", auto="true").status_code == 422
+
+    app.state.ebay = _visit_reader([], auctions=[], visit_daily=0)
+    body = ask(grade="10", auto="true").json()
+    assert body["limited"] is True and body["listings"] == []

@@ -481,6 +481,11 @@ class Settings(BaseSettings):
     # eBay lookups a day for slabs a collector is waiting for (one just added
     # or scanned): read before the daily rereads, with their own allowance.
     ebay_asked_daily: int = 1000
+    # eBay searches a day made because someone opened an ungraded card (its
+    # PSA 10 price and auctions, read without a press): two or three for a card
+    # not read in the last six hours. Spent: the app shows "Show price"
+    # instead. 0 reads nothing without a press.
+    ebay_visit_daily: int = 2000
     # No paid read for a card whose Cardmarket trend is below this (EUR). A card
     # with no known trend is still read. 0 reads every card.
     # 0 = no flat floor: the value tiers in CARDMARKET_FRESH_TIERS decide.
