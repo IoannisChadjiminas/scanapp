@@ -249,6 +249,7 @@ def search_cards(
     owned_ids: Annotated[list[str] | None, Query()] = None,
     card_ids: Annotated[list[str] | None, Query()] = None,
     versions: bool = False,
+    exclude_chinese: bool = False,
 ) -> CardSearchResponse:
     """Filter before paging, with the identical predicates for the total."""
     if min_price is not None and max_price is not None and min_price > max_price:
@@ -347,6 +348,12 @@ def search_cards(
         params.extend(langs)
         chase_scope.append(clause)
         chase_params.extend(langs)
+    elif exclude_chinese:
+        # The app hides Chinese cards, so its "All languages" leaves them out
+        # here: dropped after paging, whole pages would come back empty.
+        clause = "cards.language NOT LIKE 'zh%'"
+        clauses.append(clause)
+        chase_scope.append(clause)
     if sets:
         scope_start = len(params)
         options = []
@@ -455,6 +462,7 @@ class CardSearchBody(BaseModel):
     owned_ids: list[Annotated[str, Field(min_length=1, max_length=200)]] = Field(default_factory=list, max_length=50000)
     card_ids: list[Annotated[str, Field(min_length=1, max_length=200)]] | None = Field(default=None, max_length=1000)
     versions: bool = False
+    exclude_chinese: bool = False
 
 
 @router.post('/cards/search', response_model=CardSearchResponse)
