@@ -297,11 +297,11 @@ def get_price_history(
         history = request.app.state.dbs.portfolio
         try:
             rows = price_history.guide_history(history, product)
-            last = history.execute("SELECT MAX(day) FROM price_guide_import_days").fetchone()
+            last = history.execute("SELECT MAX(day) AS day FROM price_guide_import_days").fetchone()
         except Exception as exc:  # no history tables yet
             log.warning("price history read failed error_type=%s", type(exc).__name__)
             rows, last = [], None
-        newest = None if last is None else str(last[0] or "") or None
+        newest = None if last is None else str(last["day"] or "") or None
 
         def line(figure: str) -> list[HistoryPoint]:
             names = (f"{figure}_holo", figure) if reverse else (figure, f"{figure}_holo")

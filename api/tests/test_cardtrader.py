@@ -329,6 +329,13 @@ def test_a_picked_listing_is_priced_as_its_own_product(tmp_path):
         "cardmarket_day7": [("2026-11-07", 11.0), ("2026-11-12", 13.5), ("2026-11-20", 13.5)],
         "tcgplayer": [("2026-11-01", 4.0), ("2026-11-10", 4.5), ("2026-11-20", 4.5)],
     }
+    # The portfolio database (PlanetScale) gives rows by name only, never by position.
+    by_name = connect(tmp_path / "catalog.sqlite")
+    by_name.row_factory = lambda cursor, row: {column[0]: value for column, value in zip(cursor.description, row)}
+    expected = history()
+    app.state.dbs.portfolio = by_name
+    assert history() == expected
+    app.state.dbs.portfolio = catalog
     assert history(url=second) == {
         "cardmarket": [("2026-11-08", 90.0), ("2026-11-20", 90.0)],
         "cardmarket_day1": [],
